@@ -36,6 +36,7 @@ import { generateChartInterpretation } from '../astro/interpretations';
 import { CircularCosmicProgress } from './CosmicHomeView';
 import { VoiceDictationButton } from './VoiceDictationButton';
 import { AspectMatrixD3 } from './AspectMatrixD3';
+import { CelestialWeatherWidget } from './CelestialWeatherWidget';
 
 export interface AuxiliaryChartsViewProps {
   mode: ChartMode;
@@ -256,6 +257,20 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
     return { affection, mind, evolution };
   }, [comparisonAspects]);
 
+  const activeObserverLoc = useMemo(() => {
+    if (subTab === 'returns' || mode === 'solarReturn' || mode === 'lunarReturn' || mode === 'planetaryReturn') {
+      return activeSrLocation;
+    }
+    if (subTab === 'relocated' || mode === 'relocated') {
+      return relocatedLoc;
+    }
+    return {
+      name: baseChart.cityName || 'Paris (France)',
+      latitude: baseChart.latitude,
+      longitude: baseChart.longitude,
+    };
+  }, [subTab, mode, activeSrLocation, relocatedLoc, baseChart]);
+
   const [copiedSrSynth, setCopiedSrSynth] = useState(false);
 
   const srSynthesis = useMemo(() => {
@@ -328,6 +343,17 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
             ))}
           </div>
         </section>
+
+        {/* Celestial Weather Widget for Observer Location */}
+        <CelestialWeatherWidget
+          locationName={activeObserverLoc.name}
+          latitude={activeObserverLoc.latitude}
+          longitude={activeObserverLoc.longitude}
+          baseChart={baseChart}
+          outerChart={outerChart}
+          comparisonAspects={comparisonAspects}
+          mode={mode}
+        />
 
         {/* Sub-section 1: Natal Profile Editor */}
         {subTab === 'natal' && (
