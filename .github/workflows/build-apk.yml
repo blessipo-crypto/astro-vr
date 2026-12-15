@@ -328,7 +328,6 @@ jobs:
     needs: [build-standalone-apk, build-quest-webxr-apk, build-windows-exe]
     if: always()
     runs-on: ubuntu-24.04
-    continue-on-error: true
     permissions:
       contents: write
     steps:
@@ -341,21 +340,38 @@ jobs:
       - name: Scan Antivirus (ClamAV) & Génération SHA256SUMS.txt
         run: |
           set -e
+          # clamav-freshclam est un paquet separe : sans lui, pas de base de
+          # signatures et clamscan sort en erreur (code 2). Base telechargee
+          # dans /tmp pour eviter les problemes de permissions du dossier systeme.
           sudo apt-get update -qq
-          sudo apt-get install -y -qq clamav
-          sudo freshclam || true
+          sudo apt-get install -y -qq clamav clamav-freshclam
+          mkdir -p /tmp/clamav-db
+          freshclam --datadir=/tmp/clamav-db --log=/tmp/freshclam.log --user="$(whoami)" || \
+            sudo freshclam --datadir=/tmp/clamav-db --log=/tmp/freshclam.log
+          shopt -s nullglob
+          ASSETS=(./release-assets/*.exe ./release-assets/*.apk)
+          if [ ${#ASSETS[@]} -eq 0 ]; then
+            echo "::error::Aucun .exe/.apk a scanner : les jobs de build ont-ils produit leurs artefacts ?"
+            exit 1
+          fi
           echo "=== Uranie VR — Rapport de Scan Antivirus (ClamAV) ===" > ./release-assets/ANTIVIRUS-SCAN-REPORT.txt
           date -u +"Date UTC : %Y-%m-%dT%H:%M:%SZ" >> ./release-assets/ANTIVIRUS-SCAN-REPORT.txt
           clamscan --version >> ./release-assets/ANTIVIRUS-SCAN-REPORT.txt || true
           echo "" >> ./release-assets/ANTIVIRUS-SCAN-REPORT.txt
-          clamscan -r --infected ./release-assets/*.exe ./release-assets/*.apk >> ./release-assets/ANTIVIRUS-SCAN-REPORT.txt 2>&1 || {
-            STATUS=$?
-            cat ./release-assets/ANTIVIRUS-SCAN-REPORT.txt
+          set +e
+          clamscan --database=/tmp/clamav-db -r --infected "${ASSETS[@]}" >> ./release-assets/ANTIVIRUS-SCAN-REPORT.txt 2>&1
+          STATUS=$?
+          set -e
+          cat ./release-assets/ANTIVIRUS-SCAN-REPORT.txt
+          if [ $STATUS -eq 1 ]; then
+            echo "::error::ClamAV a detecte un fichier infecte, publication bloquee."
+            exit 1
+          elif [ $STATUS -ne 0 ]; then
+            echo "::error::Erreur du scanner ClamAV (code $STATUS), publication bloquee par precaution."
             exit $STATUS
-          }
+          fi
           (cd ./release-assets && sha256sum *.exe *.apk > SHA256SUMS.txt)
           cat ./release-assets/SHA256SUMS.txt
-          cat ./release-assets/ANTIVIRUS-SCAN-REPORT.txt
 
       - name: Create or update GitHub Release (latest)
         uses: softprops/action-gh-release@v2
