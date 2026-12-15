@@ -17,13 +17,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy-pages:
-    name: Deployer WebXR HTTPS (GitHub Pages)
+  # Upload et deploiement Pages en DEUX jobs : dans un seul job, deploy-pages
+  # cherche l'artefact avant qu'il soit visible via l'API interne (race connue,
+  # actions/deploy-pages#451) et echoue avec "No artifacts named github-pages".
+  build-pages:
+    name: Construire WebXR HTTPS (GitHub Pages)
     runs-on: ubuntu-24.04
-    continue-on-error: true
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -37,7 +36,7 @@ jobs:
         uses: oven-sh/setup-bun@v2
 
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Install and build web bundle
         run: |
@@ -50,9 +49,17 @@ jobs:
         with:
           path: './dist'
 
+  deploy-pages:
+    name: Deployer WebXR HTTPS (GitHub Pages)
+    needs: build-pages
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
   build-standalone-apk:
     name: Compiler APK Autonome Hors-Ligne (Capacitor)
@@ -322,6 +329,8 @@ jobs:
     if: always()
     runs-on: ubuntu-24.04
     continue-on-error: true
+    permissions:
+      contents: write
     steps:
       - name: Download all built artifacts
         uses: actions/download-artifact@v6
