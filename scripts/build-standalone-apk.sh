@@ -27,9 +27,9 @@ chmod +x gradlew
 ./gradlew assembleDebug
 cd ..
 
-cp android/app/build/outputs/apk/debug/app-debug.apk ./uranie-vr-autonome.apk
+cp android/app/build/outputs/apk/debug/app-debug.apk ./uranie-vr-autonome-debug.apk
 
 echo ""
-echo "APK autonome généré : ./uranie-vr-autonome.apk"
+echo "APK autonome DEBUG (non signe release) genere : ./uranie-vr-autonome-debug.apk"
 echo "Pour l'injecter sur votre Meta Quest branché en USB :"
-echo "  adb install -r uranie-vr-autonome.apk"
+echo "  adb install -r uranie-vr-autonome-debug.apk"

@@ -12,3 +12,12 @@ android/
 electron/dist/
 electron/release/
 electron/node_modules/
+
+# Cles de signature : JAMAIS dans le depot (secrets GitHub uniquement)
+*.p12
+*.jks
+*.keystore
+android.keystore
+*keystore*base64*.txt
+# Artefacts de developpement
+dev-dist/
