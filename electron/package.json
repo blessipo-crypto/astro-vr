@@ -1,6 +1,6 @@
 {
   "name": "uranie-vr-desktop",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Uranie VR — Observatoire Astrologique 3D & WebXR pour PC Windows",
   "main": "main.cjs",
   "private": true,
@@ -30,13 +30,19 @@
       "target": [
         {
           "target": "portable",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         },
         {
           "target": "nsis",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
-      ]
+      ],
+      "publisherName": "Philippe Lavagna",
+      "legalTrademarks": "Uranie VR"
     },
     "portable": {
       "artifactName": "Uranie-VR-Portable.exe"
@@ -46,7 +52,24 @@
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
-      "createStartMenuShortcut": true
-    }
-  }
+      "createStartMenuShortcut": true,
+      "perMachine": false,
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "shortcutName": "Uranie VR",
+      "uninstallDisplayName": "Uranie VR",
+      "installerLanguages": [
+        "fr_FR",
+        "en_US"
+      ],
+      "language": "1036"
+    },
+    "copyright": "Copyright © 2026 Philippe Lavagna",
+    "compression": "maximum",
+    "electronLanguages": [
+      "fr",
+      "en-US"
+    ]
+  },
+  "author": "Philippe Lavagna"
 }
