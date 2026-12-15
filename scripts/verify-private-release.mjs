@@ -70,6 +70,29 @@ if (fs.existsSync(ELECTRON_MAIN)) {
   }
 }
 
+
+// Garde-fou signature : aucune cle dans le depot, aucun mot de passe en clair dans la CI.
+// (Incident 2026-12 : une cle .p12 et son mot de passe etaient commites ; cle consideree compromise.)
+const KEYSTORE_EXTENSIONS = new Set(['.p12', '.jks', '.keystore']);
+const repoFiles = walkFiles(ROOT_DIR).filter((f) => {
+  const rel = path.relative(ROOT_DIR, f).split(path.sep);
+  return !rel.includes('node_modules') && !rel.includes('dist') && !rel.includes('.git') && !rel.includes('android');
+});
+for (const filePath of repoFiles) {
+  if (KEYSTORE_EXTENSIONS.has(path.extname(filePath).toLowerCase())) {
+    findings.push(`${path.relative(ROOT_DIR, filePath)}: cle de signature dans le depot (interdit, utiliser les secrets GitHub)`);
+  }
+}
+const workflowDir = path.join(ROOT_DIR, '.github', 'workflows');
+if (fs.existsSync(workflowDir)) {
+  for (const filePath of walkFiles(workflowDir)) {
+    const content = fs.readFileSync(filePath, 'utf8');
+    if (/--(ks|key)-pass\s+pass:/.test(content)) {
+      findings.push(`${path.relative(ROOT_DIR, filePath)}: mot de passe de signature en clair (utiliser env: + secret GitHub)`);
+    }
+  }
+}
+
 console.log(`=== Uranie VR — Audit de Sécurité & Intégrité (${auditedFiles.length} fichiers analysés) ===`);
 if (findings.length > 0) {
   console.error('Échec de l’audit statique :');
@@ -80,6 +103,7 @@ if (findings.length > 0) {
 }
 console.log('OK : Aucun appel dangereux (eval, new Function, child_process, document.write).');
 console.log('OK : Isolation Electron confirmée (contextIsolation, nodeIntegration=false, sandbox).');
+console.log('OK : Aucune cle de signature dans le depot, aucun mot de passe en clair dans la CI.');
 
 // If dist/ exists, compute SHA-256 manifest of all packaged web assets
 if (fs.existsSync(DIST_DIR)) {
