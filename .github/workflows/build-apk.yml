@@ -282,7 +282,6 @@ jobs:
   build-windows-exe:
     name: Compiler Application PC Windows (.exe)
     runs-on: windows-latest
-    continue-on-error: true
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -311,7 +310,8 @@ jobs:
           CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
         run: |
           cd electron
-          npm install
+          npm ci
+          npm pkg set version="1.0.${{ github.run_number }}"
           npx electron-builder --win --x64 --publish never
 
       - name: Upload Windows .exe
@@ -321,7 +321,7 @@ jobs:
           path: |
             electron/release/Uranie-VR-Portable.exe
             electron/release/Uranie-VR-Setup.exe
-          if-no-files-found: ignore
+          if-no-files-found: error
 
   publish-release:
     name: Publier Téléchargements Directs (GitHub Releases)
