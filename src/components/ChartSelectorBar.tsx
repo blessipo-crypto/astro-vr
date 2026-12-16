@@ -98,7 +98,7 @@ export const ChartSelectorBar: React.FC<ChartSelectorBarProps> = ({
 
   return (
     <header className="no-print fixed top-0 left-0 right-0 z-30 border-b border-amber-200/15 bg-[#080911]/85 backdrop-blur-xl px-3 sm:px-5 py-2.5">
-      <div className="mx-auto max-w-[1440px] flex flex-wrap items-center justify-between gap-2.5">
+      <div className="mx-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         {/* Left: Brand & Identity */}
         <div className="flex items-center gap-2.5 shrink-0">
           <div className="flex items-center gap-2">
@@ -147,7 +147,7 @@ export const ChartSelectorBar: React.FC<ChartSelectorBarProps> = ({
         </div>
 
         {/* Center: Primary Chart Engine Selector */}
-        <div className="flex items-center gap-1 rounded-full border border-amber-200/20 bg-[#151824]/80 p-1 overflow-x-auto cosmic-scroll max-w-full">
+        <div className="flex items-center gap-1 rounded-full border border-amber-200/20 bg-[#151824]/80 p-1 overflow-x-auto cosmic-scroll max-w-full shrink min-w-0">
           {CHART_ENGINE_ITEMS.map((item) => {
             const active =
               item.id === 'planetaryReturn' ? isReturnMode : mode === item.id;

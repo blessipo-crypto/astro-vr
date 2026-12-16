@@ -1760,7 +1760,7 @@ export const Chart2DCanvas: React.FC<Chart2DCanvasProps> = ({
       <Sky2DBackdrop skyAnimations={skyAnimations} />
 
       {/* 2D Wheel Selector Bar (PC Study Mode) */}
-      <div className="relative z-10 mx-auto w-full max-w-5xl px-4 pt-1 pb-1.5 flex flex-wrap items-center justify-between gap-2">
+      <div className="wheel-toolbar relative z-10 mx-auto w-full max-w-5xl px-4 pt-1 pb-1.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5">
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="text-[11px] font-medium text-amber-200/85 mr-1 flex items-center gap-1">
             <Compass className="w-3.5 h-3.5 text-amber-300/80" />
