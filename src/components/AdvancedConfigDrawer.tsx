@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Check,
   Compass,
@@ -24,6 +24,14 @@ import {
   Wheel2DStyle,
 } from './Chart2DCanvas';
 import { ZODIAC_SIGN_STYLES, ZodiacSignStyle } from '../vr/textures';
+import {
+  getFrenchVoicePreferences,
+  isSpeechSynthesisSupported,
+  listFrenchVoices,
+  setFrenchVoicePreferences,
+  speakSingleFrenchUtterance,
+  stopFrenchSpeech,
+} from '../vr/audio';
 import {
   BODY_FONT_OPTIONS,
   GLYPH_FONT_OPTIONS,
@@ -86,6 +94,21 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
 }) => {
   const [tab, setTab] = useState<ConfigTab>('houses');
   const [houseSearch, setHouseSearch] = useState('');
+  const [frenchVoices, setFrenchVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [voicePrefs, setVoicePrefs] = useState(() => getFrenchVoicePreferences());
+
+  useEffect(() => {
+    if (!isSpeechSynthesisSupported()) return;
+    const refresh = () => setFrenchVoices(listFrenchVoices());
+    refresh();
+    window.speechSynthesis.addEventListener?.('voiceschanged', refresh);
+    return () => window.speechSynthesis.removeEventListener?.('voiceschanged', refresh);
+  }, [open]);
+
+  const updateVoicePrefs = (patch: Partial<typeof voicePrefs>) => {
+    setFrenchVoicePreferences(patch);
+    setVoicePrefs((prev) => ({ ...prev, ...patch }));
+  };
 
   const filteredHouses = useMemo(() => {
     const q = houseSearch.trim().toLowerCase();
@@ -577,6 +600,82 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
                       ))}
                     </select>
                   </div>
+                </div>
+
+                <div className="border-t border-white/10 pt-3 space-y-2.5">
+                  <div className="text-[11px] font-semibold uppercase tracking-widest text-purple-200">
+                    Voix d'Uranie
+                  </div>
+                  <div className="flex flex-wrap items-end gap-2.5">
+                    <div className="min-w-[220px] flex-1">
+                      <label className="block text-[11px] text-slate-400 mb-1">Voix française</label>
+                      <select
+                        value={voicePrefs.voiceURI ?? ''}
+                        onChange={(e) => updateVoicePrefs({ voiceURI: e.target.value || null })}
+                        className="w-full rounded-xl border border-white/15 bg-[#0b0e19] px-2.5 py-1.5 text-xs text-white"
+                      >
+                        <option value="">Automatique (la plus naturelle)</option>
+                        {frenchVoices.map((v) => (
+                          <option key={v.voiceURI} value={v.voiceURI}>
+                            {v.name} ({v.lang})
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        speakSingleFrenchUtterance(
+                          'Bonjour Philippe. Je suis Uranie. Prenons le temps de regarder votre ciel, en douceur.'
+                        )
+                      }
+                      className="rounded-full border border-amber-300/50 bg-amber-400/20 px-3 py-1.5 text-xs font-semibold text-amber-100 cursor-pointer"
+                    >
+                      Écouter
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => stopFrenchSpeech()}
+                      className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-slate-200 cursor-pointer"
+                    >
+                      Stop
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                      <label className="block text-[11px] text-slate-400 mb-1">
+                        Débit : {voicePrefs.rate.toFixed(2)} (plus bas = plus doux)
+                      </label>
+                      <input
+                        type="range"
+                        min={0.75}
+                        max={1.1}
+                        step={0.01}
+                        value={voicePrefs.rate}
+                        onChange={(e) => updateVoicePrefs({ rate: Number(e.target.value) })}
+                        className="w-full accent-amber-400"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] text-slate-400 mb-1">
+                        Hauteur : {voicePrefs.pitch.toFixed(2)} (plus bas = plus grave)
+                      </label>
+                      <input
+                        type="range"
+                        min={0.8}
+                        max={1.15}
+                        step={0.01}
+                        value={voicePrefs.pitch}
+                        onChange={(e) => updateVoicePrefs({ pitch: Number(e.target.value) })}
+                        className="w-full accent-amber-400"
+                      />
+                    </div>
+                  </div>
+                  <p className="text-[11px] leading-relaxed text-slate-400">
+                    Les voix proposées sont celles installées sur votre appareil. Sur Windows,
+                    ajoutez des voix françaises dans Paramètres, Heure et langue, Voix ; les voix
+                    « Natural » ou « Neural » sont les plus douces quand elles sont disponibles.
+                  </p>
                 </div>
               </div>
             </div>
