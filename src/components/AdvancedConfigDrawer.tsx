@@ -156,12 +156,12 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
         </div>
 
         {/* Sub-Tabs */}
-        <div className="flex items-center gap-1.5 border-b border-white/10 px-6 py-3 overflow-x-auto cosmic-scroll shrink-0">
+        <div className="flex flex-wrap items-center gap-1.5 border-b border-white/10 px-6 py-3 shrink-0">
           {[
             { id: 'houses' as const, label: '33 Maisons' },
             { id: 'aspects' as const, label: `21 Aspects (${enabledAspectTypes.length})` },
             { id: 'declinations' as const, label: `Déclinaisons (${baseChart.declinationAspects.length})` },
-            { id: 'styles' as const, label: 'Roue, Dignités & Audio' },
+            { id: 'styles' as const, label: 'Roue & Audio' },
           ].map((t) => (
             <button
               key={t.id}
