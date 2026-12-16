@@ -442,17 +442,35 @@ const StaticZodiacDialLayer: React.FC<StaticZodiacDialProps> = React.memo(
         <circle
           cx={cx}
           cy={cy}
+          r={rOuter + 12}
+          fill="none"
+          stroke={palette.rimStroke}
+          strokeWidth={0.7}
+          strokeOpacity={0.4}
+        />
+        <circle
+          cx={cx}
+          cy={cy}
           r={rOuter + 10}
           fill={palette.outerBg}
           stroke={palette.rimStroke}
-          strokeWidth={1.6}
-          strokeOpacity={0.75}
+          strokeWidth={1.4}
+          strokeOpacity={0.8}
+        />
+        <circle
+          cx={cx}
+          cy={cy}
+          r={rOuter + 6.5}
+          fill="none"
+          stroke={palette.rimStroke}
+          strokeWidth={0.6}
+          strokeOpacity={0.45}
         />
         <circle
           cx={cx}
           cy={cy}
           r={rOuter}
-          fill={palette.bandBg}
+          fill="url(#cosmicWheelBand)"
           stroke={palette.rimStroke}
           strokeWidth={2.2}
         />
@@ -502,7 +520,7 @@ const StaticZodiacDialLayer: React.FC<StaticZodiacDialProps> = React.memo(
           cx={cx}
           cy={cy}
           r={rZodiacInner}
-          fill={palette.innerBg}
+          fill="url(#cosmicWheelInner)"
           stroke={palette.rimStroke}
           strokeWidth={1.8}
         />
@@ -522,7 +540,7 @@ const StaticZodiacDialLayer: React.FC<StaticZodiacDialProps> = React.memo(
           cx={cx}
           cy={cy}
           r={rAspect}
-          fill={palette.aspectBg}
+          fill="url(#cosmicWheelAspect)"
           stroke={palette.subRimStroke}
           strokeWidth={1.2}
           strokeOpacity={0.65}
@@ -833,18 +851,24 @@ const StaticZodiacDialLayer: React.FC<StaticZodiacDialProps> = React.memo(
                       : palette.glyphStroke;
                   return (
                     <g transform={`translate(${pGlyph.x}, ${pGlyph.y})`}>
-                      {signStyle === 'jewel' && (
-                        <circle
-                          cx={0}
-                          cy={0}
-                          r={15}
-                          fill={elColor}
-                          fillOpacity={0.14}
-                          stroke={palette.rimStroke}
-                          strokeWidth={1}
-                          strokeOpacity={0.7}
-                        />
-                      )}
+                      <circle
+                        cx={0}
+                        cy={0}
+                        r={signStyle === 'jewel' ? 15.5 : 14.5}
+                        fill="url(#cosmicSignMedallion)"
+                        stroke={elColor}
+                        strokeWidth={signStyle === 'jewel' ? 1 : 0.65}
+                        strokeOpacity={signStyle === 'jewel' ? 0.75 : 0.38}
+                      />
+                      <circle
+                        cx={0}
+                        cy={0}
+                        r={signStyle === 'jewel' ? 12.5 : 11.8}
+                        fill="none"
+                        stroke={palette.rimStroke}
+                        strokeWidth={0.5}
+                        strokeOpacity={signStyle === 'jewel' ? 0.5 : 0.22}
+                      />
                       <g
                         transform="scale(0.165)"
                         fill="none"
@@ -2121,6 +2145,25 @@ export const Chart2DCanvas: React.FC<Chart2DCanvasProps> = ({
             aria-label="Roue astrologique interactive en vue 2D"
           >
             <defs>
+              <radialGradient id="cosmicWheelBand" cx="50%" cy="42%" r="65%">
+                <stop offset="0%" stopColor={palette.bandBg} />
+                <stop offset="78%" stopColor={palette.bandBg} />
+                <stop offset="100%" stopColor={palette.outerBg} />
+              </radialGradient>
+              <radialGradient id="cosmicWheelInner" cx="50%" cy="44%" r="68%">
+                <stop offset="0%" stopColor={palette.innerBg} />
+                <stop offset="82%" stopColor={palette.innerBg} />
+                <stop offset="100%" stopColor={palette.aspectBg} />
+              </radialGradient>
+              <radialGradient id="cosmicWheelAspect" cx="50%" cy="46%" r="66%">
+                <stop offset="0%" stopColor={palette.aspectBg} />
+                <stop offset="100%" stopColor={palette.outerBg} />
+              </radialGradient>
+              <radialGradient id="cosmicSignMedallion" cx="50%" cy="38%" r="72%">
+                <stop offset="0%" stopColor="#ffffff" stopOpacity={palette.isLight ? 0.5 : 0.16} />
+                <stop offset="70%" stopColor="#ffffff" stopOpacity={palette.isLight ? 0.12 : 0.04} />
+                <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+              </radialGradient>
               <radialGradient id="cosmicCentralSunGlow" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stopColor="#fde68a" stopOpacity="0.48" />
                 <stop offset="45%" stopColor="#f59e0b" stopOpacity="0.18" />

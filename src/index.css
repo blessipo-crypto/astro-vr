@@ -191,3 +191,45 @@ svg text {
     page-break-inside: avoid;
   }
 }
+
+/* Voute celeste : scintillement tres lent des couches d'etoiles */
+@keyframes celestial-twinkle {
+  0%,
+  100% {
+    opacity: 0.82;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.celestial-stars-far {
+  animation: celestial-twinkle 11s ease-in-out infinite;
+}
+
+.celestial-stars-mid {
+  animation: celestial-twinkle 8s ease-in-out infinite reverse;
+}
+
+.celestial-stars-near {
+  animation: celestial-twinkle 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .celestial-stars-far,
+  .celestial-stars-mid,
+  .celestial-stars-near {
+    animation: none;
+  }
+}
+
+/* Finitions d'interface : selection doree, focus visible net */
+::selection {
+  background: rgba(251, 191, 36, 0.32);
+  color: #fffbeb;
+}
+
+:focus-visible {
+  outline: 1.5px solid rgba(252, 211, 77, 0.75);
+  outline-offset: 2px;
+}
