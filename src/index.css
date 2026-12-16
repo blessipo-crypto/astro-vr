@@ -233,3 +233,29 @@ svg text {
   outline: 1.5px solid rgba(252, 211, 77, 0.75);
   outline-offset: 2px;
 }
+
+/* Alignement strict des barres de boutons : meme hauteur, meme axe vertical */
+header button,
+header select,
+.wheel-toolbar button,
+.wheel-toolbar select,
+.interp-tabs button {
+  height: 1.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding-top: 0;
+  padding-bottom: 0;
+  vertical-align: middle;
+}
+
+.bottom-nav button {
+  height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding-top: 0;
+  padding-bottom: 0;
+}

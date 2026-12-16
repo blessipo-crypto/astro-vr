@@ -71,7 +71,7 @@ export const FloatingPillNav: React.FC<FloatingPillNavProps> = ({
       aria-label="Navigation principale Cosmic Insights"
       className="no-print fixed bottom-3 left-1/2 z-30 -translate-x-1/2 max-w-[96vw]"
     >
-      <div className="flex items-center gap-1 rounded-full border border-amber-200/30 bg-[#151824]/88 backdrop-blur-2xl p-1.5 shadow-[0_14px_45px_rgba(0,0,0,0.75)] ring-1 ring-amber-300/10 overflow-x-auto cosmic-scroll">
+      <div className="bottom-nav flex items-center gap-1 rounded-full border border-amber-200/30 bg-[#151824]/88 backdrop-blur-2xl p-1.5 shadow-[0_14px_45px_rgba(0,0,0,0.75)] ring-1 ring-amber-300/10 overflow-x-auto cosmic-scroll">
         {PILL_ITEMS.map((item) => {
           const Icon =
             item.id === 'admin' && protectionLocked && !isAdminUnlocked ? Lock : item.icon;
