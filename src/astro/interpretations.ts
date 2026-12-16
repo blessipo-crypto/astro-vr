@@ -139,6 +139,9 @@ export interface SolarReturnSynthesisReport {
   headline: string;
   subtitle: string;
   executiveSynthesis: string;
+  yearTheme: { title: string; text: string };
+  profection: { age: number; houseRoman: string; houseTitle: string; lordName: string; text: string };
+  repeatedAspects: string[];
   aspectClimate: {
     rsToNatal: { harmonious: number; tense: number; fusion: number; total: number };
     rsInternal: { harmonious: number; tense: number; fusion: number; total: number };
@@ -154,10 +157,16 @@ export interface SolarReturnSynthesisReport {
   plainTextExport: string;
 }
 
+export interface SynthesisPoint {
+  label: string;
+  text: string;
+}
+
 export interface ChartInterpretationReport {
   headline: string;
   subtitle: string;
   synthesis: string;
+  synthesisPoints?: SynthesisPoint[];
   sections: InterpretationSection[];
   detailedContextLabel?: string;
   detailedPlanets?: DetailedPlanetInterpretation[];
@@ -447,6 +456,92 @@ function summarizeAspectToneFr(harmony: 'harmonious' | 'tense' | 'fusion', orb: 
   if (harmony === 'harmonious') return `soutien fluide (${tightness}, ${orb.toFixed(1)}°)`;
   if (harmony === 'tense') return `défi moteur demandant ajustement (${tightness}, ${orb.toFixed(1)}°)`;
   return `fusion directe et amplificatrice (${tightness}, ${orb.toFixed(1)}°)`;
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Synthese affinee : dominance, stelliums, tensions et ressources    */
+/* ------------------------------------------------------------------ */
+
+interface DominantPlanetScore {
+  planetId: PlanetId;
+  symbol: string;
+  name: string;
+  score: number;
+  reasons: string[];
+}
+
+function computeDominantPlanets(chart: AstroChart): DominantPlanetScore[] {
+  const ascRulerName = chart.ascSign.ruler.toLowerCase();
+  const mcRulerName = chart.mcSign.ruler.toLowerCase();
+  return chart.planets
+    .filter((p) => p.id !== 'northNode')
+    .map((p) => {
+      const reasons: string[] = [];
+      let score = 0;
+      if (p.name.toLowerCase() === ascRulerName) {
+        score += 5;
+        reasons.push("maître d'Ascendant");
+      }
+      if (p.name.toLowerCase() === mcRulerName) {
+        score += 3.5;
+        reasons.push('maître du Milieu du Ciel');
+      }
+      if (p.id === 'sun' || p.id === 'moon') {
+        score += 3;
+        reasons.push(p.id === 'sun' ? 'luminaire solaire' : 'luminaire lunaire');
+      }
+      if ([1, 4, 7, 10].includes(p.house)) {
+        score += 3.5;
+        reasons.push(`angulaire en Maison ${chart.houses[p.house - 1].roman}`);
+      } else if ([2, 5, 8, 11].includes(p.house)) {
+        score += 1.2;
+      }
+      const dignity = getPlanetDignity(p.id, p.sign.index);
+      if (dignity.status === 'Domicile' || dignity.status === 'Exaltation') {
+        score += 2.5;
+        reasons.push(`en ${dignity.status.toLowerCase()}`);
+      } else if (dignity.status === 'Exil' || dignity.status === 'Chute') {
+        score -= 1;
+        reasons.push(`en ${dignity.status.toLowerCase()}`);
+      }
+      const aspects = chart.aspects.filter((a) => a.planetA === p.id || a.planetB === p.id);
+      for (const a of aspects) score += a.orb <= 2 ? 1.4 : a.orb <= 4 ? 0.8 : 0.4;
+      if (aspects.length >= 5) reasons.push(`très aspectée (${aspects.length} aspects)`);
+      if (p.retrograde) score += 0.4;
+      return { planetId: p.id, symbol: p.symbol, name: p.name, score, reasons };
+    })
+    .sort((a, b) => b.score - a.score);
+}
+
+function detectStelliums(chart: AstroChart): string[] {
+  const results: string[] = [];
+  const bySign = new Map<string, string[]>();
+  const byHouse = new Map<number, string[]>();
+  for (const p of chart.planets) {
+    if (p.id === 'northNode') continue;
+    bySign.set(p.sign.name, [...(bySign.get(p.sign.name) ?? []), p.name]);
+    byHouse.set(p.house, [...(byHouse.get(p.house) ?? []), p.name]);
+  }
+  for (const [sign, names] of bySign) {
+    if (names.length >= 3) results.push(`amas en ${sign} (${names.join(', ')})`);
+  }
+  for (const [house, names] of byHouse) {
+    if (names.length >= 3) {
+      results.push(`amas en Maison ${chart.houses[house - 1].roman} (${names.join(', ')})`);
+    }
+  }
+  return results;
+}
+
+function detectUnaspectedPlanets(chart: AstroChart): string[] {
+  return chart.planets
+    .filter(
+      (p) =>
+        p.id !== 'northNode' &&
+        !chart.aspects.some((a) => a.planetA === p.id || a.planetB === p.id)
+    )
+    .map((p) => `${p.symbol} ${p.name}`);
 }
 
 function buildSolarReturnSynthesis(params: {
@@ -807,6 +902,48 @@ function buildSolarReturnSynthesis(params: {
       : `Vigilance constructive : avec un climat globalement fluide (${totalHarm} aspects harmoniques), veillez à maintenir un cap concret pour ne pas laisser passer les opportunités.`,
   ];
 
+  // 6bis. Theme d'annee, profection annuelle et aspects repetes
+  const srLunarPhase = getLunarPhaseInfo(srSun.longitude, srMoon.longitude);
+  const yearTheme = {
+    title: `Année ${solarReturnAnalysis.ascInNatalHouse.title} · Soleil en Maison ${solarReturnAnalysis.sunInSrHouse.roman} RS`,
+    text: `Le décor de l'année est planté par l'Ascendant RS en ${srChart.ascSign.name} dans votre Maison ${solarReturnAnalysis.ascInNatalHouse.roman} natale (${solarReturnAnalysis.ascInNatalHouse.title}), et le cœur de l'année bat en Maison ${solarReturnAnalysis.sunInSrHouse.roman} RS (${solarReturnAnalysis.sunInSrHouse.title}). La Lune RS en ${srMoon.sign.name} (Maison ${solarReturnAnalysis.moonInSrHouse.roman} RS), en phase de ${srLunarPhase.name.toLowerCase()}, donne le climat émotionnel quotidien. Relation à l'Ascendant natal : ${solarReturnAnalysis.ascRelationToNatal.label.toLowerCase()} (${solarReturnAnalysis.ascRelationToNatal.angleDeg}°).`,
+  };
+
+  const ageAtReturn = Math.max(
+    0,
+    Math.round((srChart.date.getTime() - baseChart.date.getTime()) / (365.2425 * 24 * 3600 * 1000))
+  );
+  const profectedHouse = baseChart.houses[ageAtReturn % 12];
+  const profectionLordNatal =
+    baseChart.planets.find(
+      (pl) => pl.name.toLowerCase() === profectedHouse.sign.ruler.toLowerCase()
+    ) ?? null;
+  const profectionLordSr = profectionLordNatal
+    ? (srChart.planets.find((pl) => pl.id === profectionLordNatal.id) ?? null)
+    : null;
+  const profection = {
+    age: ageAtReturn,
+    houseRoman: profectedHouse.roman,
+    houseTitle: profectedHouse.title,
+    lordName: profectedHouse.sign.ruler,
+    text: `À ${ageAtReturn} ans, la profection annuelle active votre Maison ${profectedHouse.roman} natale (${profectedHouse.title}, cuspide en ${profectedHouse.sign.name}). Son maître, ${profectedHouse.sign.ruler}${profectionLordNatal ? `, natal en ${profectionLordNatal.sign.name} (Maison ${baseChart.houses[profectionLordNatal.house - 1].roman})` : ''}${profectionLordSr ? ` et en Maison ${srChart.houses[profectionLordSr.house - 1].roman} RS cette année` : ''}, devient le seigneur du temps : ses transits et ses aspects annuels méritent une attention particulière.`,
+  };
+
+  const natalAspectKeys = new Map<string, string>();
+  for (const a of baseChart.aspects) {
+    const key = [a.planetA, a.planetB].sort().join('-') + ':' + a.label;
+    natalAspectKeys.set(key, `${a.planetASymbol} ${a.planetAName} ${a.symbol} ${a.planetBSymbol} ${a.planetBName}`);
+  }
+  const repeatedAspects: string[] = [];
+  for (const a of srInternalSorted) {
+    const key = [a.planetA, a.planetB].sort().join('-') + ':' + a.label;
+    if (natalAspectKeys.has(key)) {
+      repeatedAspects.push(
+        `${a.planetASymbol} ${a.planetAName} ${a.symbol} ${a.planetBSymbol} ${a.planetBName} (${a.label}, orbe RS ${a.orb.toFixed(1)}°) répète l'aspect natal : ce motif de fond est réactivé cette année.`
+      );
+    }
+  }
+
   // 7. Plain-Text Export for Clipboard / Sharing
   const plainTextExport = [
     `SYNTHÈSE RÉVOLUTION SOLAIRE ${year} — ${srChart.cityName}`,
@@ -814,6 +951,15 @@ function buildSolarReturnSynthesis(params: {
     '',
     '1. SYNTHÈSE CROISÉE (PLANÈTES + MAISONS + ASPECTS)',
     executiveSynthesis,
+    '',
+    `THÈME D'ANNÉE : ${yearTheme.title}`,
+    yearTheme.text,
+    '',
+    `PROFECTION ANNUELLE (${profection.age} ans) : Maison ${profection.houseRoman} natale, maître ${profection.lordName}`,
+    profection.text,
+    ...(repeatedAspects.length > 0
+      ? ['', 'ASPECTS RÉPÉTÉS DU NATAL', ...repeatedAspects.map((r) => `- ${r}`)]
+      : []),
     '',
     '2. PLANÈTES-PILIERS DE L’ANNÉE',
     ...pillarPlanets.map(
@@ -839,6 +985,9 @@ function buildSolarReturnSynthesis(params: {
     headline: `Synthèse Révolution Solaire ${year} (Planètes + Maisons + Aspects)`,
     subtitle: `${srChart.cityName} · ${climateLabel} · ASC RS ${solarReturnAnalysis.ascDegFormatted} ${srChart.ascSign.name}`,
     executiveSynthesis,
+    yearTheme,
+    profection,
+    repeatedAspects,
     aspectClimate: {
       rsToNatal: rsToNatalCounts,
       rsInternal: rsInternalCounts,
@@ -1029,10 +1178,66 @@ export function generateChartInterpretation(params: {
         planetB: a.planetB,
       }));
 
+    const dominants = computeDominantPlanets(baseChart);
+    const topDominant = dominants[0];
+    const secondDominant = dominants[1];
+    const stelliums = detectStelliums(baseChart);
+    const unaspected = detectUnaspectedPlanets(baseChart);
+    const sortedAspects = [...baseChart.aspects].sort((a, b) => a.orb - b.orb);
+    const mainTension = sortedAspects.find((a) => a.harmony === 'tense');
+    const mainResource = sortedAspects.find((a) => a.harmony === 'harmonious');
+    const weakestElement = (Object.entries(baseChart.elements) as Array<[ElementType, number]>).sort(
+      (a, b) => a[1] - b[1]
+    )[0];
+
+    const synthesisPoints: SynthesisPoint[] = [
+      {
+        label: 'Fil conducteur',
+        text: `${topDominant.symbol} ${topDominant.name} domine le thème (${topDominant.reasons.join(', ')})${secondDominant ? `, suivi de ${secondDominant.symbol} ${secondDominant.name}` : ''}. C'est par cette fonction que le reste du ciel s'organise le plus volontiers.`,
+      },
+      {
+        label: 'Tempérament',
+        text: `Dominante ${domEl}, modalité ${dominantModality} : ${ELEMENT_TEMPERAMENT[domEl]}, avec ${modalityDesc}. L'élément ${weakestElement[0]} est le moins nourri (${weakestElement[1]}) : c'est le registre à cultiver consciemment pour équilibrer l'ensemble.`,
+      },
+      ...(stelliums.length > 0
+        ? [
+            {
+              label: 'Concentration',
+              text: `Le ciel se concentre : ${stelliums.join(' ; ')}. Ces zones portent l'essentiel de l'énergie et des événements marquants.`,
+            },
+          ]
+        : []),
+      ...(mainTension
+        ? [
+            {
+              label: 'Tension majeure',
+              text: `${mainTension.planetASymbol} ${mainTension.planetAName} ${mainTension.symbol} ${mainTension.planetBSymbol} ${mainTension.planetBName} (${mainTension.label}, orbe ${mainTension.orb.toFixed(1)}°) : le défi structurant du thème, celui qui fait grandir quand on cesse de le subir.`,
+            },
+          ]
+        : []),
+      ...(mainResource
+        ? [
+            {
+              label: 'Ressource majeure',
+              text: `${mainResource.planetASymbol} ${mainResource.planetAName} ${mainResource.symbol} ${mainResource.planetBSymbol} ${mainResource.planetBName} (${mainResource.label}, orbe ${mainResource.orb.toFixed(1)}°) : l'appui naturel sur lequel revenir dans les passages difficiles.`,
+            },
+          ]
+        : []),
+      ...(unaspected.length > 0
+        ? [
+            {
+              label: 'Planète libre',
+              text: `${unaspected.join(', ')} sans aspect majeur : une fonction autonome, qui s'exprime par à-coups mais sans compromis.`,
+            },
+          ]
+        : []),
+    ];
+
     return {
       headline: 'Interprétation Complète du Thème Natal',
       subtitle: `${sunLabel} · Lune ${moonLabel} · ASC ${ascLabel}`,
-      synthesis: `Ce thème natal s’organise autour d’une dominante ${domEl} et d’une modalité ${dominantModality}, révélant ${ELEMENT_TEMPERAMENT[domEl]}, ainsi que ${modalityDesc}. Né sous une ${lunarPhase.name} (écart Soleil–Lune ${lunarPhase.angleDeg}°), ce ciel articule la volonté solaire en ${sunLabel} (Maison ${sunHouse.roman}) et l’instinct lunaire en ${moonLabel} (Maison ${moonHouse.roman}). ${getHemisphereBalance(baseChart)}`,
+      synthesis: `Le fil conducteur de ce thème est ${topDominant.symbol} ${topDominant.name} (${topDominant.reasons.join(', ')}), dans un ciel à dominante ${domEl} et modalité ${dominantModality} : ${ELEMENT_TEMPERAMENT[domEl]}, avec ${modalityDesc}.\n\nNé sous une ${lunarPhase.name} (écart Soleil–Lune ${lunarPhase.angleDeg}°), ce ciel articule la volonté solaire en ${sunLabel} (Maison ${sunHouse.roman}) et l’instinct lunaire en ${moonLabel} (Maison ${moonHouse.roman}), sous un Ascendant ${ascLabel} dont le maître oriente la trajectoire.${stelliums.length > 0 ? ` L'énergie se concentre en ${stelliums.join(' et ')}.` : ''} ${getHemisphereBalance(baseChart)}`,
+      synthesisPoints,
       detailedContextLabel: 'Thème Natal seul',
       detailedPlanets,
       detailedHouses,
@@ -1261,6 +1466,21 @@ export function generateChartInterpretation(params: {
       headline: `Interprétation Complète de la Révolution Solaire ${outerChart.date.getFullYear()}`,
       subtitle: `${outerChart.cityName} · ASC RS ${solarReturnAnalysis.ascDegFormatted} ${srAscLabel} → M.${solarReturnAnalysis.ascInNatalHouse.roman} natale`,
       synthesis: solarReturnSynthesis.executiveSynthesis,
+      synthesisPoints: [
+        { label: "Thème d'année", text: solarReturnSynthesis.yearTheme.text },
+        {
+          label: `Profection · ${solarReturnSynthesis.profection.age} ans`,
+          text: solarReturnSynthesis.profection.text,
+        },
+        ...(solarReturnSynthesis.repeatedAspects.length > 0
+          ? [
+              {
+                label: 'Aspects répétés du natal',
+                text: solarReturnSynthesis.repeatedAspects.join(' '),
+              },
+            ]
+          : []),
+      ],
       detailedContextLabel: `Révolution Solaire ${outerChart.date.getFullYear()}`,
       detailedPlanets,
       detailedHouses,

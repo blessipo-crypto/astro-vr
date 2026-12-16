@@ -223,7 +223,22 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 <Sparkles className="w-3.5 h-3.5 text-amber-300/80" />
                 <span>Essence du thème</span>
               </div>
-              <p className="leading-relaxed text-slate-200">{interpretation.synthesis}</p>
+              <p className="leading-relaxed text-slate-200 whitespace-pre-line">{interpretation.synthesis}</p>
+              {interpretation.synthesisPoints && interpretation.synthesisPoints.length > 0 && (
+                <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                  {interpretation.synthesisPoints.map((point) => (
+                    <div
+                      key={point.label}
+                      className="rounded-xl border border-amber-300/15 bg-black/25 px-3 py-2.5"
+                    >
+                      <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-amber-300/90">
+                        {point.label}
+                      </div>
+                      <p className="mt-1 text-[11px] leading-relaxed text-slate-200">{point.text}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
             {mode === 'solarReturn' && solarReturnAnalysis && outerChart && (

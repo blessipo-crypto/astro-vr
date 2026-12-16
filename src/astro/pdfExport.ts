@@ -401,6 +401,11 @@ export async function exportChartReportToPdf(
   // Synthesis & Main Sections
   drawSectionHeading(`Synthese : ${interpretation.headline}`);
   drawParagraph(interpretation.synthesis, 9.2, [15, 23, 42]);
+  if (interpretation.synthesisPoints) {
+    for (const point of interpretation.synthesisPoints) {
+      drawParagraph(`${point.label} : ${point.text}`, 8.5, [71, 53, 15], 2);
+    }
+  }
 
   if (interpretation.solarReturnSynthesis) {
     const srs = interpretation.solarReturnSynthesis;
