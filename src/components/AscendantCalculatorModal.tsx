@@ -7,6 +7,7 @@ import {
   NatalProfile,
   searchPlacesByQuery,
 } from '../astro/astroEngine';
+import { guessTimeZoneForCity, profileTimeZone, zonedLocalToUtc } from '../astro/timezone';
 import { getAscendantDeepInterpretation } from '../astro/astroKnowledge';
 import { transposeLongitudeToChinese } from '../astro/chineseAstrology';
 import { VoiceDictationButton } from './VoiceDictationButton';
@@ -142,9 +143,13 @@ export const AscendantCalculatorModal: React.FC<AscendantCalculatorModalProps> =
   }, [customLoc, cityId]);
 
   const result = useMemo(() => {
-    const dt = new Date(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute);
+    const preset = CITY_PRESETS.find((c) => c.id === cityId);
+    const tz = customLoc
+      ? profileTimeZone(initialProfile, preset)
+      : guessTimeZoneForCity(preset);
+    const dt = zonedLocalToUtc(dateIso, tz);
     return calculateAscendantOnly(dt, activeLoc.latitude, activeLoc.longitude, activeLoc.name);
-  }, [parts, activeLoc]);
+  }, [parts, activeLoc, cityId, customLoc, dateIso, initialProfile]);
 
   const deep = useMemo(
     () => getAscendantDeepInterpretation(result.ascSign, result.ascDegInSign),

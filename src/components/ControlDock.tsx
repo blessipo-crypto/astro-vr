@@ -38,6 +38,12 @@ import {
 } from '../astro/astroEngine';
 import { ZodiacTradition } from '../astro/chineseAstrology';
 import {
+  COMMON_TIMEZONES,
+  profileBirthUtc,
+  profileTimeZone,
+  utcOffsetLabel,
+} from '../astro/timezone';
+import {
   AspectFilter,
   CameraPreset,
   SceneDisplayFocus,
@@ -1096,6 +1102,61 @@ export const ControlDock: React.FC<ControlDockProps> = ({
                     +1h
                   </button>
                 </div>
+              </div>
+
+              <div className="col-span-2 md:col-span-3">
+                <label htmlFor="natal-timezone" className="block text-[11px] text-slate-300 mb-1">
+                  Fuseau du lieu de naissance
+                </label>
+                <select
+                  id="natal-timezone"
+                  value={profileTimeZone(
+                    draftProfile,
+                    CITY_PRESETS.find((c) => c.id === draftProfile.cityId)
+                  )}
+                  onChange={(e) => onDraftProfileChange({ birthTimeZone: e.target.value })}
+                  className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-2.5 py-1.5 text-xs text-white focus:border-amber-300/60 focus:ring-1 focus:ring-amber-300/40 outline-none transition-all cursor-pointer"
+                >
+                  {COMMON_TIMEZONES.map((tz) => (
+                    <option key={tz.id} value={tz.id}>
+                      {tz.label}
+                    </option>
+                  ))}
+                  {!COMMON_TIMEZONES.some(
+                    (tz) =>
+                      tz.id ===
+                      profileTimeZone(
+                        draftProfile,
+                        CITY_PRESETS.find((c) => c.id === draftProfile.cityId)
+                      )
+                  ) && (
+                    <option
+                      value={profileTimeZone(
+                        draftProfile,
+                        CITY_PRESETS.find((c) => c.id === draftProfile.cityId)
+                      )}
+                    >
+                      {profileTimeZone(
+                        draftProfile,
+                        CITY_PRESETS.find((c) => c.id === draftProfile.cityId)
+                      )}
+                    </option>
+                  )}
+                </select>
+                <p className="mt-1 text-[10px] leading-snug text-slate-400">
+                  Heure locale convertie en UTC (
+                  {utcOffsetLabel(
+                    profileBirthUtc(
+                      draftProfile,
+                      CITY_PRESETS.find((c) => c.id === draftProfile.cityId)
+                    ),
+                    profileTimeZone(
+                      draftProfile,
+                      CITY_PRESETS.find((c) => c.id === draftProfile.cityId)
+                    )
+                  )}
+                  ) avec les règles historiques d'heure d'été.
+                </p>
               </div>
 
               <div className="col-span-2 md:col-span-2">

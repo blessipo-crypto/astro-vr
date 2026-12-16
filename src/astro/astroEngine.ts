@@ -855,7 +855,8 @@ export type ChartMode =
 export interface NatalProfile {
   id: string;
   name: string;
-  birthDateIso: string; // YYYY-MM-DDTHH:mm
+  birthDateIso: string; // YYYY-MM-DDTHH:mm, heure locale du lieu de naissance
+  birthTimeZone?: string; // fuseau IANA du lieu de naissance (ex. Europe/Paris)
   cityId: string;
   customCityName?: string;
   customLat?: number;
