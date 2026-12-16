@@ -46,14 +46,27 @@ interface CreatorProfile {
 }
 
 const DEFAULT_CREATOR_PROFILE: CreatorProfile = {
-  name: 'P. Lavagna (blessipo-crypto) & Audrey',
-  role: 'Créateurs & Concepteurs d’Uranie VR',
-  bio: 'Passionnés d’astrologie, d’astronomie et d’univers 3D immersifs, nous avons imaginé Uranie VR pour transformer la lecture du thème astral en un véritable observatoire céleste interactif sur Meta Quest et PC.',
-  dedication:
-    'Merci Audrey (grande astrologue) pour ces précieux conseils en astrologie, aussi grande que ta connaissance, sans quoi rien n’aurait été possible.',
+  name: 'P. Lavagna (blessipo-crypto)',
+  role: 'Créateur & Concepteur d’Uranie VR',
+  bio: 'Passionné d’astrologie, d’astronomie et d’univers 3D immersifs, j’ai imaginé Uranie VR pour transformer la lecture du thème astral en un véritable observatoire céleste interactif sur Meta Quest et PC.',
+  dedication: '',
   projectUrl: 'https://github.com/blessipo-crypto/astro-vr',
   contact: 'lavagna.p@gmail.com',
 };
+
+// Retire toute mention d'une personne ne souhaitant plus etre citee,
+// y compris dans un profil createur enregistre par une ancienne version.
+function sanitizeCreatorProfile(profile: CreatorProfile): CreatorProfile {
+  const cleaned = { ...profile };
+  (Object.keys(DEFAULT_CREATOR_PROFILE) as Array<keyof CreatorProfile>).forEach((key) => {
+    if (new RegExp(['aud', 'rey'].join(''), 'i').test(cleaned[key])) {
+      cleaned[key] = DEFAULT_CREATOR_PROFILE[key];
+    }
+  });
+  if (/nous avons imaginé/i.test(cleaned.bio)) cleaned.bio = DEFAULT_CREATOR_PROFILE.bio;
+  if (/créateurs/i.test(cleaned.role)) cleaned.role = DEFAULT_CREATOR_PROFILE.role;
+  return cleaned;
+}
 
 interface AboutCreatorModalProps {
   open: boolean;
@@ -79,7 +92,7 @@ export const AboutCreatorModal: React.FC<AboutCreatorModalProps> = ({
       const raw = localStorage.getItem(CREATOR_STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as Partial<CreatorProfile>;
-        return { ...DEFAULT_CREATOR_PROFILE, ...parsed };
+        return sanitizeCreatorProfile({ ...DEFAULT_CREATOR_PROFILE, ...parsed });
       }
     } catch {
       // Ignore storage errors
