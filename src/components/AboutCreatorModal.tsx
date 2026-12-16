@@ -28,9 +28,8 @@ import {
   isSpeechSynthesisSupported,
   MUSIC_STYLES,
   MusicStyleId,
-  pickFrenchVoice,
   stopFrenchSpeech,
-  getFrenchVoicePreferences,
+  speakSingleFrenchUtterance,
 } from '../vr/audio';
 
 const CREATOR_STORAGE_KEY = 'uranie_vr_creator_profile_v1';
@@ -177,52 +176,35 @@ export const AboutCreatorModal: React.FC<AboutCreatorModalProps> = ({
       }
 
       try {
-        window.speechSynthesis.cancel();
         const chapter = INTRO_NARRATION_CHAPTERS[index];
-        const utter = new SpeechSynthesisUtterance(chapter.text);
-        const frVoice = pickFrenchVoice();
-        if (frVoice) {
-          utter.voice = frVoice;
-          utter.lang = frVoice.lang;
-        } else {
-          utter.lang = 'fr-FR';
-        }
-        const voicePrefs = getFrenchVoicePreferences();
-        utter.rate = voicePrefs.rate;
-        utter.pitch = voicePrefs.pitch;
-        utter.volume = 1.0;
-
-        utter.onstart = () => {
-          if (runTokenRef.current !== token) return;
-          setNeedsUserClickForAudio(false);
-          esotericIntroMusic.setDucked(true);
-        };
-
-        utter.onend = () => {
-          if (runTokenRef.current !== token || !tourActiveRef.current) return;
-          if (index + 1 < INTRO_NARRATION_CHAPTERS.length) {
-            window.setTimeout(() => {
-              if (runTokenRef.current !== token || !tourActiveRef.current) return;
-              speakChapterAt(index + 1);
-            }, 450);
-          } else {
-            tourActiveRef.current = false;
-            setTourPlaying(false);
-            esotericIntroMusic.setDucked(false);
-          }
-        };
-
-        utter.onerror = (ev) => {
-          if (runTokenRef.current !== token) return;
-          if (ev.error === 'not-allowed') {
+        const started = speakSingleFrenchUtterance(chapter.text, {
+          onStart: () => {
+            if (runTokenRef.current !== token) return;
+            setNeedsUserClickForAudio(false);
+            esotericIntroMusic.setDucked(true);
+          },
+          onEnd: () => {
+            if (runTokenRef.current !== token || !tourActiveRef.current) return;
+            if (index + 1 < INTRO_NARRATION_CHAPTERS.length) {
+              window.setTimeout(() => {
+                if (runTokenRef.current !== token || !tourActiveRef.current) return;
+                speakChapterAt(index + 1);
+              }, 450);
+            } else {
+              tourActiveRef.current = false;
+              setTourPlaying(false);
+              esotericIntroMusic.setDucked(false);
+            }
+          },
+          onError: () => {
+            if (runTokenRef.current !== token) return;
             setNeedsUserClickForAudio(true);
             tourActiveRef.current = false;
             setTourPlaying(false);
             esotericIntroMusic.setDucked(false);
-          }
-        };
-
-        window.speechSynthesis.speak(utter);
+          },
+        });
+        if (!started) throw new Error('Synthese vocale indisponible');
       } catch {
         setTourPlaying(false);
         tourActiveRef.current = false;
