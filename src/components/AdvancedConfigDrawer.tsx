@@ -96,6 +96,53 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
   const [houseSearch, setHouseSearch] = useState('');
   const [frenchVoices, setFrenchVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [voicePrefs, setVoicePrefs] = useState(() => getFrenchVoicePreferences());
+  const [siwisStored, setSiwisStored] = useState<boolean | null>(null);
+  const [siwisProgress, setSiwisProgress] = useState<number | null>(null);
+  const [siwisError, setSiwisError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    let cancelled = false;
+    void import('../vr/piperVoice')
+      .then(({ isSiwisStored }) => isSiwisStored())
+      .then((stored) => {
+        if (!cancelled) setSiwisStored(stored);
+      })
+      .catch(() => {
+        if (!cancelled) setSiwisStored(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [open]);
+
+  const handleDownloadSiwis = async () => {
+    setSiwisError(null);
+    setSiwisProgress(0);
+    try {
+      const { downloadSiwis } = await import('../vr/piperVoice');
+      await downloadSiwis((percent) => setSiwisProgress(percent));
+      setSiwisStored(true);
+      setFrenchVoicePreferences({ engine: 'piper' });
+      setVoicePrefs((prev) => ({ ...prev, engine: 'piper' }));
+    } catch {
+      setSiwisError('Téléchargement impossible. Vérifiez la connexion internet puis réessayez.');
+    } finally {
+      setSiwisProgress(null);
+    }
+  };
+
+  const handleRemoveSiwis = async () => {
+    try {
+      const { removeSiwis } = await import('../vr/piperVoice');
+      await removeSiwis();
+      setSiwisStored(false);
+      setFrenchVoicePreferences({ engine: 'system' });
+      setVoicePrefs((prev) => ({ ...prev, engine: 'system' }));
+    } catch {
+      setSiwisError('Suppression impossible pour le moment.');
+    }
+  };
 
   useEffect(() => {
     if (!isSpeechSynthesisSupported()) return;
@@ -606,6 +653,71 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
                   <div className="text-[11px] font-semibold uppercase tracking-widest text-purple-200">
                     Voix d'Uranie
                   </div>
+                  <div className="rounded-xl border border-amber-300/25 bg-amber-400/[0.06] p-3 space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <div className="text-xs font-semibold text-amber-100">
+                          Siwis, voix neuronale naturelle
+                        </div>
+                        <div className="text-[11px] text-slate-400">
+                          {siwisStored
+                            ? 'Installée sur cet appareil, fonctionne hors-ligne.'
+                            : 'Téléchargement unique d’environ 90 Mo, ensuite 100 % locale et hors-ligne.'}
+                        </div>
+                      </div>
+                      {siwisStored ? (
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => updateVoicePrefs({ engine: 'piper' })}
+                            className={`rounded-full border px-3 py-1.5 text-xs font-semibold cursor-pointer ${
+                              voicePrefs.engine === 'piper'
+                                ? 'border-amber-300/60 bg-amber-400/25 text-amber-50'
+                                : 'border-white/15 bg-white/[0.04] text-slate-200'
+                            }`}
+                          >
+                            {voicePrefs.engine === 'piper' ? 'Siwis active' : 'Utiliser Siwis'}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => void handleRemoveSiwis()}
+                            className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-slate-300 cursor-pointer"
+                          >
+                            Supprimer
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          disabled={siwisProgress !== null}
+                          onClick={() => void handleDownloadSiwis()}
+                          className="rounded-full border border-amber-300/50 bg-amber-400/20 px-3 py-1.5 text-xs font-semibold text-amber-100 cursor-pointer disabled:opacity-60"
+                        >
+                          {siwisProgress !== null
+                            ? `Téléchargement… ${siwisProgress} %`
+                            : 'Télécharger Siwis'}
+                        </button>
+                      )}
+                    </div>
+                    {siwisProgress !== null && (
+                      <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
+                        <div
+                          className="h-full rounded-full bg-amber-400 transition-all"
+                          style={{ width: `${siwisProgress}%` }}
+                        />
+                      </div>
+                    )}
+                    {siwisError && <p className="text-[11px] text-red-300">{siwisError}</p>}
+                    {siwisStored && voicePrefs.engine === 'piper' && (
+                      <button
+                        type="button"
+                        onClick={() => updateVoicePrefs({ engine: 'system' })}
+                        className="text-[11px] font-semibold text-slate-300 underline cursor-pointer"
+                      >
+                        Revenir à la voix du système
+                      </button>
+                    )}
+                  </div>
                   <div className="flex flex-wrap items-end gap-2.5">
                     <div className="min-w-[220px] flex-1">
                       <label className="block text-[11px] text-slate-400 mb-1">Voix française</label>
@@ -672,9 +784,9 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
                     </div>
                   </div>
                   <p className="text-[11px] leading-relaxed text-slate-400">
-                    Les voix proposées sont celles installées sur votre appareil. Sur Windows,
-                    ajoutez des voix françaises dans Paramètres, Heure et langue, Voix ; les voix
-                    « Natural » ou « Neural » sont les plus douces quand elles sont disponibles.
+                    La liste ci-dessus contient les voix du système. Les voix « Natural » de Windows
+                    sont réservées au Narrateur : Siwis est l'alternative naturelle intégrée à Uranie.
+                    Le curseur de hauteur ne s'applique qu'aux voix du système.
                   </p>
                 </div>
               </div>

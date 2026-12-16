@@ -666,6 +666,7 @@ export function isSpeechSynthesisSupported(): boolean {
 const VOICE_URI_STORAGE_KEY = 'uranie_vr_voice_uri_v1';
 const VOICE_RATE_STORAGE_KEY = 'uranie_vr_voice_rate_v1';
 const VOICE_PITCH_STORAGE_KEY = 'uranie_vr_voice_pitch_v1';
+const VOICE_ENGINE_STORAGE_KEY = 'uranie_vr_voice_engine_v1';
 // Defauts doux : debit un peu lent, hauteur legerement grave.
 export const DEFAULT_VOICE_RATE = 0.92;
 export const DEFAULT_VOICE_PITCH = 0.96;
@@ -674,13 +675,16 @@ export interface FrenchVoicePreferences {
   voiceURI: string | null;
   rate: number;
   pitch: number;
+  engine: 'system' | 'piper';
 }
 
 export function getFrenchVoicePreferences(): FrenchVoicePreferences {
   let voiceURI: string | null = null;
   let rate = DEFAULT_VOICE_RATE;
   let pitch = DEFAULT_VOICE_PITCH;
+  let engine: 'system' | 'piper' = 'system';
   try {
+    if (localStorage.getItem(VOICE_ENGINE_STORAGE_KEY) === 'piper') engine = 'piper';
     voiceURI = localStorage.getItem(VOICE_URI_STORAGE_KEY) || null;
     const savedRate = Number(localStorage.getItem(VOICE_RATE_STORAGE_KEY));
     if (Number.isFinite(savedRate) && savedRate >= 0.7 && savedRate <= 1.2) rate = savedRate;
@@ -689,7 +693,7 @@ export function getFrenchVoicePreferences(): FrenchVoicePreferences {
   } catch {
     // Stockage indisponible : valeurs par defaut.
   }
-  return { voiceURI, rate, pitch };
+  return { voiceURI, rate, pitch, engine };
 }
 
 export function setFrenchVoicePreferences(patch: Partial<FrenchVoicePreferences>): void {
@@ -700,6 +704,7 @@ export function setFrenchVoicePreferences(patch: Partial<FrenchVoicePreferences>
     }
     if (patch.rate !== undefined) localStorage.setItem(VOICE_RATE_STORAGE_KEY, String(patch.rate));
     if (patch.pitch !== undefined) localStorage.setItem(VOICE_PITCH_STORAGE_KEY, String(patch.pitch));
+    if (patch.engine !== undefined) localStorage.setItem(VOICE_ENGINE_STORAGE_KEY, patch.engine);
   } catch {
     // Ignore storage errors.
   }
@@ -744,7 +749,7 @@ export function pickFrenchVoice(): SpeechSynthesisVoice | null {
 
 // Decoupage en phrases courtes : prosodie plus naturelle et pauses respiratoires,
 // et contourne les coupures des longues utterances sur certains moteurs.
-function splitIntoSpeechChunks(text: string): string[] {
+export function splitIntoSpeechChunks(text: string): string[] {
   const sentences = text
     .replace(/\s+/g, ' ')
     .match(/[^.!?…]+[.!?…]+|[^.!?…]+$/g) ?? [text];
@@ -765,6 +770,33 @@ function splitIntoSpeechChunks(text: string): string[] {
 }
 
 export function speakSingleFrenchUtterance(
+  text: string,
+  options?: {
+    rate?: number;
+    pitch?: number;
+    onStart?: () => void;
+    onEnd?: () => void;
+    onError?: () => void;
+  }
+): boolean {
+  const prefs = getFrenchVoicePreferences();
+  if (prefs.engine === 'piper') {
+    void import('./piperVoice')
+      .then(async ({ isSiwisMarkedReady, speakWithPiper }) => {
+        if (!isSiwisMarkedReady()) throw new Error('Siwis non telechargee');
+        const ok = await speakWithPiper(text, options);
+        if (!ok) throw new Error('Echec Piper');
+      })
+      .catch(() => {
+        // Repli sur la voix systeme si Piper est indisponible.
+        speakWithSystemVoice(text, options);
+      });
+    return true;
+  }
+  return speakWithSystemVoice(text, options);
+}
+
+function speakWithSystemVoice(
   text: string,
   options?: {
     rate?: number;
@@ -803,6 +835,9 @@ export function speakSingleFrenchUtterance(
 }
 
 export function stopFrenchSpeech(): void {
+  void import('./piperVoice')
+    .then(({ stopPiperSpeech }) => stopPiperSpeech())
+    .catch(() => {});
   if (!isSpeechSynthesisSupported()) return;
   try {
     window.speechSynthesis.cancel();

@@ -4,12 +4,27 @@ import path from 'path';
 import {defineConfig} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
 
+// Le WASM d'ONNX Runtime (22 Mo) est charge depuis le CDN jsdelivr par
+// piper-tts-web au premier usage de la voix Siwis, puis mis en cache.
+// L'embarquer dans dist alourdirait l'APK autonome et l'exe pour rien.
+const dropOnnxWasmAsset = {
+  name: 'drop-onnx-wasm-asset',
+  generateBundle(_options: unknown, bundle: Record<string, unknown>) {
+    for (const fileName of Object.keys(bundle)) {
+      if (/ort-wasm.*\.wasm$/.test(fileName)) {
+        delete bundle[fileName];
+      }
+    }
+  },
+};
+
 export default defineConfig(() => {
   return {
     base: './',
     plugins: [
       react(),
       tailwindcss(),
+      dropOnnxWasmAsset,
       VitePWA({
         registerType: 'autoUpdate',
         includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
@@ -57,6 +72,21 @@ export default defineConfig(() => {
                 cacheName: 'google-fonts-cache',
                 expiration: {
                   maxEntries: 10,
+                  maxAgeSeconds: 60 * 60 * 24 * 365,
+                },
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+            },
+            {
+              // Moteur de la voix neuronale Siwis (WASM Piper + ONNX Runtime)
+              urlPattern: /^https:\/\/cdn\.jsdelivr\.net\/npm\/(?:@diffusionstudio\/piper-wasm|onnxruntime-web)@.*/i,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'piper-voice-engine-cache',
+                expiration: {
+                  maxEntries: 12,
                   maxAgeSeconds: 60 * 60 * 24 * 365,
                 },
                 cacheableResponse: {
