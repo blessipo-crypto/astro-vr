@@ -527,7 +527,8 @@ export function buildDetailedAspectInterpretation(
   aspectType: AspectType,
   aspectSymbol: string,
   orb: number,
-  contextPrefix?: string
+  contextPrefix?: string,
+  applying?: boolean
 ): string {
   const pairTheme = getPairTheme(planetA, planetB);
   const precision = getOrbPrecisionLabel(orb);
@@ -535,7 +536,13 @@ export function buildDetailedAspectInterpretation(
   const head = contextPrefix
     ? `${contextPrefix} (${orb.toFixed(1)}°, ${precision})`
     : `${planetAName} ${aspectSymbol} ${planetBName} (${orb.toFixed(1)}°, ${precision})`;
-  return `${head} : ${planetAName} et ${planetBName} ${dynamicVerb}, mettant en jeu ${pairTheme}.`;
+  const phase =
+    applying === undefined
+      ? ''
+      : applying
+        ? ' Aspect appliquant : il se forme et monte en puissance.'
+        : ' Aspect séparant : il se défait, son effet est en voie d\'intégration.';
+  return `${head} : ${planetAName} et ${planetBName} ${dynamicVerb}, mettant en jeu ${pairTheme}.${phase}`;
 }
 
 export function getElementDeficitAdvice(elements: Record<ElementType, number>): string {

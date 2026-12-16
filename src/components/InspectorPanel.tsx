@@ -918,8 +918,21 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                                   {asp.aspectLabel} · {asp.orb.toFixed(2)}°
                                 </span>
                               </div>
-                              <div className="inline-block rounded-full border border-white/10 bg-white/[0.03] px-2 py-0.5 text-[10px] text-slate-300">
-                                Nature : {harmonyLabel(asp.harmony)}
+                              <div className="flex flex-wrap gap-1.5">
+                                <span className="inline-block rounded-full border border-white/10 bg-white/[0.03] px-2 py-0.5 text-[10px] text-slate-300">
+                                  Nature : {harmonyLabel(asp.harmony)}
+                                </span>
+                                {asp.applying !== undefined && (
+                                  <span
+                                    className={`inline-block rounded-full border px-2 py-0.5 text-[10px] font-semibold ${
+                                      asp.applying
+                                        ? 'border-amber-300/40 bg-amber-400/10 text-amber-200'
+                                        : 'border-slate-400/25 bg-white/[0.03] text-slate-400'
+                                    }`}
+                                  >
+                                    {asp.applying ? '↗ Appliquant' : '↘ Séparant'}
+                                  </span>
+                                )}
                               </div>
                               <p className="text-[11.5px] leading-relaxed text-slate-200">
                                 {asp.interpretation}
