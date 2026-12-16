@@ -52,6 +52,7 @@ import { CosmicHomeView } from './components/CosmicHomeView';
 import { CosmicTabId, FloatingPillNav } from './components/FloatingPillNav';
 import { AdvancedConfigDrawer, DignityRingsConfig } from './components/AdvancedConfigDrawer';
 import { CelestialVaultBackground } from './components/CelestialVaultBackground';
+import { profileBirthUtc } from './astro/timezone';
 import { CelestialDataSheetView } from './components/CelestialDataSheetView';
 import { AuxiliaryChartsView } from './components/AuxiliaryChartsView';
 import { SpacetimeNavigator } from './components/SpacetimeNavigator';
@@ -131,9 +132,9 @@ function createDefaultUserProfile(): NatalProfile {
   };
 }
 
-function parseProfileDate(iso: string): Date {
-  const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? new Date() : d;
+function parseProfileDate(profile: NatalProfile): Date {
+  const city = CITY_PRESETS.find((c) => c.id === profile.cityId);
+  return profileBirthUtc(profile, city);
 }
 
 function resolveProfileLocation(profile: NatalProfile): {
@@ -632,7 +633,7 @@ export default function App() {
     setAdminSecurity((prev) => ({ ...prev, auditLog: [] }));
   }, []);
 
-  const birthDate = useMemo(() => parseProfileDate(draftProfile.birthDateIso), [draftProfile.birthDateIso]);
+  const birthDate = useMemo(() => parseProfileDate(draftProfile), [draftProfile]);
   const birthLocation = useMemo(() => resolveProfileLocation(draftProfile), [draftProfile]);
 
   const natalChart: AstroChart = useMemo(
@@ -661,7 +662,7 @@ export default function App() {
   );
 
   const partnerChart: AstroChart = useMemo(() => {
-    const pDate = parseProfileDate(partnerProfile.birthDateIso);
+    const pDate = parseProfileDate(partnerProfile);
     const pLoc = resolveProfileLocation(partnerProfile);
     return calculateAstroChart(
       pDate,

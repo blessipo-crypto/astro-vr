@@ -20,6 +20,7 @@ import {
   HistoricalChartEntry,
   historicalEntryToProfile,
 } from '../astro/historicalCharts';
+import { zonedLocalToUtc } from '../astro/timezone';
 import { VoiceDictationButton } from './VoiceDictationButton';
 
 export interface HistoricalLibraryViewProps {
@@ -70,7 +71,7 @@ export const HistoricalLibraryView: React.FC<HistoricalLibraryViewProps> = ({
   // Pre-compute live astronomical Sun, Moon & Ascendant positions for every historical chart
   const enrichedEntries = useMemo(() => {
     return HISTORICAL_CHARTS.map((entry) => {
-      const parsed = new Date(entry.birthDateIso);
+      const parsed = zonedLocalToUtc(entry.birthDateIso, entry.birthTimeZone);
       const chart = calculateAstroChart(
         Number.isNaN(parsed.getTime()) ? new Date(1900, 0, 1, 12, 0) : parsed,
         entry.latitude,
