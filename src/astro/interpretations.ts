@@ -98,6 +98,7 @@ export interface DetailedAspectItem {
   cssColor: string;
   harmony: 'harmonious' | 'tense' | 'fusion';
   orb: number;
+  applying?: boolean;
   interpretation: string;
   planetA?: PlanetId;
   planetB?: PlanetId;
@@ -253,6 +254,7 @@ function buildSingleWheelDetails(
       cssColor: a.cssColor,
       harmony: a.harmony,
       orb: a.orb,
+      applying: a.applying,
       interpretation: a.interpretation,
       planetA: a.planetA,
       planetB: a.planetB,
@@ -393,6 +395,7 @@ function buildDualWheelDetails(params: {
       cssColor: a.cssColor,
       harmony: a.harmony,
       orb: a.orb,
+      applying: a.applying,
       interpretation: a.interpretation,
       planetA: a.outerPlanet,
       planetB: a.natalPlanet,
@@ -409,6 +412,7 @@ function buildDualWheelDetails(params: {
       cssColor: a.cssColor,
       harmony: a.harmony,
       orb: a.orb,
+      applying: a.applying,
       interpretation: a.interpretation,
       planetA: a.planetA,
       planetB: a.planetB,
@@ -542,6 +546,136 @@ function detectUnaspectedPlanets(chart: AstroChart): string[] {
         !chart.aspects.some((a) => a.planetA === p.id || a.planetB === p.id)
     )
     .map((p) => `${p.symbol} ${p.name}`);
+}
+
+
+export interface AspectConfiguration {
+  kind: 'grandTrine' | 'tSquare' | 'grandCross' | 'yod' | 'kite';
+  label: string;
+  planets: string[];
+  apex?: string;
+  text: string;
+}
+
+export function detectAspectConfigurations(chart: AstroChart): AspectConfiguration[] {
+  const aspects = chart.all21Aspects.length > 0 ? chart.all21Aspects : chart.aspects;
+  const nameOf = (id: PlanetId) => {
+    const p = chart.planets.find((pl) => pl.id === id);
+    return p ? `${p.symbol} ${p.name}` : id;
+  };
+  const has = (a: PlanetId, b: PlanetId, type: string) =>
+    aspects.some(
+      (asp) =>
+        asp.type === type &&
+        ((asp.planetA === a && asp.planetB === b) || (asp.planetA === b && asp.planetB === a))
+    );
+  const ids = chart.planets.filter((p) => p.id !== 'northNode').map((p) => p.id);
+  const combos = <T,>(arr: T[], k: number): T[][] => {
+    if (k === 0) return [[]];
+    if (arr.length < k) return [];
+    const [head, ...rest] = arr;
+    return [...combos(rest, k - 1).map((c) => [head, ...c]), ...combos(rest, k)];
+  };
+
+  const configs: AspectConfiguration[] = [];
+  const grandCrossSets: string[] = [];
+  const kiteTrios: string[] = [];
+
+  // Croix cosmique : 2 oppositions + 4 carres
+  for (const quad of combos(ids, 4)) {
+    const pairs = combos(quad, 2);
+    const oppositions = pairs.filter(([a, b]) => has(a, b, 'opposition'));
+    const squares = pairs.filter(([a, b]) => has(a, b, 'square'));
+    if (oppositions.length >= 2 && squares.length >= 4) {
+      grandCrossSets.push([...quad].sort().join('-'));
+      configs.push({
+        kind: 'grandCross',
+        label: 'Croix cosmique',
+        planets: quad.map(nameOf),
+        text: `Croix cosmique entre ${quad.map(nameOf).join(', ')} : quatre forces en tension permanente qui obligent à une organisation de vie solide ; la pression devient moteur dès qu'un cap clair est tenu.`,
+      });
+    }
+  }
+
+  // T-carre : opposition + 2 carres vers un apex
+  for (const trio of combos(ids, 3)) {
+    for (const apex of trio) {
+      const others = trio.filter((id) => id !== apex);
+      if (
+        has(others[0], others[1], 'opposition') &&
+        has(apex, others[0], 'square') &&
+        has(apex, others[1], 'square') &&
+        !grandCrossSets.some((set) => trio.every((id) => set.split('-').includes(id)))
+      ) {
+        configs.push({
+          kind: 'tSquare',
+          label: 'T-carré',
+          planets: trio.map(nameOf),
+          apex: nameOf(apex),
+          text: `T-carré ${others.map(nameOf).join(' ☍ ')} avec apex ${nameOf(apex)} : la tension de l'opposition se décharge par ${nameOf(apex)}, point focal où l'action et les choix décisifs se concentrent.`,
+        });
+      }
+    }
+  }
+
+  // Cerf-volant : grand trigone + opposition a un sommet + 2 sextiles
+  for (const quad of combos(ids, 4)) {
+    for (const tail of quad) {
+      const trio = quad.filter((id) => id !== tail);
+      const isGrandTrine = combos(trio, 2).every(([a, b]) => has(a, b, 'trine'));
+      if (!isGrandTrine) continue;
+      const opposed = trio.find((id) => has(tail, id, 'opposition'));
+      const sextiled = trio.filter((id) => has(tail, id, 'sextile'));
+      if (opposed && sextiled.length >= 2) {
+        kiteTrios.push([...trio].sort().join('-'));
+        configs.push({
+          kind: 'kite',
+          label: 'Cerf-volant',
+          planets: quad.map(nameOf),
+          apex: nameOf(tail),
+          text: `Cerf-volant : le grand trigone ${trio.map(nameOf).join(', ')} est mis en mouvement par ${nameOf(tail)} en opposition à ${nameOf(opposed)} ; le talent naturel trouve un débouché concret.`,
+        });
+      }
+    }
+  }
+
+  // Grand trigone
+  for (const trio of combos(ids, 3)) {
+    if (
+      combos(trio, 2).every(([a, b]) => has(a, b, 'trine')) &&
+      !kiteTrios.includes([...trio].sort().join('-'))
+    ) {
+      const element = chart.planets.find((p) => p.id === trio[0])?.sign.element;
+      configs.push({
+        kind: 'grandTrine',
+        label: 'Grand trigone',
+        planets: trio.map(nameOf),
+        text: `Grand trigone ${element ? `de ${element} ` : ''}entre ${trio.map(nameOf).join(', ')} : circulation fluide et talent inné, à condition de ne pas s'endormir sur cette facilité.`,
+      });
+    }
+  }
+
+  // Yod : 2 quinconces + 1 sextile
+  for (const trio of combos(ids, 3)) {
+    for (const apex of trio) {
+      const others = trio.filter((id) => id !== apex);
+      if (
+        has(apex, others[0], 'quincunx') &&
+        has(apex, others[1], 'quincunx') &&
+        has(others[0], others[1], 'sextile')
+      ) {
+        configs.push({
+          kind: 'yod',
+          label: 'Yod (Doigt de Dieu)',
+          planets: trio.map(nameOf),
+          apex: nameOf(apex),
+          text: `Yod pointant sur ${nameOf(apex)} (quinconces depuis ${others.map(nameOf).join(' et ')}) : ajustements répétés et sentiment de mission qui se précise avec l'âge.`,
+        });
+      }
+    }
+  }
+
+  return configs;
 }
 
 function buildSolarReturnSynthesis(params: {
@@ -1173,6 +1307,7 @@ export function generateChartInterpretation(params: {
         cssColor: a.cssColor,
         harmony: a.harmony,
         orb: a.orb,
+        applying: a.applying,
         interpretation: a.interpretation,
         planetA: a.planetA,
         planetB: a.planetB,
@@ -1190,6 +1325,7 @@ export function generateChartInterpretation(params: {
       (a, b) => a[1] - b[1]
     )[0];
 
+    const configurations = detectAspectConfigurations(baseChart);
     const synthesisPoints: SynthesisPoint[] = [
       {
         label: 'Fil conducteur',
@@ -1220,6 +1356,14 @@ export function generateChartInterpretation(params: {
             {
               label: 'Ressource majeure',
               text: `${mainResource.planetASymbol} ${mainResource.planetAName} ${mainResource.symbol} ${mainResource.planetBSymbol} ${mainResource.planetBName} (${mainResource.label}, orbe ${mainResource.orb.toFixed(1)}°) : l'appui naturel sur lequel revenir dans les passages difficiles.`,
+            },
+          ]
+        : []),
+      ...(configurations.length > 0
+        ? [
+            {
+              label: 'Configurations',
+              text: configurations.map((c) => c.text).join(' '),
             },
           ]
         : []),
@@ -1420,6 +1564,7 @@ export function generateChartInterpretation(params: {
         cssColor: a.cssColor,
         harmony: a.harmony,
         orb: a.orb,
+        applying: a.applying,
         interpretation: a.interpretation,
         planetA: a.outerPlanet,
         planetB: a.natalPlanet,
@@ -1436,6 +1581,7 @@ export function generateChartInterpretation(params: {
         cssColor: a.cssColor,
         harmony: a.harmony,
         orb: a.orb,
+        applying: a.applying,
         interpretation: a.interpretation,
         planetA: a.planetA,
         planetB: a.planetB,
@@ -1472,6 +1618,17 @@ export function generateChartInterpretation(params: {
           label: `Profection · ${solarReturnSynthesis.profection.age} ans`,
           text: solarReturnSynthesis.profection.text,
         },
+        ...(() => {
+          const srConfigs = detectAspectConfigurations(outerChart);
+          return srConfigs.length > 0
+            ? [
+                {
+                  label: 'Configurations de l\'année',
+                  text: srConfigs.map((c) => c.text).join(' '),
+                },
+              ]
+            : [];
+        })(),
         ...(solarReturnSynthesis.repeatedAspects.length > 0
           ? [
               {

@@ -831,6 +831,7 @@ export interface AspectInfo {
   symbol: string;
   exactAngle: number;
   orb: number;
+  applying: boolean;
   harmony: 'harmonious' | 'tense' | 'fusion';
   colorHex: number;
   cssColor: string;
@@ -875,6 +876,7 @@ export interface ComparisonAspectInfo {
   symbol: string;
   exactAngle: number;
   orb: number;
+  applying: boolean;
   harmony: 'harmonious' | 'tense' | 'fusion';
   colorHex: number;
   cssColor: string;
@@ -1406,6 +1408,23 @@ export function calculateDeclinationAspects(
   return out.sort((a, b) => a.orb - b.orb);
 }
 
+// Appliquant si l'orbe diminue dans les prochaines 24 h (vitesses reelles).
+export function isAspectApplying(
+  lonA: number,
+  speedA: number,
+  lonB: number,
+  speedB: number,
+  exactAngle: number
+): boolean {
+  const separation = (a: number, b: number) => {
+    const raw = Math.abs(a - b) % 360;
+    return raw > 180 ? 360 - raw : raw;
+  };
+  const orbNow = Math.abs(separation(lonA, lonB) - exactAngle);
+  const orbLater = Math.abs(separation(lonA + speedA, lonB + speedB) - exactAngle);
+  return orbLater < orbNow;
+}
+
 function buildAspectsList(
   planets: PlanetPosition[],
   defs: AspectDefinition[]
@@ -1434,6 +1453,13 @@ function buildAspectsList(
 
       if (matched) {
         const { asp, orb } = matched;
+        const applying = isAspectApplying(
+          pA.longitude,
+          pA.speedDegPerDay,
+          pB.longitude,
+          pB.speedDegPerDay,
+          asp.angle
+        );
         aspects.push({
           id: `${pA.id}-${pB.id}-${asp.type}`,
           planetA: pA.id,
@@ -1448,6 +1474,7 @@ function buildAspectsList(
           symbol: asp.symbol,
           exactAngle: asp.angle,
           orb: Number(orb.toFixed(2)),
+          applying,
           harmony: asp.harmony,
           colorHex: asp.colorHex,
           cssColor: asp.cssColor,
@@ -1458,7 +1485,9 @@ function buildAspectsList(
             pB.name,
             asp.type,
             asp.symbol,
-            orb
+            orb,
+            undefined,
+            applying
           ),
         });
       }
@@ -2051,6 +2080,14 @@ export function calculateComparisonAspects(
 
       if (bestMatch) {
         const { asp, orb } = bestMatch;
+        // Le point natal est fixe : seul l'astre exterieur se deplace.
+        const applying = isAspectApplying(
+          outerP.longitude,
+          outerP.speedDegPerDay,
+          natalP.longitude,
+          0,
+          asp.angle
+        );
         aspects.push({
           id: `${outerRoleLabel}-${outerP.id}-${natalP.id}-${asp.type}`,
           outerPlanet: outerP.id,
@@ -2064,6 +2101,7 @@ export function calculateComparisonAspects(
           symbol: asp.symbol,
           exactAngle: asp.angle,
           orb: Number(orb.toFixed(2)),
+          applying,
           harmony: asp.harmony,
           colorHex: asp.colorHex,
           cssColor: asp.cssColor,
@@ -2075,7 +2113,8 @@ export function calculateComparisonAspects(
             asp.type,
             asp.symbol,
             orb,
-            `${outerP.name} (${outerRoleLabel}) ${asp.symbol} ${natalP.name} natal`
+            `${outerP.name} (${outerRoleLabel}) ${asp.symbol} ${natalP.name} natal`,
+            applying
           ),
         });
       }
