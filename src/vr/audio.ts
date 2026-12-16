@@ -717,7 +717,7 @@ function frenchVoiceScore(voice: SpeechSynthesisVoice): number {
   let score = 0;
   if (name.includes('natural') || name.includes('neural')) score += 60;
   if (name.includes('online')) score += 10;
-  const softNames = ['denise', 'eloise', 'vivienne', 'amelie', 'audrey', 'julie', 'hortense', 'celine', 'marie', 'sylvie'];
+  const softNames = ['denise', 'eloise', 'vivienne', 'amelie', 'julie', 'hortense', 'celine', 'marie', 'sylvie'];
   softNames.forEach((n, i) => {
     if (name.includes(n)) score += 40 - i * 2;
   });
