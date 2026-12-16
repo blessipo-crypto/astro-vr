@@ -663,20 +663,105 @@ export function isSpeechSynthesisSupported(): boolean {
   return typeof window !== 'undefined' && 'speechSynthesis' in window;
 }
 
-export function pickFrenchVoice(): SpeechSynthesisVoice | null {
-  if (!isSpeechSynthesisSupported()) return null;
-  const voices = window.speechSynthesis.getVoices();
-  if (!voices.length) return null;
+const VOICE_URI_STORAGE_KEY = 'uranie_vr_voice_uri_v1';
+const VOICE_RATE_STORAGE_KEY = 'uranie_vr_voice_rate_v1';
+const VOICE_PITCH_STORAGE_KEY = 'uranie_vr_voice_pitch_v1';
+// Defauts doux : debit un peu lent, hauteur legerement grave.
+export const DEFAULT_VOICE_RATE = 0.92;
+export const DEFAULT_VOICE_PITCH = 0.96;
 
-  const frenchVoices = voices.filter((v) => v.lang.toLowerCase().startsWith('fr'));
-  if (!frenchVoices.length) return null;
+export interface FrenchVoicePreferences {
+  voiceURI: string | null;
+  rate: number;
+  pitch: number;
+}
 
-  const preferredKeywords = ['natural', 'neural', 'google', 'denise', 'henri', 'thomas', 'hortense', 'amelie', 'paul'];
-  for (const kw of preferredKeywords) {
-    const match = frenchVoices.find((v) => v.name.toLowerCase().includes(kw));
-    if (match) return match;
+export function getFrenchVoicePreferences(): FrenchVoicePreferences {
+  let voiceURI: string | null = null;
+  let rate = DEFAULT_VOICE_RATE;
+  let pitch = DEFAULT_VOICE_PITCH;
+  try {
+    voiceURI = localStorage.getItem(VOICE_URI_STORAGE_KEY) || null;
+    const savedRate = Number(localStorage.getItem(VOICE_RATE_STORAGE_KEY));
+    if (Number.isFinite(savedRate) && savedRate >= 0.7 && savedRate <= 1.2) rate = savedRate;
+    const savedPitch = Number(localStorage.getItem(VOICE_PITCH_STORAGE_KEY));
+    if (Number.isFinite(savedPitch) && savedPitch >= 0.7 && savedPitch <= 1.3) pitch = savedPitch;
+  } catch {
+    // Stockage indisponible : valeurs par defaut.
   }
-  return frenchVoices.find((v) => v.lang.toLowerCase() === 'fr-fr') ?? frenchVoices[0];
+  return { voiceURI, rate, pitch };
+}
+
+export function setFrenchVoicePreferences(patch: Partial<FrenchVoicePreferences>): void {
+  try {
+    if (patch.voiceURI !== undefined) {
+      if (patch.voiceURI) localStorage.setItem(VOICE_URI_STORAGE_KEY, patch.voiceURI);
+      else localStorage.removeItem(VOICE_URI_STORAGE_KEY);
+    }
+    if (patch.rate !== undefined) localStorage.setItem(VOICE_RATE_STORAGE_KEY, String(patch.rate));
+    if (patch.pitch !== undefined) localStorage.setItem(VOICE_PITCH_STORAGE_KEY, String(patch.pitch));
+  } catch {
+    // Ignore storage errors.
+  }
+}
+
+// Score de douceur/naturalite : voix neuronales d'abord, puis voix feminines
+// francaises reputees douces, fr-FR exact prefere aux variantes regionales.
+function frenchVoiceScore(voice: SpeechSynthesisVoice): number {
+  const name = voice.name.toLowerCase();
+  let score = 0;
+  if (name.includes('natural') || name.includes('neural')) score += 60;
+  if (name.includes('online')) score += 10;
+  const softNames = ['denise', 'eloise', 'vivienne', 'amelie', 'audrey', 'julie', 'hortense', 'celine', 'marie', 'sylvie'];
+  softNames.forEach((n, i) => {
+    if (name.includes(n)) score += 40 - i * 2;
+  });
+  if (name.includes('google')) score += 25;
+  if (name.includes('microsoft')) score += 8;
+  if (voice.lang.toLowerCase() === 'fr-fr') score += 15;
+  if (voice.default) score += 3;
+  return score;
+}
+
+export function listFrenchVoices(): SpeechSynthesisVoice[] {
+  if (!isSpeechSynthesisSupported()) return [];
+  return window.speechSynthesis
+    .getVoices()
+    .filter((v) => v.lang.toLowerCase().startsWith('fr'))
+    .sort((a, b) => frenchVoiceScore(b) - frenchVoiceScore(a));
+}
+
+export function pickFrenchVoice(): SpeechSynthesisVoice | null {
+  const voices = listFrenchVoices();
+  if (!voices.length) return null;
+  const { voiceURI } = getFrenchVoicePreferences();
+  if (voiceURI) {
+    const chosen = voices.find((v) => v.voiceURI === voiceURI);
+    if (chosen) return chosen;
+  }
+  return voices[0];
+}
+
+// Decoupage en phrases courtes : prosodie plus naturelle et pauses respiratoires,
+// et contourne les coupures des longues utterances sur certains moteurs.
+function splitIntoSpeechChunks(text: string): string[] {
+  const sentences = text
+    .replace(/\s+/g, ' ')
+    .match(/[^.!?…]+[.!?…]+|[^.!?…]+$/g) ?? [text];
+  const chunks: string[] = [];
+  let current = '';
+  for (const sentence of sentences) {
+    const part = sentence.trim();
+    if (!part) continue;
+    if (current && (current + ' ' + part).length > 180) {
+      chunks.push(current);
+      current = part;
+    } else {
+      current = current ? current + ' ' + part : part;
+    }
+  }
+  if (current) chunks.push(current);
+  return chunks.length ? chunks : [text];
 }
 
 export function speakSingleFrenchUtterance(
@@ -692,23 +777,25 @@ export function speakSingleFrenchUtterance(
   if (!isSpeechSynthesisSupported()) return false;
   try {
     window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
+    const prefs = getFrenchVoicePreferences();
     const frVoice = pickFrenchVoice();
-    if (frVoice) {
-      utter.voice = frVoice;
-      utter.lang = frVoice.lang;
-    } else {
-      utter.lang = 'fr-FR';
-    }
-    utter.rate = options?.rate ?? 0.96;
-    utter.pitch = options?.pitch ?? 0.98;
-    utter.volume = 1.0;
-
-    if (options?.onStart) utter.onstart = options.onStart;
-    if (options?.onEnd) utter.onend = options.onEnd;
-    if (options?.onError) utter.onerror = () => options.onError?.();
-
-    window.speechSynthesis.speak(utter);
+    const chunks = splitIntoSpeechChunks(text);
+    chunks.forEach((chunk, index) => {
+      const utter = new SpeechSynthesisUtterance(chunk);
+      if (frVoice) {
+        utter.voice = frVoice;
+        utter.lang = frVoice.lang;
+      } else {
+        utter.lang = 'fr-FR';
+      }
+      utter.rate = options?.rate ?? prefs.rate;
+      utter.pitch = options?.pitch ?? prefs.pitch;
+      utter.volume = 1.0;
+      if (index === 0 && options?.onStart) utter.onstart = options.onStart;
+      if (index === chunks.length - 1 && options?.onEnd) utter.onend = options.onEnd;
+      if (options?.onError) utter.onerror = () => options.onError?.();
+      window.speechSynthesis.speak(utter);
+    });
     return true;
   } catch {
     return false;

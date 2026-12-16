@@ -30,6 +30,7 @@ import {
   MusicStyleId,
   pickFrenchVoice,
   stopFrenchSpeech,
+  getFrenchVoicePreferences,
 } from '../vr/audio';
 
 const CREATOR_STORAGE_KEY = 'uranie_vr_creator_profile_v1';
@@ -186,8 +187,9 @@ export const AboutCreatorModal: React.FC<AboutCreatorModalProps> = ({
         } else {
           utter.lang = 'fr-FR';
         }
-        utter.rate = 0.96;
-        utter.pitch = 0.98;
+        const voicePrefs = getFrenchVoicePreferences();
+        utter.rate = voicePrefs.rate;
+        utter.pitch = voicePrefs.pitch;
         utter.volume = 1.0;
 
         utter.onstart = () => {
