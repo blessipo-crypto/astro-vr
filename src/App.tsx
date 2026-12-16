@@ -51,6 +51,7 @@ import { ChartSelectorBar } from './components/ChartSelectorBar';
 import { CosmicHomeView } from './components/CosmicHomeView';
 import { CosmicTabId, FloatingPillNav } from './components/FloatingPillNav';
 import { AdvancedConfigDrawer, DignityRingsConfig } from './components/AdvancedConfigDrawer';
+import { CelestialVaultBackground } from './components/CelestialVaultBackground';
 import { CelestialDataSheetView } from './components/CelestialDataSheetView';
 import { AuxiliaryChartsView } from './components/AuxiliaryChartsView';
 import { SpacetimeNavigator } from './components/SpacetimeNavigator';
@@ -2193,39 +2194,7 @@ export default function App() {
           : 'bg-[#080911]'
       }`}
     >
-      {/* Celestial Cosmic Insights Background: Subtle Nebulae + Golden Constellation Hairlines */}
-      <div aria-hidden="true" className="no-print pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        <div className="absolute -top-32 -left-24 h-[520px] w-[520px] rounded-full bg-purple-900/20 blur-[120px]" />
-        <div className="absolute top-1/4 -right-24 h-[480px] w-[480px] rounded-full bg-indigo-900/15 blur-[120px]" />
-        <div className="absolute -bottom-32 left-1/3 h-[420px] w-[420px] rounded-full bg-amber-500/8 blur-[120px]" />
-        <svg
-          className="h-full w-full opacity-[0.22]"
-          viewBox="0 0 1440 900"
-          preserveAspectRatio="xMidYMid slice"
-          fill="none"
-        >
-          <g stroke="#fde68a" strokeOpacity="0.28" strokeWidth="0.7">
-            <path d="M120 180 L210 140 L310 210 L265 300 L150 260 Z" />
-            <path d="M1080 150 L1180 110 L1290 175 L1235 265 L1340 315" />
-            <path d="M85 620 L195 570 L280 650 L410 615" />
-            <path d="M1040 670 L1160 610 L1265 695 L1360 640" />
-            <circle cx="720" cy="450" r="340" strokeDasharray="3 8" strokeOpacity="0.14" />
-          </g>
-          <g fill="#fef3c7" fillOpacity="0.45">
-            <circle cx="120" cy="180" r="1.8" />
-            <circle cx="210" cy="140" r="2.2" />
-            <circle cx="310" cy="210" r="1.6" />
-            <circle cx="265" cy="300" r="1.8" />
-            <circle cx="1080" cy="150" r="2" />
-            <circle cx="1180" cy="110" r="1.6" />
-            <circle cx="1290" cy="175" r="2.2" />
-            <circle cx="1235" cy="265" r="1.7" />
-            <circle cx="1340" cy="315" r="1.9" />
-            <circle cx="195" cy="570" r="1.9" />
-            <circle cx="1160" cy="610" r="2" />
-          </g>
-        </svg>
-      </div>
+      <CelestialVaultBackground />
 
       {/* Optional Desktop Webcam Passthrough Video Layer for Mixed Reality Preview */}
       {desktopMR && (
