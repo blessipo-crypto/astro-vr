@@ -34,6 +34,11 @@ Le plus simple pour la VR reste d'ouvrir
 La CI (`.github/workflows/build-apk.yml`) construit les deux APK, déploie
 GitHub Pages et compile aussi l'exécutable Windows (Electron).
 Chaque build reçoit un `versionCode` croissant (`1000 + n° de run`).
+La version est affichée en permanence dans l'en-tête de l'app (badge
+`v…` à côté du titre), sur le WebXR comme dans l'APK autonome et l'exe
+Windows qui embarquent le même bundle : en CI elle vaut `1.0.<n° de run>`,
+comme le `versionName` des APK et la version de l'exe ; en local elle
+vient de `package.json`. Voir `src/version.ts`.
 
 ## Signature des APK — à lire avant tout
 

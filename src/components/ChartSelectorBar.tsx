@@ -15,6 +15,7 @@ import {
   Stars,
 } from 'lucide-react';
 import { ChartMode, RETURN_CELESTIAL_POINTS } from '../astro/astroEngine';
+import { APP_VERSION } from '../version';
 import { PWAInstallButton } from './PWAInstallButton';
 
 export interface ChartSelectorBarProps {
@@ -118,6 +119,13 @@ export const ChartSelectorBar: React.FC<ChartSelectorBarProps> = ({
               </div>
             </div>
           </div>
+
+          <span
+            title={`Version ${APP_VERSION}`}
+            className="rounded-full border border-amber-300/35 bg-amber-400/10 px-2 py-0.5 text-[11px] font-semibold text-amber-200 whitespace-nowrap shrink-0"
+          >
+            v{APP_VERSION}
+          </span>
 
           <button
             type="button"
