@@ -28,6 +28,34 @@ function seededStars(count: number, seed: number, maxR: number): Star[] {
   }));
 }
 
+interface NamedConstellation {
+  name: string;
+  labelAt: [number, number];
+  labelColor: string;
+  points: Array<[number, number]>;
+}
+
+const NAMED_CONSTELLATIONS: NamedConstellation[] = [
+  {
+    name: 'GRANDE OURSE',
+    labelAt: [92, 118],
+    labelColor: '#a8c8ff',
+    points: [[92, 96], [150, 82], [208, 90], [252, 68], [312, 76], [368, 54], [428, 66]],
+  },
+  {
+    name: 'CASSIOPÉE',
+    labelAt: [1152, 92],
+    labelColor: '#f2d98c',
+    points: [[1052, 62], [1132, 104], [1212, 58], [1292, 108], [1368, 52]],
+  },
+  {
+    name: 'ORION',
+    labelAt: [118, 806],
+    labelColor: '#cdb4ff',
+    points: [[120, 700], [196, 688], [158, 748], [176, 756], [194, 764], [128, 812], [224, 806]],
+  },
+];
+
 const CONSTELLATIONS: Array<Array<[number, number]>> = [
   [
     [120, 180],
@@ -65,9 +93,9 @@ const CONSTELLATIONS: Array<Array<[number, number]>> = [
 ];
 
 export const CelestialVaultBackground: React.FC = React.memo(() => {
-  const farStars = useMemo(() => seededStars(190, 1234567, 0.8), []);
-  const midStars = useMemo(() => seededStars(90, 7654321, 1.2), []);
-  const nearStars = useMemo(() => seededStars(34, 24681357, 1.7), []);
+  const farStars = useMemo(() => seededStars(270, 1234567, 0.8), []);
+  const midStars = useMemo(() => seededStars(135, 7654321, 1.2), []);
+  const nearStars = useMemo(() => seededStars(46, 24681357, 1.7), []);
 
   const renderStars = (stars: Star[], keyPrefix: string) =>
     stars.map((star, i) => (
@@ -123,6 +151,32 @@ export const CelestialVaultBackground: React.FC = React.memo(() => {
             transform="rotate(18 720 450)"
           />
         </g>
+        {/* Constellations nommees, filets et etiquettes discretes */}
+        {NAMED_CONSTELLATIONS.map((c) => (
+          <g key={c.name}>
+            <path
+              d={c.points.map(([x, y], j) => `${j === 0 ? 'M' : 'L'} ${x} ${y}`).join(' ')}
+              stroke={c.labelColor}
+              strokeOpacity="0.5"
+              strokeWidth="0.9"
+              fill="none"
+            />
+            {c.points.map(([x, y], j) => (
+              <circle key={j} cx={x} cy={y} r="2.6" fill="#ffeec0" fillOpacity="0.9" />
+            ))}
+            <text
+              x={c.labelAt[0]}
+              y={c.labelAt[1]}
+              fontSize="11"
+              letterSpacing="3"
+              fill={c.labelColor}
+              fillOpacity="0.55"
+              fontFamily="Georgia, serif"
+            >
+              {c.name}
+            </text>
+          </g>
+        ))}
         {/* Constellations en filets */}
         <g stroke="#fde68a" strokeOpacity="0.20" strokeWidth="0.7">
           {CONSTELLATIONS.map((points, i) => (

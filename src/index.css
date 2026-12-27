@@ -259,3 +259,17 @@ header select,
   padding-top: 0;
   padding-bottom: 0;
 }
+
+
+/* Direction graphique v9 validee par Phil le 2026-12-27 :
+   roue riche en vedette, or en accents, panneaux discrets, titres sobres. */
+@keyframes uranie-sun-breath {
+  0%, 100% { opacity: 0.82; }
+  50% { opacity: 1; }
+}
+.uranie-sun-heart {
+  animation: uranie-sun-breath 6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .uranie-sun-heart { animation: none; }
+}

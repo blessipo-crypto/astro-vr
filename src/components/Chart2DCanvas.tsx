@@ -439,6 +439,25 @@ const StaticZodiacDialLayer: React.FC<StaticZodiacDialProps> = React.memo(
   }) => {
     return (
       <g>
+        {/* Anneau rayonnant dore (direction v9 validee par Phil) */}
+        {Array.from({ length: 72 }, (_, i) => {
+          const rad = (i * 5 * Math.PI) / 180;
+          const long = i % 3 === 0;
+          const pA = polar(cx, cy, rOuter + 14, rad);
+          const pB = polar(cx, cy, rOuter + (long ? 22 : 18), rad);
+          return (
+            <line
+              key={`rimray-${i}`}
+              x1={pA.x}
+              y1={pA.y}
+              x2={pB.x}
+              y2={pB.y}
+              stroke={palette.rimStroke}
+              strokeWidth={long ? 1.3 : 0.8}
+              strokeOpacity={long ? 0.75 : 0.45}
+            />
+          );
+        })}
         <circle
           cx={cx}
           cy={cy}
@@ -548,12 +567,12 @@ const StaticZodiacDialLayer: React.FC<StaticZodiacDialProps> = React.memo(
 
         {/* Cosmic Insights Central Radiant Sun Motif */}
         {showCentralSun && (
-          <g pointerEvents="none" opacity={palette.isLight ? 0.3 : 0.72}>
-            <circle cx={cx} cy={cy} r={34} fill="url(#cosmicCentralSunGlow)" />
-            {Array.from({ length: 12 }, (_, rIdx) => {
-              const rad = (rIdx * 30 * Math.PI) / 180;
-              const pA = polar(cx, cy, 11, rad);
-              const pB = polar(cx, cy, rIdx % 2 === 0 ? 30 : 21, rad);
+          <g pointerEvents="none" className="uranie-sun-heart" opacity={palette.isLight ? 0.35 : 0.88}>
+            <circle cx={cx} cy={cy} r={52} fill="url(#cosmicCentralSunGlow)" />
+            {Array.from({ length: 24 }, (_, rIdx) => {
+              const rad = (rIdx * 15 * Math.PI) / 180;
+              const pA = polar(cx, cy, 12, rad);
+              const pB = polar(cx, cy, rIdx % 2 === 0 ? 40 : 30, rad);
               return (
                 <line
                   key={`sunray-${rIdx}`}
@@ -562,8 +581,8 @@ const StaticZodiacDialLayer: React.FC<StaticZodiacDialProps> = React.memo(
                   x2={pB.x}
                   y2={pB.y}
                   stroke="#fbbf24"
-                  strokeOpacity={0.45}
-                  strokeWidth={rIdx % 2 === 0 ? 1.2 : 0.8}
+                  strokeOpacity={0.6}
+                  strokeWidth={rIdx % 2 === 0 ? 1.5 : 0.9}
                 />
               );
             })}
@@ -854,23 +873,23 @@ const StaticZodiacDialLayer: React.FC<StaticZodiacDialProps> = React.memo(
                       <circle
                         cx={0}
                         cy={0}
-                        r={signStyle === 'jewel' ? 15.5 : 14.5}
+                        r={signStyle === 'jewel' ? 18 : 17}
                         fill="url(#cosmicSignMedallion)"
                         stroke={elColor}
                         strokeWidth={signStyle === 'jewel' ? 1 : 0.65}
-                        strokeOpacity={signStyle === 'jewel' ? 0.75 : 0.38}
+                        strokeOpacity={signStyle === 'jewel' ? 0.9 : 0.55}
                       />
                       <circle
                         cx={0}
                         cy={0}
-                        r={signStyle === 'jewel' ? 12.5 : 11.8}
+                        r={signStyle === 'jewel' ? 15 : 14.2}
                         fill="none"
                         stroke={palette.rimStroke}
                         strokeWidth={0.5}
                         strokeOpacity={signStyle === 'jewel' ? 0.5 : 0.22}
                       />
                       <g
-                        transform="scale(0.165)"
+                        transform="scale(0.195)"
                         fill="none"
                         strokeLinecap="round"
                         strokeLinejoin="round"
