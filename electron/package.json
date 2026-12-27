@@ -1,6 +1,6 @@
 {
   "name": "uranie-vr-desktop",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Uranie VR — Observatoire Astrologique 3D & WebXR pour PC Windows",
   "main": "main.cjs",
   "private": true,
