@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Lock, Mic, Power, RotateCcw, SlidersHorizontal, Sparkles, Stars } from 'lucide-react';
 import {
   analyzeComparison,
@@ -42,24 +42,24 @@ import {
   Wheel2DStyle,
 } from './components/Chart2DCanvas';
 import { InspectorPanel } from './components/InspectorPanel';
-import { PrintableChartReport } from './components/PrintableChartReport';
-import { AboutCreatorModal } from './components/AboutCreatorModal';
-import { AscendantCalculatorModal } from './components/AscendantCalculatorModal';
-import { QuestGuideModal } from './components/QuestGuideModal';
-import { SharePrintModal } from './components/SharePrintModal';
+const PrintableChartReport = React.lazy(() => import('./components/PrintableChartReport').then((m) => ({ default: m.PrintableChartReport })));
+const AboutCreatorModal = React.lazy(() => import('./components/AboutCreatorModal').then((m) => ({ default: m.AboutCreatorModal })));
+const AscendantCalculatorModal = React.lazy(() => import('./components/AscendantCalculatorModal').then((m) => ({ default: m.AscendantCalculatorModal })));
+const QuestGuideModal = React.lazy(() => import('./components/QuestGuideModal').then((m) => ({ default: m.QuestGuideModal })));
+const SharePrintModal = React.lazy(() => import('./components/SharePrintModal').then((m) => ({ default: m.SharePrintModal })));
 import { ChartSelectorBar } from './components/ChartSelectorBar';
 import { CosmicHomeView } from './components/CosmicHomeView';
 import { CosmicTabId, FloatingPillNav } from './components/FloatingPillNav';
 import { AdvancedConfigDrawer, DignityRingsConfig } from './components/AdvancedConfigDrawer';
 import { CelestialVaultBackground } from './components/CelestialVaultBackground';
 import { profileBirthUtc } from './astro/timezone';
-import { CelestialDataSheetView } from './components/CelestialDataSheetView';
-import { AuxiliaryChartsView } from './components/AuxiliaryChartsView';
+const CelestialDataSheetView = React.lazy(() => import('./components/CelestialDataSheetView').then((m) => ({ default: m.CelestialDataSheetView })));
+const AuxiliaryChartsView = React.lazy(() => import('./components/AuxiliaryChartsView').then((m) => ({ default: m.AuxiliaryChartsView })));
 import { SpacetimeNavigator } from './components/SpacetimeNavigator';
-import { SoftwareGuideHelpView } from './components/SoftwareGuideHelpView';
-import { TutorialDidacticielView } from './components/TutorialDidacticielView';
-import { HistoricalLibraryView } from './components/HistoricalLibraryView';
-import { AdminSecurityView } from './components/AdminSecurityView';
+const SoftwareGuideHelpView = React.lazy(() => import('./components/SoftwareGuideHelpView').then((m) => ({ default: m.SoftwareGuideHelpView })));
+const TutorialDidacticielView = React.lazy(() => import('./components/TutorialDidacticielView').then((m) => ({ default: m.TutorialDidacticielView })));
+const HistoricalLibraryView = React.lazy(() => import('./components/HistoricalLibraryView').then((m) => ({ default: m.HistoricalLibraryView })));
+const AdminSecurityView = React.lazy(() => import('./components/AdminSecurityView').then((m) => ({ default: m.AdminSecurityView })));
 import { ScreenLockOverlay } from './components/ScreenLockOverlay';
 import { CosmicIntroReplayView } from './components/CosmicIntroReplayView';
 import {
@@ -2188,6 +2188,7 @@ export default function App() {
   );
 
   return (
+    <Suspense fallback={null}>
     <div
       className={`app-print-shell relative h-full w-full overflow-hidden text-[#f3efe6] ${
         desktopMR && !cameraActive
@@ -2998,5 +2999,6 @@ export default function App() {
         </div>
       )}
     </div>
+    </Suspense>
   );
 }
