@@ -573,7 +573,7 @@ export const SoftwareGuideHelpView: React.FC<{
             <div className="pt-1 flex items-center gap-1.5 text-[11px] text-slate-300">
               <Layers className="h-3.5 w-3.5 text-[#f2d98c]/80 shrink-0" />
               <Stars className="h-3.5 w-3.5 text-indigo-300/80 shrink-0" />
-              <span>Calculs 100 % locaux dans votre navigateur, y compris hors-ligne.</span>
+              <span>Calculs astrologiques 100 % locaux, y compris hors-ligne. Seuls la recherche de lieu en ligne et le premier téléchargement de la voix Siwis utilisent le réseau.</span>
             </div>
           </section>
         </div>

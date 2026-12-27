@@ -31,3 +31,15 @@ release `latest` republiée à chaque fusion, polices embarquées hors-ligne.
    (Dependabot actif), à traiter par mises à jour.
 9. **Interprétation, suite** : aspects aux angles en natal + dispositeur final ;
    intégrer Chiron, Lilith et Part de Fortune.
+
+## Mise a jour 27 decembre 2026 (tranche 3)
+
+Fait : interface sobre v9 (PR #16, #17, #18), interpretation finale (PR #19),
+decoupage du bundle (vues secondaires et modales en chargement paresseux,
+chunk principal ~2,46 Mo -> ~1,51 Mo), honnetete hors-ligne dans le guide.
+Reste, cote Philippe : test APK sur Quest 3 (point 1), empreinte SHA-256 pour
+assetlinks.json (point 2, commande keytool sur son PC, ne jamais partager la
+cle), televersement du workflow pour les mises a jour automatiques (point 3),
+mesure performance VR en casque (point 6). SmartScreen (point 4) : en
+attendant un certificat, les testeurs passent par « Informations
+complementaires -> Executer quand meme ».
