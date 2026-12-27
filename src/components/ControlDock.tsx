@@ -652,23 +652,23 @@ export const ControlDock: React.FC<ControlDockProps> = ({
           type="button"
           onClick={onToggleCollapse}
           aria-expanded={!collapsed}
-          className="pointer-events-auto flex items-center gap-2 rounded-t-2xl border border-b-0 border-white/15 bg-[#090a14]/88 bg-gradient-to-b from-white/[0.06] to-white/[0.02] backdrop-blur-xl px-5 py-1.5 text-xs font-medium text-amber-200 hover:border-amber-300/35 hover:text-amber-100 transition-all duration-300 cursor-pointer whitespace-nowrap shrink-0"
+          className="pointer-events-auto flex items-center gap-2 rounded-t-2xl border border-b-0 border-white/12 bg-[#0c0f1a]/75 backdrop-blur-xl px-5 py-1.5 text-xs font-medium text-[#f2d98c] hover:border-[#f2d98c]/45 hover:text-[#f3efe6] transition-colors cursor-pointer whitespace-nowrap shrink-0"
         >
           {collapsed ? (
             <>
-              <ChevronUp className="w-3.5 h-3.5 text-amber-300/80" />
+              <ChevronUp className="w-3.5 h-3.5 text-[#f2d98c]" />
               <span>Contrôles (H)</span>
             </>
           ) : (
             <>
-              <ChevronDown className="w-3.5 h-3.5 text-amber-300/80" />
+              <ChevronDown className="w-3.5 h-3.5 text-[#f2d98c]" />
               <span>Masquer les contrôles</span>
             </>
           )}
         </button>
       </div>
 
-      <div className="pointer-events-auto rounded-3xl border border-white/10 bg-[#090a14]/88 bg-gradient-to-b from-white/[0.05] to-white/[0.015] backdrop-blur-xl p-4 shadow-2xl shadow-black/50">
+      <div className="pointer-events-auto rounded-3xl border border-white/12 bg-[#0c0f1a]/78 backdrop-blur-2xl p-4 shadow-[0_18px_48px_rgba(0,0,0,0.62)]">
         {/* Mode Switcher Bar */}
         <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
           <div className="flex items-center gap-1 overflow-x-auto cosmic-scroll">
@@ -694,10 +694,10 @@ export const ControlDock: React.FC<ControlDockProps> = ({
                       setActiveTab('natal');
                     }
                   }}
-                  className={`rounded-full px-3 py-1.5 text-xs font-medium transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`h-7 inline-flex items-center justify-center rounded-full border px-3 text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
-                      ? 'border border-amber-300/45 bg-amber-400/15 text-amber-100 shadow-[0_0_14px_rgba(245,158,11,0.2)]'
-                      : 'border border-transparent text-slate-300 hover:bg-white/[0.04] hover:border-amber-300/25 hover:text-white'
+                      ? 'border-[#f2d98c]/60 bg-[#f2d98c]/15 text-[#f3efe6] font-semibold'
+                      : 'border-transparent text-slate-200 font-medium hover:bg-white/[0.06] hover:text-[#f3efe6]'
                   }`}
                 >
                   {item.label}
@@ -734,10 +734,10 @@ export const ControlDock: React.FC<ControlDockProps> = ({
                     }
                   }}
                   title={isPlaying ? 'Mettre en pause l’animation' : 'Animer en temps réel'}
-                  className={`flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-medium transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`h-7 inline-flex items-center justify-center gap-1 rounded-full border px-3 text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     isPlaying
-                      ? 'border-sky-300/60 bg-sky-400 text-slate-950 font-semibold shadow-[0_0_16px_rgba(56,189,248,0.35)]'
-                      : 'border-white/15 bg-white/[0.04] text-sky-200 hover:border-amber-300/35'
+                      ? 'border-[#f2d98c] bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                      : 'border-white/15 bg-white/[0.03] text-slate-200 font-medium hover:border-[#f2d98c]/45 hover:text-[#f3efe6]'
                   }`}
                 >
                   {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
@@ -749,16 +749,16 @@ export const ControlDock: React.FC<ControlDockProps> = ({
             <div
               role="group"
               aria-label="Mode d’affichage 2D ou 3D"
-              className="flex items-center rounded-full border border-white/10 bg-white/[0.03] p-0.5"
+              className="h-7 inline-flex items-center rounded-full border border-white/12 bg-white/[0.03] p-0.5"
             >
               <button
                 type="button"
                 onClick={() => onViewDimensionChange('2d')}
                 title="Afficher la roue astrologique en 2D sur PC"
-                className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`h-full inline-flex items-center justify-center rounded-full px-2.5 text-[11px] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   viewDimension === '2d'
-                    ? 'bg-sky-400 text-slate-950 font-semibold'
-                    : 'text-slate-300 hover:text-white'
+                    ? 'bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                    : 'text-slate-200 font-medium hover:text-[#f3efe6]'
                 }`}
               >
                 2D PC
@@ -767,10 +767,10 @@ export const ControlDock: React.FC<ControlDockProps> = ({
                 type="button"
                 onClick={() => onViewDimensionChange('3d')}
                 title="Afficher l’observatoire 3D / VR"
-                className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`h-full inline-flex items-center justify-center rounded-full px-2.5 text-[11px] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   viewDimension === '3d'
-                    ? 'bg-gradient-to-r from-amber-500/90 via-amber-400/90 to-yellow-500/90 text-slate-950 font-semibold'
-                    : 'text-slate-300 hover:text-white'
+                    ? 'bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                    : 'text-slate-200 font-medium hover:text-[#f3efe6]'
                 }`}
               >
                 3D · VR
@@ -781,18 +781,18 @@ export const ControlDock: React.FC<ControlDockProps> = ({
               type="button"
               onClick={onOpenAscendantCalculator}
               title="Calculer uniquement l'Ascendant (date, heure, lieu, créneau du signe)"
-              className="flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-sky-200 hover:border-amber-300/35 hover:text-white transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer"
+              className="h-7 inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-3 text-xs font-medium text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <Compass className="w-3.5 h-3.5 text-amber-300/80" />
+              <Compass className="w-3.5 h-3.5 text-[#f2d98c]/85" />
               <span>Ascendant seul</span>
             </button>
 
             <button
               type="button"
               onClick={onOpenFullSummary}
-              className="flex items-center gap-1.5 rounded-full border border-amber-300/35 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-amber-200 hover:border-amber-300/60 hover:bg-amber-400/15 hover:text-amber-100 transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer"
+              className="h-7 inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-3 text-xs font-medium text-slate-100 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <ListTree className="w-3.5 h-3.5 text-amber-300/80" />
+              <ListTree className="w-3.5 h-3.5 text-[#f2d98c]/85" />
               <span>{outerChart ? 'Interprétation & Comparatif' : 'Interprétation & Bilan'}</span>
             </button>
           </div>
@@ -800,14 +800,14 @@ export const ControlDock: React.FC<ControlDockProps> = ({
 
         {/* Sub-Tabs + Planet Quick-Jump */}
         <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-2.5">
-          <div className="flex items-center gap-1 rounded-2xl border border-white/10 bg-white/[0.03] p-1">
+          <div className="flex items-center gap-1 rounded-2xl border border-white/12 bg-white/[0.03] p-1">
             <button
               type="button"
               onClick={() => setActiveTab('natal')}
-              className={`flex items-center gap-1.5 rounded-xl px-3 py-1 text-xs font-medium transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`h-7 inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === 'natal'
-                  ? 'bg-gradient-to-r from-amber-500/85 via-amber-400/85 to-yellow-500/85 text-slate-950 font-semibold shadow-[0_0_15px_rgba(245,158,11,0.28)]'
-                  : 'text-slate-300 hover:text-white hover:bg-white/[0.04]'
+                  ? 'border-[#f2d98c] bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                  : 'border-transparent text-slate-200 font-medium hover:text-[#f3efe6] hover:bg-white/[0.05]'
               }`}
             >
               <User className="w-3.5 h-3.5" />
@@ -816,10 +816,10 @@ export const ControlDock: React.FC<ControlDockProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab('derived')}
-              className={`flex items-center gap-1.5 rounded-xl px-3 py-1 text-xs font-medium transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`h-7 inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === 'derived'
-                  ? 'bg-gradient-to-r from-amber-500/85 via-amber-400/85 to-yellow-500/85 text-slate-950 font-semibold shadow-[0_0_15px_rgba(245,158,11,0.28)]'
-                  : 'text-slate-300 hover:text-white hover:bg-white/[0.04]'
+                  ? 'border-[#f2d98c] bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                  : 'border-transparent text-slate-200 font-medium hover:text-[#f3efe6] hover:bg-white/[0.05]'
               }`}
             >
               <Sparkles className="w-3.5 h-3.5" />
@@ -828,10 +828,10 @@ export const ControlDock: React.FC<ControlDockProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab('aspects')}
-              className={`flex items-center gap-1.5 rounded-xl px-3 py-1 text-xs font-medium transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`h-7 inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === 'aspects'
-                  ? 'bg-gradient-to-r from-amber-500/85 via-amber-400/85 to-yellow-500/85 text-slate-950 font-semibold shadow-[0_0_15px_rgba(245,158,11,0.28)]'
-                  : 'text-slate-300 hover:text-white hover:bg-white/[0.04]'
+                  ? 'border-[#f2d98c] bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                  : 'border-transparent text-slate-200 font-medium hover:text-[#f3efe6] hover:bg-white/[0.05]'
               }`}
             >
               <Layers className="w-3.5 h-3.5" />
@@ -840,10 +840,10 @@ export const ControlDock: React.FC<ControlDockProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab('settings')}
-              className={`flex items-center gap-1.5 rounded-xl px-3 py-1 text-xs font-medium transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`h-7 inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === 'settings'
-                  ? 'bg-gradient-to-r from-amber-500/85 via-amber-400/85 to-yellow-500/85 text-slate-950 font-semibold shadow-[0_0_15px_rgba(245,158,11,0.28)]'
-                  : 'text-slate-300 hover:text-white hover:bg-white/[0.04]'
+                  ? 'border-[#f2d98c] bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                  : 'border-transparent text-slate-200 font-medium hover:text-[#f3efe6] hover:bg-white/[0.05]'
               }`}
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -852,10 +852,10 @@ export const ControlDock: React.FC<ControlDockProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab('help')}
-              className={`flex items-center gap-1.5 rounded-xl px-3 py-1 text-xs font-medium transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`h-7 inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === 'help'
-                  ? 'bg-sky-400 text-slate-950 font-semibold shadow-[0_0_14px_rgba(56,189,248,0.3)]'
-                  : 'text-sky-200 hover:bg-white/[0.04] hover:text-white'
+                  ? 'border-[#f2d98c] bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                  : 'border-transparent text-slate-200 font-medium hover:bg-white/[0.05] hover:text-[#f3efe6]'
               }`}
             >
               <HelpCircle className="w-3.5 h-3.5" />
@@ -872,10 +872,10 @@ export const ControlDock: React.FC<ControlDockProps> = ({
                   type="button"
                   onClick={() => onSelectPlanet(p.id, 'base')}
                   title={`${p.name} — ${p.formattedDeg} ${p.sign.name}`}
-                  className={`rounded-full px-2 py-1 text-sm transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`h-7 w-7 inline-flex items-center justify-center rounded-full border text-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
-                      ? 'bg-amber-400/20 text-amber-200 ring-1 ring-amber-300/50'
-                      : 'text-slate-300 hover:bg-white/[0.06] hover:text-amber-100'
+                      ? 'border-[#f2d98c]/60 bg-[#f2d98c]/18 text-[#f2d98c]'
+                      : 'border-transparent text-slate-200 hover:bg-white/[0.06] hover:text-[#f3efe6]'
                   }`}
                 >
                   {p.symbol}
@@ -894,7 +894,7 @@ export const ControlDock: React.FC<ControlDockProps> = ({
                   aria-label="Profil natal enregistré"
                   value={activeProfileId}
                   onChange={(e) => onSelectProfile(e.target.value)}
-                  className="rounded-xl border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs text-white focus:border-amber-300/60 focus:ring-1 focus:ring-amber-300/40 outline-none transition-all cursor-pointer"
+                  className="h-8 rounded-xl border border-white/15 bg-[#0c101d]/90 px-3 text-xs text-white focus:border-[#f2d98c]/60 outline-none transition-colors cursor-pointer"
                 >
                   {profiles.map((pr, idx) => (
                     <option key={pr.id} value={pr.id}>
@@ -905,17 +905,17 @@ export const ControlDock: React.FC<ControlDockProps> = ({
                 <button
                   type="button"
                   onClick={onCreateNewProfile}
-                  className="flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs text-slate-200 hover:border-amber-300/35 hover:text-white transition-all duration-300 cursor-pointer whitespace-nowrap shrink-0"
+                  className="h-8 inline-flex items-center justify-center gap-1 rounded-full border border-white/15 bg-white/[0.03] px-3 text-xs text-slate-200 hover:border-[#f2d98c]/45 hover:text-[#f3efe6] transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
-                  <Plus className="w-3.5 h-3.5 text-amber-300/80" />
+                  <Plus className="w-3.5 h-3.5 text-[#f2d98c]/85" />
                   <span>Nouveau thème</span>
                 </button>
                 <button
                   type="button"
                   onClick={onOpenAscendantCalculator}
-                  className="flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-sky-200 hover:border-amber-300/35 hover:text-white transition-all duration-300 cursor-pointer whitespace-nowrap shrink-0"
+                  className="h-8 inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-3 text-xs font-medium text-slate-200 hover:border-[#f2d98c]/45 hover:text-[#f3efe6] transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
-                  <Compass className="w-3.5 h-3.5 text-amber-300/80" />
+                  <Compass className="w-3.5 h-3.5 text-[#f2d98c]/85" />
                   <span>Calculer l’Ascendant seul</span>
                 </button>
                 {profiles.length > 1 && (
@@ -923,7 +923,7 @@ export const ControlDock: React.FC<ControlDockProps> = ({
                     type="button"
                     onClick={() => onDeleteProfile(activeProfileId)}
                     title="Supprimer ce profil"
-                    className="rounded-full border border-white/10 bg-white/[0.04] p-1.5 text-slate-400 hover:border-rose-400/50 hover:text-rose-300 transition-all cursor-pointer"
+                    className="h-8 w-8 inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-slate-300 hover:border-rose-400/50 hover:text-rose-200 transition-colors cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -934,14 +934,14 @@ export const ControlDock: React.FC<ControlDockProps> = ({
                 <button
                   type="button"
                   onClick={() => setUseCustomCoords((v) => !v)}
-                  className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1.5 text-[11px] text-slate-200 hover:border-amber-300/30 hover:text-white transition-all cursor-pointer whitespace-nowrap shrink-0"
+                  className="h-8 inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.03] px-3 text-[11px] text-slate-200 hover:border-[#f2d98c]/45 hover:text-[#f3efe6] transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
                   {useCustomCoords ? 'Villes prédéfinies' : 'Lat / Lon manuelles'}
                 </button>
                 <button
                   type="button"
                   onClick={onSaveProfile}
-                  className="flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500/80 via-amber-400/80 to-yellow-500/80 px-5 py-1.5 text-xs font-semibold tracking-wide text-slate-950 shadow-[0_0_22px_rgba(245,158,11,0.3)] hover:shadow-[0_0_32px_rgba(245,158,11,0.5)] hover:scale-[1.02] transition-all cursor-pointer whitespace-nowrap shrink-0"
+                  className="h-8 inline-flex items-center justify-center gap-1.5 rounded-full border border-[#f2d98c] bg-[#f2d98c] px-4 text-xs font-semibold text-[#0b0e19] hover:bg-[#f6e3a8] transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <Save className="w-3.5 h-3.5" />
                   <span>Enregistrer</span>
@@ -961,7 +961,7 @@ export const ControlDock: React.FC<ControlDockProps> = ({
                     placeholder="Saisir un prénom..."
                     value={draftProfile.name}
                     onChange={(e) => onDraftProfileChange({ name: e.target.value })}
-                    className="flex-1 min-w-0 rounded-xl border border-white/15 bg-white/[0.04] px-2.5 py-1.5 text-xs text-white placeholder:text-slate-500 focus:border-amber-300/60 focus:ring-1 focus:ring-amber-300/40 outline-none transition-all"
+                    className="flex-1 min-w-0 rounded-xl border border-white/15 bg-white/[0.04] px-2.5 py-1.5 text-xs text-white placeholder:text-slate-400 focus:border-[#f2d98c]/60 outline-none transition-colors"
                   />
                   {voiceSearchButtonsEnabled && (
                     <VoiceDictationButton
@@ -1228,7 +1228,7 @@ export const ControlDock: React.FC<ControlDockProps> = ({
                         placeholder="Ex: Bordeaux, Saint-Malo..."
                         value={draftProfile.customCityName ?? ''}
                         onChange={(e) => onDraftProfileChange({ customCityName: e.target.value })}
-                        className="flex-1 min-w-0 rounded-xl border border-white/15 bg-white/[0.04] px-2.5 py-1.5 text-xs text-white placeholder:text-slate-500 focus:border-amber-300/60 focus:ring-1 focus:ring-amber-300/40 outline-none transition-all"
+                        className="flex-1 min-w-0 rounded-xl border border-white/15 bg-white/[0.04] px-2.5 py-1.5 text-xs text-white placeholder:text-slate-400 focus:border-[#f2d98c]/60 outline-none transition-colors"
                       />
                       {voiceSearchButtonsEnabled && (
                         <VoiceDictationButton
@@ -1288,7 +1288,7 @@ export const ControlDock: React.FC<ControlDockProps> = ({
                     onKeyDown={(e) => {
                       if (e.key === 'Enter') void handleNatalPlaceSearch();
                     }}
-                    className="flex-1 rounded-xl border border-white/15 bg-white/[0.04] px-2.5 py-1.5 text-xs text-white placeholder:text-slate-500 focus:border-amber-300/60 focus:ring-1 focus:ring-amber-300/40 outline-none transition-all"
+                    className="flex-1 rounded-xl border border-white/15 bg-white/[0.04] px-2.5 py-1.5 text-xs text-white placeholder:text-slate-400 focus:border-[#f2d98c]/60 outline-none transition-colors"
                   />
                   {voiceSearchButtonsEnabled && (
                     <VoiceDictationButton
@@ -1504,7 +1504,7 @@ export const ControlDock: React.FC<ControlDockProps> = ({
                 <button
                   type="button"
                   onClick={onOpenFullSummary}
-                  className="rounded-full bg-gradient-to-r from-amber-500/80 via-amber-400/80 to-yellow-500/80 px-4 py-1.5 text-xs font-semibold tracking-wide text-slate-950 shadow-[0_0_20px_rgba(245,158,11,0.28)] hover:shadow-[0_0_30px_rgba(245,158,11,0.48)] hover:scale-[1.02] transition-all cursor-pointer whitespace-nowrap shrink-0"
+                  className="h-8 inline-flex items-center justify-center rounded-full border border-[#f2d98c] bg-[#f2d98c] px-4 text-xs font-semibold text-[#0b0e19] hover:bg-[#f6e3a8] transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
                   Ouvrir le tableau comparatif
                 </button>
@@ -1674,7 +1674,7 @@ export const ControlDock: React.FC<ControlDockProps> = ({
                         onKeyDown={(e) => {
                           if (e.key === 'Enter') void handleSrPlaceSearch();
                         }}
-                        className="w-40 rounded-xl border border-white/15 bg-white/[0.04] px-2.5 py-1.5 text-xs text-white placeholder:text-slate-500 focus:border-amber-300/60 focus:ring-1 focus:ring-amber-300/40 outline-none transition-all"
+                        className="w-40 rounded-xl border border-white/15 bg-white/[0.04] px-2.5 py-1.5 text-xs text-white placeholder:text-slate-400 focus:border-[#f2d98c]/60 outline-none transition-colors"
                       />
                       {voiceSearchButtonsEnabled && (
                         <VoiceDictationButton
@@ -1812,7 +1812,7 @@ export const ControlDock: React.FC<ControlDockProps> = ({
                 <button
                   type="button"
                   onClick={onOpenFullSummary}
-                  className="rounded-full bg-gradient-to-r from-amber-500/80 via-amber-400/80 to-yellow-500/80 px-4 py-1.5 text-xs font-semibold tracking-wide text-slate-950 shadow-[0_0_20px_rgba(245,158,11,0.28)] hover:shadow-[0_0_30px_rgba(245,158,11,0.48)] hover:scale-[1.02] transition-all cursor-pointer whitespace-nowrap shrink-0"
+                  className="h-8 inline-flex items-center justify-center rounded-full border border-[#f2d98c] bg-[#f2d98c] px-4 text-xs font-semibold text-[#0b0e19] hover:bg-[#f6e3a8] transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
                   Interprétation RS
                 </button>
@@ -1854,7 +1854,7 @@ export const ControlDock: React.FC<ControlDockProps> = ({
         {activeTab === 'aspects' && (
           <div className="mt-3 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap items-center gap-1 rounded-2xl border border-white/10 bg-white/[0.03] p-1">
+              <div className="flex flex-wrap items-center gap-1 rounded-2xl border border-white/12 bg-white/[0.03] p-1">
                 {(
                   [
                     ['all', 'Tous'],
@@ -1869,17 +1869,17 @@ export const ControlDock: React.FC<ControlDockProps> = ({
                     key={key}
                     type="button"
                     onClick={() => onAspectFilterChange(key)}
-                    className={`rounded-xl px-2.5 py-1 text-xs font-medium transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`h-7 inline-flex items-center justify-center rounded-xl border px-2.5 text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       aspectFilter === key
-                        ? 'bg-gradient-to-r from-amber-500/85 via-amber-400/85 to-yellow-500/85 text-slate-950 font-semibold'
-                        : 'text-slate-300 hover:text-white hover:bg-white/[0.04]'
+                        ? 'border-[#f2d98c] bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                        : 'border-transparent text-slate-200 font-medium hover:text-[#f3efe6] hover:bg-white/[0.05]'
                     }`}
                   >
                     {label}
                   </button>
                 ))}
               </div>
-              <span className="text-[11px] text-slate-400">
+              <span className="text-[11px] text-slate-300">
                 Cliquez un aspect pour illuminer son faisceau dans la sphère 3D
               </span>
             </div>
@@ -1929,14 +1929,14 @@ export const ControlDock: React.FC<ControlDockProps> = ({
                     Basculez entre la carte astrologique 2D haute lisibilité et la sphère 3D immersive.
                   </div>
                 </div>
-                <div className="flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1">
+                <div className="flex items-center gap-1 rounded-full border border-white/12 bg-white/[0.03] p-0.5">
                   <button
                     type="button"
                     onClick={() => onViewDimensionChange('2d')}
-                    className={`rounded-full px-3 py-1 text-xs font-medium transition-all duration-300 cursor-pointer whitespace-nowrap ${
+                    className={`h-7 inline-flex items-center justify-center rounded-full px-3 text-xs transition-colors cursor-pointer whitespace-nowrap ${
                       viewDimension === '2d'
-                        ? 'bg-sky-400 text-slate-950 font-semibold'
-                        : 'text-slate-300 hover:text-white'
+                        ? 'bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                        : 'text-slate-200 font-medium hover:text-[#f3efe6]'
                     }`}
                   >
                     2D seulement (PC)
@@ -1944,10 +1944,10 @@ export const ControlDock: React.FC<ControlDockProps> = ({
                   <button
                     type="button"
                     onClick={() => onViewDimensionChange('3d')}
-                    className={`rounded-full px-3 py-1 text-xs font-medium transition-all duration-300 cursor-pointer whitespace-nowrap ${
+                    className={`h-7 inline-flex items-center justify-center rounded-full px-3 text-xs transition-colors cursor-pointer whitespace-nowrap ${
                       viewDimension === '3d'
-                        ? 'bg-gradient-to-r from-amber-500/85 via-amber-400/85 to-yellow-500/85 text-slate-950 font-semibold'
-                        : 'text-slate-300 hover:text-white'
+                        ? 'bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                        : 'text-slate-200 font-medium hover:text-[#f3efe6]'
                     }`}
                   >
                     3D · VR
@@ -1957,10 +1957,10 @@ export const ControlDock: React.FC<ControlDockProps> = ({
 
               <div className="space-y-2 pt-2 border-t border-white/10">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[11px] font-medium text-amber-200">
+                  <span className="text-[11px] font-medium text-[#f2d98c]">
                     Choix de la roue 2D ({WHEEL_2D_STYLES.length} styles)
                   </span>
-                  <div className="flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] p-0.5">
+                  <div className="flex items-center gap-1 rounded-full border border-white/12 bg-white/[0.03] p-0.5">
                     {(
                       [
                         ['ascendant', 'ASC à gauche'],
@@ -1972,10 +1972,10 @@ export const ControlDock: React.FC<ControlDockProps> = ({
                         key={oriKey}
                         type="button"
                         onClick={() => onWheel2DOrientationChange(oriKey)}
-                        className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-all cursor-pointer whitespace-nowrap ${
+                        className={`h-6 inline-flex items-center justify-center rounded-full px-2.5 text-[11px] transition-colors cursor-pointer whitespace-nowrap ${
                           wheel2DOrientation === oriKey
-                            ? 'bg-gradient-to-r from-amber-500/85 via-amber-400/85 to-yellow-500/85 text-slate-950 font-semibold'
-                            : 'text-slate-300 hover:text-white'
+                            ? 'bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                            : 'text-slate-200 font-medium hover:text-[#f3efe6]'
                         }`}
                       >
                         {oriLabel}
@@ -2052,10 +2052,10 @@ export const ControlDock: React.FC<ControlDockProps> = ({
                           [key]: !active,
                         })
                       }
-                      className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`h-7 inline-flex items-center justify-center rounded-full border px-2.5 text-[11px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         active
-                          ? 'border-sky-300/50 bg-sky-400/20 text-sky-100'
-                          : 'border-white/10 bg-white/[0.03] text-slate-400 hover:border-amber-300/30 hover:text-slate-200'
+                          ? 'border-[#f2d98c]/55 bg-[#f2d98c]/15 text-[#f3efe6]'
+                          : 'border-white/12 bg-white/[0.03] text-slate-300 hover:border-[#f2d98c]/40 hover:text-[#f3efe6]'
                       }`}
                     >
                       {label}
@@ -2167,15 +2167,15 @@ export const ControlDock: React.FC<ControlDockProps> = ({
                 <div
                   role="group"
                   aria-label="Tradition zodiacale"
-                  className="flex items-center rounded-full border border-white/10 bg-white/[0.03] p-0.5"
+                  className="flex items-center rounded-full border border-white/12 bg-white/[0.03] p-0.5"
                 >
                   <button
                     type="button"
                     onClick={() => onTraditionChange('western')}
-                    className={`rounded-full px-3 py-1 text-[11px] font-medium transition-all whitespace-nowrap cursor-pointer ${
+                    className={`h-6 inline-flex items-center justify-center rounded-full px-3 text-[11px] transition-colors whitespace-nowrap cursor-pointer ${
                       tradition === 'western'
-                        ? 'bg-gradient-to-r from-amber-500/85 via-amber-400/85 to-yellow-500/85 text-slate-950 font-semibold'
-                        : 'text-slate-300 hover:text-white'
+                        ? 'bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                        : 'text-slate-200 font-medium hover:text-[#f3efe6]'
                     }`}
                   >
                     Occidental
@@ -2183,10 +2183,10 @@ export const ControlDock: React.FC<ControlDockProps> = ({
                   <button
                     type="button"
                     onClick={() => onTraditionChange('chinese')}
-                    className={`rounded-full px-3 py-1 text-[11px] font-medium transition-all whitespace-nowrap cursor-pointer ${
+                    className={`h-6 inline-flex items-center justify-center rounded-full px-3 text-[11px] transition-colors whitespace-nowrap cursor-pointer ${
                       tradition === 'chinese'
-                        ? 'bg-gradient-to-r from-rose-500/90 to-amber-500/85 text-white font-semibold'
-                        : 'text-slate-300 hover:text-white'
+                        ? 'bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                        : 'text-slate-200 font-medium hover:text-[#f3efe6]'
                     }`}
                   >
                     Chinois 龍
@@ -2441,11 +2441,11 @@ export const ControlDock: React.FC<ControlDockProps> = ({
             </div>
 
             {/* 4. Caméra 3D, Calques, Réalité Mixte, Audio & Quest 3 */}
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-3.5 space-y-2.5 hover:border-amber-300/30 transition-all duration-300">
+            <div className="rounded-2xl border border-white/12 bg-white/[0.025] backdrop-blur-xl p-3.5 space-y-2.5 hover:border-[#f2d98c]/30 transition-colors">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <div className="text-[11px] font-medium text-slate-300 mb-1.5">Points de vue 3D / VR</div>
-                  <div className="flex flex-wrap items-center gap-1 rounded-2xl border border-white/10 bg-white/[0.03] p-1">
+                  <div className="flex flex-wrap items-center gap-1 rounded-2xl border border-white/12 bg-white/[0.03] p-1">
                     {(
                       [
                         ['overview', 'Vue Observatoire'],
@@ -2458,10 +2458,10 @@ export const ControlDock: React.FC<ControlDockProps> = ({
                         key={id}
                         type="button"
                         onClick={() => onCameraPresetChange(id)}
-                        className={`rounded-xl px-2.5 py-1 text-xs font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                        className={`h-7 inline-flex items-center justify-center rounded-xl px-2.5 text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                           cameraPreset === id
-                            ? 'bg-gradient-to-r from-amber-500/85 via-amber-400/85 to-yellow-500/85 text-slate-950 font-semibold'
-                            : 'text-slate-300 hover:text-white'
+                            ? 'bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                            : 'text-slate-200 font-medium hover:text-[#f3efe6]'
                         }`}
                       >
                         {label}
@@ -2472,7 +2472,7 @@ export const ControlDock: React.FC<ControlDockProps> = ({
 
                 <div>
                   <div className="text-[11px] font-medium text-slate-300 mb-1.5">Isoler un élément 3D</div>
-                  <div className="flex flex-wrap items-center gap-1 rounded-2xl border border-white/10 bg-white/[0.03] p-1">
+                  <div className="flex flex-wrap items-center gap-1 rounded-2xl border border-white/12 bg-white/[0.03] p-1">
                     {(
                       [
                         ['all', 'Tout'],
@@ -2485,8 +2485,8 @@ export const ControlDock: React.FC<ControlDockProps> = ({
                         key={id}
                         type="button"
                         onClick={() => onDisplayFocusChange(id)}
-                        className={`rounded-xl px-2.5 py-1 text-xs font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer ${
-                          displayFocus === id ? 'bg-sky-400 text-slate-950 font-semibold' : 'text-slate-300 hover:text-white'
+                        className={`h-7 inline-flex items-center justify-center rounded-xl px-2.5 text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                          displayFocus === id ? 'bg-[#f2d98c] text-[#0b0e19] font-semibold' : 'text-slate-200 font-medium hover:text-[#f3efe6]'
                         }`}
                       >
                         {label}
@@ -2500,10 +2500,10 @@ export const ControlDock: React.FC<ControlDockProps> = ({
                 <button
                   type="button"
                   onClick={onToggleHouses}
-                  className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`h-8 inline-flex items-center justify-center rounded-full border px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     showHouses
-                      ? 'border-amber-300/45 bg-amber-400/15 text-amber-100'
-                      : 'border-white/10 bg-white/[0.03] text-slate-400 hover:border-amber-300/30'
+                      ? 'border-[#f2d98c]/55 bg-[#f2d98c]/15 text-[#f3efe6]'
+                      : 'border-white/15 bg-white/[0.03] text-slate-300 hover:border-[#f2d98c]/45'
                   }`}
                 >
                   Maisons
@@ -2511,10 +2511,10 @@ export const ControlDock: React.FC<ControlDockProps> = ({
                 <button
                   type="button"
                   onClick={onToggleConstellations}
-                  className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`h-8 inline-flex items-center justify-center rounded-full border px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     showConstellations
-                      ? 'border-amber-300/45 bg-amber-400/15 text-amber-100'
-                      : 'border-white/10 bg-white/[0.03] text-slate-400 hover:border-amber-300/30'
+                      ? 'border-[#f2d98c]/55 bg-[#f2d98c]/15 text-[#f3efe6]'
+                      : 'border-white/15 bg-white/[0.03] text-slate-300 hover:border-[#f2d98c]/45'
                   }`}
                 >
                   Voûte étoilée
@@ -2522,10 +2522,10 @@ export const ControlDock: React.FC<ControlDockProps> = ({
                 <button
                   type="button"
                   onClick={onToggleVRPlaque}
-                  className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`h-8 inline-flex items-center justify-center rounded-full border px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     showVRPlaque
-                      ? 'border-amber-300/45 bg-amber-400/15 text-amber-100'
-                      : 'border-white/10 bg-white/[0.03] text-slate-400 hover:border-amber-300/30'
+                      ? 'border-[#f2d98c]/55 bg-[#f2d98c]/15 text-[#f3efe6]'
+                      : 'border-white/15 bg-white/[0.03] text-slate-300 hover:border-[#f2d98c]/45'
                   }`}
                 >
                   Pupitre VR 3D
@@ -2534,15 +2534,15 @@ export const ControlDock: React.FC<ControlDockProps> = ({
                   type="button"
                   onClick={onToggleDesktopMR}
                   title="Active la transparence holographique (Passthrough / Caméra) sans sol opaque"
-                  className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`h-8 inline-flex items-center justify-center rounded-full border px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     desktopMR
-                      ? 'border-sky-300/50 bg-sky-400/20 text-sky-200'
-                      : 'border-white/10 bg-white/[0.03] text-slate-300 hover:border-amber-300/30 hover:text-white'
+                      ? 'border-[#f2d98c]/55 bg-[#f2d98c]/15 text-[#f3efe6]'
+                      : 'border-white/15 bg-white/[0.03] text-slate-200 hover:border-[#f2d98c]/45 hover:text-[#f3efe6]'
                   }`}
                 >
                   Aperçu Hologramme MR
                 </button>
-                <div className="flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1">
+                <div className="h-8 inline-flex items-center gap-1 rounded-full border border-white/12 bg-white/[0.03] p-0.5">
                   {[
                     { scale: 0.14, label: 'RM Table' },
                     { scale: 0.28, label: 'RM Salon' },
@@ -2551,10 +2551,10 @@ export const ControlDock: React.FC<ControlDockProps> = ({
                       key={opt.label}
                       type="button"
                       onClick={() => onMrScaleChange(opt.scale)}
-                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                      className={`h-full inline-flex items-center justify-center rounded-full px-2.5 text-[11px] transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                         Math.abs(mrScale - opt.scale) < 0.02
-                          ? 'bg-sky-400 text-slate-950 font-semibold'
-                          : 'text-slate-300 hover:text-white'
+                          ? 'bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                          : 'text-slate-200 font-medium hover:text-[#f3efe6]'
                       }`}
                     >
                       {opt.label}
@@ -2564,27 +2564,27 @@ export const ControlDock: React.FC<ControlDockProps> = ({
                 <button
                   type="button"
                   onClick={onToggleAudio}
-                  className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`h-8 inline-flex items-center justify-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     audioEnabled
-                      ? 'border-sky-300/45 bg-sky-400/15 text-sky-200'
-                      : 'border-white/15 bg-white/[0.04] text-slate-300 hover:border-amber-300/30 hover:text-white'
+                      ? 'border-[#f2d98c]/55 bg-[#f2d98c]/15 text-[#f3efe6]'
+                      : 'border-white/15 bg-white/[0.03] text-slate-200 hover:border-[#f2d98c]/45 hover:text-[#f3efe6]'
                   }`}
                 >
-                  {audioEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
+                  {audioEnabled ? <Volume2 className="w-3.5 h-3.5 text-[#f2d98c]" /> : <VolumeX className="w-3.5 h-3.5" />}
                   <span>Audio</span>
                 </button>
                 <button
                   type="button"
                   onClick={onOpenQuestGuide}
-                  className="flex items-center gap-1.5 rounded-full border border-amber-300/35 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-amber-100 hover:border-amber-300/60 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                  className="h-8 inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-3 text-xs font-medium text-slate-100 hover:border-[#f2d98c]/45 hover:text-[#f3efe6] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  <Glasses className="w-3.5 h-3.5 text-amber-300/80" />
+                  <Glasses className="w-3.5 h-3.5 text-[#f2d98c]/85" />
                   <span>Quest 3 / Sideload APK</span>
                 </button>
                 <button
                   type="button"
                   onClick={onQuitApp}
-                  className="flex items-center gap-1.5 rounded-full border border-rose-500/45 bg-rose-950/35 px-3 py-1.5 text-xs font-semibold text-rose-200 hover:bg-rose-500/25 hover:border-rose-400 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                  className="h-8 inline-flex items-center justify-center gap-1.5 rounded-full border border-rose-400/45 bg-rose-500/12 px-3 text-xs font-medium text-rose-100 hover:bg-rose-500/20 hover:border-rose-300/60 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <Power className="w-3.5 h-3.5 text-rose-300" />
                   <span>Quitter l’app</span>

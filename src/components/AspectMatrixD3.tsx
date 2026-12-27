@@ -332,8 +332,8 @@ export const AspectMatrixD3: React.FC<AspectMatrixD3Props> = ({
       .attr('text-anchor', 'end')
       .attr('dominant-baseline', 'central')
       .attr('y', 9)
-      .attr('fill', '#94a3b8')
-      .attr('font-size', '8.5px')
+      .attr('fill', '#cbd5e1')
+      .attr('font-size', '9px')
       .text((d) => d.name.slice(0, 7));
 
     // Column headers: Top for dual-chart, Bottom for lower-triangular single-chart
@@ -360,8 +360,8 @@ export const AspectMatrixD3: React.FC<AspectMatrixD3Props> = ({
       .attr('text-anchor', 'middle')
       .attr('dominant-baseline', 'central')
       .attr('y', isDualChart ? 6 : 11)
-      .attr('fill', '#94a3b8')
-      .attr('font-size', '8.5px')
+      .attr('fill', '#cbd5e1')
+      .attr('font-size', '9px')
       .text((d) => d.name.slice(0, 6));
 
     // Single-chart diagonal identity markers (staircase corner labels)
@@ -458,8 +458,8 @@ export const AspectMatrixD3: React.FC<AspectMatrixD3Props> = ({
       .attr('y', yScale.bandwidth() / 2 + 10)
       .attr('text-anchor', 'middle')
       .attr('dominant-baseline', 'central')
-      .attr('fill', '#cbd5e1')
-      .attr('font-size', '7.5px')
+      .attr('fill', '#e2e8f0')
+      .attr('font-size', '8px')
       .style('font-variant-numeric', 'tabular-nums')
       .style('pointer-events', 'none')
       .text((d) => `${d.aspect!.orb.toFixed(1)}°`);
@@ -542,17 +542,17 @@ export const AspectMatrixD3: React.FC<AspectMatrixD3Props> = ({
   return (
     <section
       aria-label="Matrice d'Aspects Interactive D3.js"
-      className="cosmic-glass-panel rounded-3xl border border-amber-200/30 bg-[#151824]/75 backdrop-blur-xl p-5 sm:p-6 shadow-2xl shadow-black/50 space-y-4"
+      className="cosmic-glass-panel rounded-3xl border border-white/12 bg-[#0c0f1a]/62 backdrop-blur-xl p-5 sm:p-6 shadow-[0_14px_38px_rgba(0,0,0,0.48)] space-y-4"
     >
       {/* Matrix Header & Filter Bar */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-white/10 pb-4">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <Grid3X3 className="h-4 w-4 text-amber-300 shrink-0" />
-            <h2 className="font-display text-sm sm:text-base font-semibold uppercase tracking-widest bg-gradient-to-r from-amber-100 via-amber-200 to-indigo-200 bg-clip-text text-transparent">
+            <Grid3X3 className="h-4 w-4 text-[#f2d98c] shrink-0" />
+            <h2 className="font-serif text-lg sm:text-xl font-semibold text-[#f3efe6]">
               {modeLabel}
             </h2>
-            <span className="font-mono-tabular text-[11px] text-amber-200/90">
+            <span className="font-mono-tabular text-[11px] text-[#f2d98c]">
               {activeCount} aspect{activeCount > 1 ? 's' : ''} actif{activeCount > 1 ? 's' : ''}
             </span>
           </div>
@@ -566,18 +566,18 @@ export const AspectMatrixD3: React.FC<AspectMatrixD3Props> = ({
             <button
               type="button"
               onClick={() => setIncludeAll21((v) => !v)}
-              className={`rounded-full border px-3 py-1.5 text-[11px] font-medium transition-all cursor-pointer whitespace-nowrap ${
+              className={`h-8 inline-flex items-center justify-center rounded-full border px-3 text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
                 includeAll21
-                  ? 'border-purple-300/50 bg-purple-500/20 text-purple-100'
-                  : 'border-white/15 bg-white/[0.04] text-slate-300 hover:border-amber-300/35'
+                  ? 'border-[#f2d98c]/55 bg-[#f2d98c]/15 text-[#f3efe6]'
+                  : 'border-white/15 bg-white/[0.03] text-slate-200 hover:border-[#f2d98c]/45'
               }`}
             >
               {includeAll21 ? '21 Aspects inclus' : 'Aspects majeurs'}
             </button>
           )}
 
-          <div className="flex items-center gap-1 rounded-full border border-white/10 bg-[#0b0e19]/85 p-1">
-            <Filter className="h-3 w-3 text-slate-400 ml-2 mr-0.5 shrink-0" />
+          <div className="h-8 inline-flex items-center gap-1 rounded-full border border-white/12 bg-[#0b0e19]/65 p-0.5">
+            <Filter className="h-3 w-3 text-slate-300 ml-2 mr-0.5 shrink-0" />
             {(
               [
                 ['all', 'Tous'],
@@ -590,10 +590,10 @@ export const AspectMatrixD3: React.FC<AspectMatrixD3Props> = ({
                 key={fKey}
                 type="button"
                 onClick={() => setHarmonyFilter(fKey)}
-                className={`rounded-full px-2.5 py-1 text-[11px] font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                className={`h-full inline-flex items-center justify-center rounded-full px-2.5 text-[11px] transition-colors cursor-pointer whitespace-nowrap ${
                   harmonyFilter === fKey
-                    ? 'bg-gradient-to-r from-amber-400/90 to-yellow-400/90 text-slate-950'
-                    : 'text-slate-300 hover:text-white'
+                    ? 'bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                    : 'text-slate-200 font-medium hover:text-[#f3efe6]'
                 }`}
               >
                 {fLabel}
@@ -606,11 +606,11 @@ export const AspectMatrixD3: React.FC<AspectMatrixD3Props> = ({
       {/* Main Split: Left D3 SVG Matrix (7 cols) · Right Detailed Aspect Inspector (5 cols) */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
         {/* Left: D3 Matrix SVG Canvas */}
-        <div className="xl:col-span-7 rounded-2xl border border-white/10 bg-[#0b0e19]/85 p-4 flex flex-col justify-between gap-3">
+        <div className="xl:col-span-7 rounded-2xl border border-white/10 bg-[#0b0e19]/75 p-4 flex flex-col justify-between gap-3">
           {/* Live Hover Status Strip */}
           <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] min-h-[22px]">
             {hoveredCell ? (
-              <div className="flex flex-wrap items-center gap-2 text-amber-100 font-medium">
+              <div className="flex flex-wrap items-center gap-2 text-[#f3efe6] font-medium">
                 <span style={{ fontFamily: 'var(--font-glyph)' }}>
                   {hoveredCell.rowPlanet.symbol} {hoveredCell.rowPlanet.name}
                 </span>
@@ -618,27 +618,27 @@ export const AspectMatrixD3: React.FC<AspectMatrixD3Props> = ({
                 <span style={{ fontFamily: 'var(--font-glyph)' }}>
                   {hoveredCell.colPlanet.symbol} {hoveredCell.colPlanet.name}
                 </span>
-                <span aria-hidden="true" className="text-white/25">·</span>
+                <span aria-hidden="true" className="text-slate-400">·</span>
                 {hoveredCell.aspect ? (
                   <span className="font-mono-tabular text-sky-200">
                     {hoveredCell.aspect.symbol} {hoveredCell.aspect.label} · orbe {formatOrbDegMin(hoveredCell.aspect.orb)}
                   </span>
                 ) : (
-                  <span className="font-mono-tabular text-slate-400">
+                  <span className="font-mono-tabular text-slate-300">
                     Écart {hoveredCell.separationDeg.toFixed(1)}° (hors orbe)
                   </span>
                 )}
               </div>
             ) : (
-              <span className="text-slate-400">
+              <span className="text-slate-300">
                 Survolez ou cliquez sur une intersection pour isoler l’aspect correspondant.
               </span>
             )}
 
             {/* Color + Symbol Legend */}
-            <div className="flex flex-wrap items-center gap-3 text-[10.5px] text-slate-300">
+            <div className="flex flex-wrap items-center gap-3 text-[10.5px] text-slate-200">
               <span className="inline-flex items-center gap-1">
-                <span className="text-amber-300 font-bold">☌</span> Fusion
+                <span className="text-[#f2d98c] font-bold">☌</span> Fusion
               </span>
               <span className="inline-flex items-center gap-1">
                 <span className="text-sky-300 font-bold">△⚹</span> Harmonique
@@ -658,7 +658,7 @@ export const AspectMatrixD3: React.FC<AspectMatrixD3Props> = ({
         </div>
 
         {/* Right: Detailed Clicked Intersection Panel */}
-        <div className="xl:col-span-5 rounded-2xl border border-amber-200/25 bg-[#0d111f]/90 p-5 flex flex-col justify-between gap-4">
+        <div className="xl:col-span-5 rounded-2xl border border-white/12 bg-[#0b0e19]/75 p-5 flex flex-col justify-between gap-4">
           {selectedCell ? (
             <>
               <div className="space-y-4">
@@ -686,11 +686,11 @@ export const AspectMatrixD3: React.FC<AspectMatrixD3Props> = ({
                     </>
                   ) : (
                     <>
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-[11px] font-medium text-slate-300">
-                        <Info className="h-3.5 w-3.5 text-slate-400" />
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-[11px] font-medium text-slate-200">
+                        <Info className="h-3.5 w-3.5 text-slate-300" />
                         <span>Intersection hors orbe</span>
                       </span>
-                      <span className="font-mono-tabular text-xs text-slate-400">
+                      <span className="font-mono-tabular text-xs text-slate-300">
                         Écart : {selectedCell.separationDeg.toFixed(2)}°
                       </span>
                     </>
@@ -700,7 +700,7 @@ export const AspectMatrixD3: React.FC<AspectMatrixD3Props> = ({
                 {/* Planet Pair Card */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-3 space-y-1">
-                    <div className="text-[10px] uppercase tracking-wider text-slate-400">
+                    <div className="text-[10.5px] text-slate-300">
                       {isDualChart ? 'Astre Extérieur (Ligne)' : 'Planète A'}
                     </div>
                     <div className="flex items-center gap-2">
@@ -710,32 +710,32 @@ export const AspectMatrixD3: React.FC<AspectMatrixD3Props> = ({
                       >
                         {selectedCell.rowPlanet.symbol}
                       </span>
-                      <span className="font-display text-sm font-semibold text-amber-100">
+                      <span className="font-serif text-base font-semibold text-[#f3efe6]">
                         {selectedCell.rowPlanet.name}
                       </span>
                     </div>
-                    <div className="font-mono-tabular text-[11px] text-slate-300">
+                    <div className="font-mono-tabular text-[11px] text-slate-200">
                       {selectedCell.rowPlanet.sign.symbol} {selectedCell.rowPlanet.formattedDeg}{' '}
                       {selectedCell.rowPlanet.sign.name} · Maison {selectedCell.rowPlanet.house}
                     </div>
                   </div>
 
                   <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-3 space-y-1">
-                    <div className="text-[10px] uppercase tracking-wider text-slate-400">
+                    <div className="text-[10.5px] text-slate-300">
                       {isDualChart ? 'Astre Natal (Colonne)' : 'Planète B'}
                     </div>
                     <div className="flex items-center gap-2">
                       <span
-                        className="text-xl text-amber-200"
+                        className="text-xl text-[#f2d98c]"
                         style={{ fontFamily: 'var(--font-glyph)' }}
                       >
                         {selectedCell.colPlanet.symbol}
                       </span>
-                      <span className="font-display text-sm font-semibold text-amber-100">
+                      <span className="font-serif text-base font-semibold text-[#f3efe6]">
                         {selectedCell.colPlanet.name}
                       </span>
                     </div>
-                    <div className="font-mono-tabular text-[11px] text-slate-300">
+                    <div className="font-mono-tabular text-[11px] text-slate-200">
                       {selectedCell.colPlanet.sign.symbol} {selectedCell.colPlanet.formattedDeg}{' '}
                       {selectedCell.colPlanet.sign.name} · Maison {selectedCell.colPlanet.house}
                     </div>
@@ -745,29 +745,29 @@ export const AspectMatrixD3: React.FC<AspectMatrixD3Props> = ({
                 {/* Aspect Geometry & Detailed Interpretation */}
                 {selectedCell.aspect ? (
                   <div className="space-y-3">
-                    <div className="flex items-baseline justify-between gap-2 rounded-2xl border border-amber-300/20 bg-amber-400/[0.05] px-4 py-3">
+                    <div className="flex items-baseline justify-between gap-2 rounded-2xl border border-[#f2d98c]/25 bg-[#f2d98c]/[0.05] px-4 py-3">
                       <div>
-                        <div className="text-[10px] uppercase tracking-wider text-amber-200/80">
+                        <div className="text-[10.5px] text-[#f2d98c]/90">
                           Aspect Sélectionné
                         </div>
-                        <div className="font-display text-base font-semibold text-amber-100">
+                        <div className="font-serif text-lg font-semibold text-[#f3efe6]">
                           {selectedCell.rowPlanet.name} {selectedCell.aspect.label}{' '}
                           {selectedCell.colPlanet.name}
                         </div>
                       </div>
                       <div className="text-right font-mono-tabular">
-                        <div className="text-sm font-bold text-amber-200">
+                        <div className="text-sm font-bold text-[#f2d98c]">
                           {selectedCell.aspect.exactAngle.toFixed(0)}° exact
                         </div>
-                        <div className="text-[11px] text-slate-300">
+                        <div className="text-[11px] text-slate-200">
                           Orbe : {formatOrbDegMin(selectedCell.aspect.orb)} (Δ {selectedCell.separationDeg.toFixed(1)}°)
                         </div>
                       </div>
                     </div>
 
                     <div className="space-y-2">
-                      <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-200">
-                        <Sparkles className="h-3.5 w-3.5 text-amber-300" />
+                      <div className="flex items-center gap-1.5 text-xs font-semibold text-[#f2d98c]">
+                        <Sparkles className="h-3.5 w-3.5 text-[#f2d98c]" />
                         <span>Analyse Astrologique Détaillée</span>
                       </div>
                       <p className="text-xs sm:text-[13px] leading-relaxed text-slate-200">
@@ -775,9 +775,9 @@ export const AspectMatrixD3: React.FC<AspectMatrixD3Props> = ({
                       </p>
                     </div>
 
-                    <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-3 space-y-1.5 text-[11.5px] text-slate-300 leading-relaxed">
+                    <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-3 space-y-1.5 text-[11.5px] text-slate-200 leading-relaxed">
                       <div>
-                        <strong className="text-amber-200">{selectedCell.rowPlanet.name} :</strong>{' '}
+                        <strong className="text-[#f2d98c]">{selectedCell.rowPlanet.name} :</strong>{' '}
                         {selectedCell.rowPlanet.role} ({selectedCell.rowPlanet.sign.name}, Maison {selectedCell.rowPlanet.house}).
                       </div>
                       <div>
@@ -789,12 +789,12 @@ export const AspectMatrixD3: React.FC<AspectMatrixD3Props> = ({
                 ) : (
                   <div className="space-y-3">
                     <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-4 space-y-2">
-                      <div className="font-display text-sm font-semibold text-slate-200">
+                      <div className="font-serif text-base font-semibold text-[#f3efe6]">
                         Aucun aspect dans les orbes actifs
                       </div>
-                      <p className="text-xs leading-relaxed text-slate-300">
+                      <p className="text-xs leading-relaxed text-slate-200">
                         La séparation écliptique actuelle entre{' '}
-                        <strong className="text-amber-200">{selectedCell.rowPlanet.name}</strong> et{' '}
+                        <strong className="text-[#f2d98c]">{selectedCell.rowPlanet.name}</strong> et{' '}
                         <strong className="text-sky-200">{selectedCell.colPlanet.name}</strong> est de{' '}
                         <strong className="font-mono-tabular text-white">
                           {selectedCell.separationDeg.toFixed(2)}°
@@ -811,16 +811,16 @@ export const AspectMatrixD3: React.FC<AspectMatrixD3Props> = ({
                   <button
                     type="button"
                     onClick={onOpenWheel}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-amber-400/15 px-4 py-2 text-xs font-semibold text-amber-100 hover:bg-amber-400/25 transition-all cursor-pointer"
+                    className="h-8 inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-4 text-xs font-medium text-slate-100 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer"
                   >
-                    <Orbit className="h-3.5 w-3.5 text-amber-300" />
+                    <Orbit className="h-3.5 w-3.5 text-[#f2d98c]" />
                     <span>Visualiser sur la Roue SVG</span>
                   </button>
                 </div>
               )}
             </>
           ) : (
-            <div className="flex h-full items-center justify-center text-xs text-slate-400">
+            <div className="flex h-full items-center justify-center text-xs text-slate-300">
               Sélectionnez une intersection dans la matrice pour afficher son analyse.
             </div>
           )}

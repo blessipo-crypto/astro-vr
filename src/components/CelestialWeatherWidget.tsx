@@ -183,14 +183,14 @@ export const CelestialWeatherWidget: React.FC<CelestialWeatherWidgetProps> = ({
   }, [baseChart, comparisonAspects, alertFilter]);
 
   return (
-    <div className="cosmic-glass-panel rounded-3xl border border-amber-200/35 bg-[#151824]/85 backdrop-blur-xl p-6 space-y-5 shadow-2xl shadow-black/60">
+    <div className="cosmic-glass-panel rounded-3xl border border-white/12 bg-[#0c0f1a]/62 backdrop-blur-xl p-6 space-y-5 shadow-[0_14px_38px_rgba(0,0,0,0.48)]">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3.5">
         <div>
-          <div className="flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.2em] text-amber-300 font-semibold">
-            <Stars className="h-3.5 w-3.5 text-amber-300 shrink-0" />
+          <div className="flex items-center gap-1.5 text-[11px] text-[#f2d98c]/90 font-medium">
+            <Stars className="h-3.5 w-3.5 text-[#f2d98c] shrink-0" />
             <span>Météo Céleste & Système d’Alertes Personnalisées</span>
           </div>
-          <h2 className="font-display text-lg font-semibold text-amber-100 tracking-wide mt-0.5">
+          <h2 className="font-serif text-xl font-semibold text-[#f3efe6] mt-0.5">
             {locationName} <span className="text-xs font-mono-tabular text-sky-200 font-normal">({latitude.toFixed(2)}°, {longitude.toFixed(2)}°)</span>
           </h2>
         </div>
@@ -199,21 +199,21 @@ export const CelestialWeatherWidget: React.FC<CelestialWeatherWidgetProps> = ({
             type="button"
             onClick={toggleNotifications}
             title={notificationsEnabled ? 'Désactiver les alertes push locales' : 'Activer les alertes push locales'}
-            className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-medium transition-all cursor-pointer ${
+            className={`h-8 inline-flex items-center justify-center gap-1.5 rounded-full border px-3 text-[11px] font-medium transition-colors cursor-pointer ${
               notificationsEnabled
-                ? 'border-amber-300/60 bg-amber-400/20 text-amber-100 shadow-[0_0_12px_rgba(245,158,11,0.25)]'
-                : 'border-white/15 bg-white/[0.03] text-slate-400 hover:text-white'
+                ? 'border-[#f2d98c]/55 bg-[#f2d98c]/15 text-[#f3efe6]'
+                : 'border-white/15 bg-white/[0.03] text-slate-300 hover:border-[#f2d98c]/45 hover:text-[#f3efe6]'
             }`}
           >
-            {notificationsEnabled ? <BellRing className="h-3.5 w-3.5 text-amber-300 animate-pulse" /> : <Bell className="h-3.5 w-3.5" />}
+            {notificationsEnabled ? <BellRing className="h-3.5 w-3.5 text-[#f2d98c]" /> : <Bell className="h-3.5 w-3.5" />}
             <span>{notificationsEnabled ? 'Alertes Actives' : 'Alertes Sourdine'}</span>
           </button>
           <button
             type="button"
             onClick={() => setRefreshKey((k) => k + 1)}
-            className="flex items-center gap-1.5 rounded-full border border-amber-300/35 bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium text-amber-200 hover:border-amber-300/65 hover:bg-amber-400/15 transition-all cursor-pointer"
+            className="h-8 inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-3 text-[11px] font-medium text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer"
           >
-            <RefreshCw className="h-3.5 w-3.5 text-amber-300" />
+            <RefreshCw className="h-3.5 w-3.5 text-[#f2d98c]" />
             <span>Actualiser</span>
           </button>
         </div>
@@ -222,70 +222,70 @@ export const CelestialWeatherWidget: React.FC<CelestialWeatherWidgetProps> = ({
       {/* Main Grid Indices */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         {/* Index de Visibilité */}
-        <div className="rounded-2xl border border-amber-300/30 bg-gradient-to-br from-amber-500/[0.08] to-[#0b0e19] p-4 space-y-1.5 shadow-md">
-          <div className="flex items-center justify-between text-xs text-amber-200 font-semibold">
+        <div className="rounded-2xl border border-white/12 bg-[#0b0e19]/65 p-4 space-y-1.5">
+          <div className="flex items-center justify-between text-xs text-[#f2d98c] font-semibold">
             <span className="flex items-center gap-1.5">
-              <Eye className="h-4 w-4 text-amber-300" />
+              <Eye className="h-4 w-4 text-[#f2d98c]" />
               <span>Visibilité Céleste</span>
             </span>
-            <span className="font-mono-tabular text-sm font-bold text-amber-100">{weatherData.visibilityPct}%</span>
+            <span className="font-mono-tabular text-sm font-bold text-[#f3efe6]">{weatherData.visibilityPct}%</span>
           </div>
           <div className="text-[11px] text-slate-200 font-medium">{weatherData.visibilityGrade}</div>
-          <div className="text-[10px] text-slate-400">{weatherData.transparency}</div>
+          <div className="text-[10.5px] text-slate-300">{weatherData.transparency}</div>
         </div>
 
         {/* Pollution Lumineuse (Bortle & SQM) */}
-        <div className="rounded-2xl border border-sky-300/30 bg-gradient-to-br from-sky-500/[0.08] to-[#0b0e19] p-4 space-y-1.5 shadow-md">
+        <div className="rounded-2xl border border-white/12 bg-[#0b0e19]/65 p-4 space-y-1.5">
           <div className="flex items-center justify-between text-xs text-sky-200 font-semibold">
             <span className="flex items-center gap-1.5">
               <Sun className="h-4 w-4 text-sky-300" />
               <span>Pollution Lumineuse</span>
             </span>
-            <span className="rounded-full bg-sky-400/20 px-2 py-0.5 text-[10px] font-mono text-sky-100 font-bold">
+            <span className="rounded-full border border-sky-300/30 bg-sky-400/12 px-2 py-0.5 text-[10px] font-mono text-sky-100 font-semibold">
               Bortle Cl. {weatherData.bortleClass}
             </span>
           </div>
           <div className="text-[11px] text-slate-200 font-medium">{weatherData.zoneType}</div>
-          <div className="text-[10px] font-mono-tabular text-sky-300">SQM : {weatherData.sqm} mag/arcsec²</div>
+          <div className="text-[10.5px] font-mono-tabular text-sky-200">SQM : {weatherData.sqm} mag/arcsec²</div>
         </div>
 
         {/* Impact Lunaire */}
-        <div className="rounded-2xl border border-indigo-300/30 bg-gradient-to-br from-indigo-500/[0.08] to-[#0b0e19] p-4 space-y-1.5 shadow-md">
+        <div className="rounded-2xl border border-white/12 bg-[#0b0e19]/65 p-4 space-y-1.5">
           <div className="flex items-center justify-between text-xs text-indigo-200 font-semibold">
             <span className="flex items-center gap-1.5">
               <Moon className="h-4 w-4 text-indigo-300" />
               <span>Phase & Clarté Lune</span>
             </span>
-            <span className="font-mono-tabular text-sm font-bold text-indigo-100">{weatherData.moonIllumination}%</span>
+            <span className="font-mono-tabular text-sm font-bold text-[#f3efe6]">{weatherData.moonIllumination}%</span>
           </div>
           <div className="text-[11px] text-slate-200 font-medium truncate">{weatherData.moonPhaseName}</div>
-          <div className="text-[10px] text-slate-400">Impact ciel profond : {weatherData.moonIllumination > 50 ? 'Modéré à fort' : 'Faible (Optimal)'}</div>
+          <div className="text-[10.5px] text-slate-300">Impact ciel profond : {weatherData.moonIllumination > 50 ? 'Modéré à fort' : 'Faible (Optimal)'}</div>
         </div>
 
         {/* Turbulence / Seeing */}
-        <div className="rounded-2xl border border-emerald-300/30 bg-gradient-to-br from-emerald-500/[0.08] to-[#0b0e19] p-4 space-y-1.5 shadow-md">
+        <div className="rounded-2xl border border-white/12 bg-[#0b0e19]/65 p-4 space-y-1.5">
           <div className="flex items-center justify-between text-xs text-emerald-200 font-semibold">
             <span className="flex items-center gap-1.5">
               <Sparkles className="h-4 w-4 text-emerald-300" />
               <span>Seeing (Turbulence)</span>
             </span>
-            <span className="font-mono-tabular text-sm font-bold text-emerald-100">{weatherData.seeingArcsec}″</span>
+            <span className="font-mono-tabular text-sm font-bold text-[#f3efe6]">{weatherData.seeingArcsec}″</span>
           </div>
           <div className="text-[11px] text-slate-200 font-medium">{weatherData.seeingQuality}</div>
-          <div className="text-[10px] text-slate-400">Mesure à {weatherData.timestamp}</div>
+          <div className="text-[10.5px] text-slate-300">Mesure à {weatherData.timestamp}</div>
         </div>
       </div>
 
       {/* Personalized Cosmic Alerts Section */}
-      <div className="rounded-2xl border border-amber-300/30 bg-[#0b0e19]/90 p-4 space-y-3.5">
+      <div className="rounded-2xl border border-white/12 bg-[#0b0e19]/70 p-4 space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
           <div className="flex items-center gap-2">
-            <Zap className="h-4 w-4 text-amber-300 animate-bounce" />
-            <span className="font-display text-xs font-semibold uppercase tracking-widest text-amber-200">
+            <Zap className="h-4 w-4 text-[#f2d98c]" />
+            <span className="font-serif text-base font-semibold text-[#f3efe6]">
               Alertes d’Alignements & Transits Personnalisés
             </span>
           </div>
-          <div className="flex items-center gap-1 bg-white/[0.03] p-1 rounded-xl border border-white/10">
+          <div className="h-7 inline-flex items-center gap-1 bg-white/[0.03] p-0.5 rounded-full border border-white/12">
             {(
               [
                 { id: 'all' as const, label: 'Tous' },
@@ -297,10 +297,10 @@ export const CelestialWeatherWidget: React.FC<CelestialWeatherWidgetProps> = ({
                 key={f.id}
                 type="button"
                 onClick={() => setAlertFilter(f.id)}
-                className={`rounded-lg px-2.5 py-1 text-[10.5px] font-medium transition-all cursor-pointer ${
+                className={`h-full inline-flex items-center justify-center rounded-full px-2.5 text-[10.5px] transition-colors cursor-pointer ${
                   alertFilter === f.id
-                    ? 'bg-amber-400 text-slate-950 font-semibold shadow-[0_0_10px_rgba(245,158,11,0.3)]'
-                    : 'text-slate-300 hover:text-white'
+                    ? 'bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                    : 'text-slate-200 font-medium hover:text-[#f3efe6]'
                 }`}
               >
                 {f.label}
@@ -311,16 +311,16 @@ export const CelestialWeatherWidget: React.FC<CelestialWeatherWidgetProps> = ({
 
         <div className="space-y-2.5 max-h-[280px] overflow-y-auto cosmic-scroll pr-1">
           {personalizedAlerts.map((alert) => {
-            const borderCol = alert.severity === 'high' ? 'border-amber-300/40 bg-amber-500/[0.07]' : alert.severity === 'medium' ? 'border-sky-300/30 bg-sky-500/[0.05]' : 'border-white/10 bg-white/[0.02]';
-            const iconColor = alert.severity === 'high' ? 'text-amber-300' : alert.severity === 'medium' ? 'text-sky-300' : 'text-slate-300';
+            const borderCol = alert.severity === 'high' ? 'border-[#f2d98c]/35 bg-[#f2d98c]/[0.05]' : alert.severity === 'medium' ? 'border-sky-300/25 bg-sky-500/[0.04]' : 'border-white/10 bg-white/[0.025]';
+            const iconColor = alert.severity === 'high' ? 'text-[#f2d98c]' : alert.severity === 'medium' ? 'text-sky-200' : 'text-slate-200';
             return (
-              <div key={alert.id} className={`rounded-xl border p-3 space-y-1 transition-all ${borderCol}`}>
+              <div key={alert.id} className={`rounded-xl border p-3 space-y-1 transition-colors ${borderCol}`}>
                 <div className="flex items-center justify-between gap-2">
                   <span className={`font-semibold text-xs flex items-center gap-1.5 ${iconColor}`}>
-                    {alert.severity === 'high' ? <AlertTriangle className="h-3.5 w-3.5 text-amber-300 shrink-0" /> : <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />}
+                    {alert.severity === 'high' ? <AlertTriangle className="h-3.5 w-3.5 text-[#f2d98c] shrink-0" /> : <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />}
                     <span>{alert.title}</span>
                   </span>
-                  <span className="rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono-tabular text-[9.5px] text-slate-300">
+                  <span className="rounded-full border border-white/12 bg-white/[0.04] px-2 py-0.5 font-mono-tabular text-[10px] text-slate-200">
                     {alert.type === 'alignment' ? 'Alignement' : 'Transit'}
                   </span>
                 </div>
@@ -332,9 +332,9 @@ export const CelestialWeatherWidget: React.FC<CelestialWeatherWidgetProps> = ({
       </div>
 
       {/* Recommendations Banner */}
-      <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-200">
+      <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-200">
         <div className="flex items-center gap-2">
-          <Compass className="h-4 w-4 text-amber-300 shrink-0" />
+          <Compass className="h-4 w-4 text-[#f2d98c] shrink-0" />
           <span>
             {weatherData.bortleClass <= 4 && weatherData.visibilityPct >= 75
               ? '✨ Conditions remarquables ce soir pour l’observation des nébuleuses et amas stellaires au télescope.'
@@ -343,7 +343,7 @@ export const CelestialWeatherWidget: React.FC<CelestialWeatherWidgetProps> = ({
               : '🌙 Ciel correct pour l’observation générale des constellations et du zodiaque.'}
           </span>
         </div>
-        <span className="font-mono-tabular text-[10.5px] text-slate-400 shrink-0">
+        <span className="font-mono-tabular text-[10.5px] text-slate-300 shrink-0">
           Éphéméride temps réel · {weatherData.timestamp}
         </span>
       </div>

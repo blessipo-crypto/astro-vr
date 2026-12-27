@@ -180,7 +180,7 @@ export const SpacetimeNavigator: React.FC<SpacetimeNavigatorProps> = ({
   return (
     <section
       aria-label="Spacetime Navigator"
-      className={`w-full rounded-3xl border border-amber-200/30 bg-[#151824]/82 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.58)] ring-1 ring-amber-300/12 transition-all duration-300 ${
+      className={`w-full rounded-3xl border border-white/12 bg-[#0c0f1a]/72 backdrop-blur-xl shadow-[0_12px_34px_rgba(0,0,0,0.5)] transition-colors duration-200 ${
         compact ? 'px-3.5 py-2' : 'px-4 py-2.5'
       }`}
     >
@@ -189,16 +189,16 @@ export const SpacetimeNavigator: React.FC<SpacetimeNavigatorProps> = ({
         {/* Left: Live Date & Orbital Activity Badge */}
         <div className="flex items-center gap-2.5 min-w-0">
           <div
-            className={`relative flex h-8 w-8 items-center justify-center rounded-full border shrink-0 transition-all duration-300 ${
+            className={`relative flex h-8 w-8 items-center justify-center rounded-full border shrink-0 transition-colors ${
               isPlaying
-                ? 'border-amber-300/60 bg-amber-400/15 text-amber-200 shadow-[0_0_16px_rgba(251,191,36,0.28)]'
-                : 'border-amber-300/25 bg-amber-400/10 text-amber-300/80'
+                ? 'border-[#f2d98c]/55 bg-[#f2d98c]/12 text-[#f2d98c]'
+                : 'border-white/15 bg-white/[0.03] text-[#f2d98c]/85'
             }`}
           >
             {isPlaying && (
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 rounded-full border border-amber-300/50 animate-ping opacity-30"
+                className="pointer-events-none absolute inset-0 rounded-full border border-[#f2d98c]/45 animate-ping opacity-25"
               />
             )}
             <Sparkles className="h-3.5 w-3.5" />
@@ -206,24 +206,24 @@ export const SpacetimeNavigator: React.FC<SpacetimeNavigatorProps> = ({
 
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className="font-display text-[11px] font-semibold tracking-widest uppercase bg-gradient-to-r from-amber-100 via-amber-200 to-indigo-200 bg-clip-text text-transparent whitespace-nowrap">
+              <span className="font-serif text-sm font-semibold text-[#f3efe6] whitespace-nowrap">
                 Spacetime Navigator
               </span>
               {modeLabel && (
-                <span className="hidden sm:inline-block rounded-full border border-indigo-300/25 bg-indigo-400/10 px-2 py-0.5 text-[10px] font-medium text-indigo-200 whitespace-nowrap">
+                <span className="hidden sm:inline-block rounded-full border border-white/15 bg-white/[0.04] px-2 py-0.5 text-[10.5px] font-medium text-slate-200 whitespace-nowrap">
                   {modeLabel}
                 </span>
               )}
               {locked && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-rose-400/40 bg-rose-500/15 px-2 py-0.5 text-[10px] font-semibold text-rose-200 whitespace-nowrap">
+                <span className="inline-flex items-center gap-1 rounded-full border border-rose-400/40 bg-rose-500/15 px-2 py-0.5 text-[10.5px] font-semibold text-rose-200 whitespace-nowrap">
                   <Lock className="h-2.5 w-2.5" />
                   <span>Verrouillé</span>
                 </span>
               )}
             </div>
             <div className="font-mono-tabular text-xs text-slate-200 flex items-center gap-1.5 whitespace-nowrap">
-              <span className="text-amber-200 font-semibold">{formattedDate}</span>
-              <span className="text-white/30">·</span>
+              <span className="text-[#f2d98c] font-semibold">{formattedDate}</span>
+              <span className="text-slate-400">·</span>
               <span className="text-sky-200">{formattedTime}</span>
             </div>
           </div>
@@ -244,18 +244,18 @@ export const SpacetimeNavigator: React.FC<SpacetimeNavigatorProps> = ({
               onResetNow();
             }}
             title={locked ? 'Navigation temporelle verrouillée' : 'Synchroniser immédiatement sur l’instant présent (Temps réel)'}
-            className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-all duration-200 whitespace-nowrap shrink-0 ${
+            className={`h-7 inline-flex items-center justify-center gap-1.5 rounded-full border px-2.5 text-[11px] font-medium transition-colors whitespace-nowrap shrink-0 ${
               locked
-                ? 'border-white/10 bg-white/[0.02] text-slate-500 cursor-not-allowed'
+                ? 'border-white/12 bg-white/[0.02] text-slate-400 cursor-not-allowed'
                 : isRealTime
-                  ? 'border-emerald-300/60 bg-emerald-500/20 text-emerald-100 shadow-[0_0_16px_rgba(52,211,153,0.28)] cursor-pointer'
-                  : 'border-amber-200/25 bg-white/[0.04] text-amber-100 hover:border-amber-300/50 cursor-pointer'
+                  ? 'border-emerald-400/55 bg-emerald-500/15 text-emerald-100 cursor-pointer'
+                  : 'border-white/15 bg-white/[0.03] text-slate-200 hover:border-[#f2d98c]/45 hover:text-[#f3efe6] cursor-pointer'
             }`}
           >
             {isRealTime && !locked && (
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" />
             )}
-            <Clock className="h-3 w-3 text-amber-300" />
+            <Clock className="h-3 w-3 text-[#f2d98c]" />
             <span>Now</span>
           </button>
 
@@ -270,12 +270,12 @@ export const SpacetimeNavigator: React.FC<SpacetimeNavigatorProps> = ({
               onTimeSpeedChange(isPlaying ? 0 : lastActiveSpeedRef.current || 1);
             }}
             title={locked ? 'Navigation temporelle verrouillée' : isPlaying ? 'Mettre l’animation temporelle en pause' : 'Animer le mouvement planétaire à 60 ips'}
-            className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold transition-all duration-200 whitespace-nowrap shrink-0 ${
+            className={`h-7 inline-flex items-center justify-center gap-1.5 rounded-full border px-3 text-[11px] transition-colors whitespace-nowrap shrink-0 ${
               locked
-                ? 'border border-white/10 bg-white/[0.02] text-slate-500 cursor-not-allowed'
+                ? 'border-white/12 bg-white/[0.02] text-slate-400 cursor-not-allowed'
                 : isPlaying
-                  ? 'bg-gradient-to-r from-amber-500/90 via-amber-400/90 to-yellow-500/90 text-slate-950 shadow-[0_0_18px_rgba(245,158,11,0.38)] cursor-pointer'
-                  : 'border border-amber-300/40 bg-amber-400/15 text-amber-100 hover:bg-amber-400/25 cursor-pointer'
+                  ? 'border-[#f2d98c] bg-[#f2d98c] text-[#0b0e19] font-semibold hover:bg-[#f6e3a8] cursor-pointer'
+                  : 'border-white/15 bg-white/[0.03] text-slate-100 font-medium hover:border-[#f2d98c]/45 hover:text-[#f3efe6] cursor-pointer'
             }`}
           >
             {isPlaying ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
@@ -283,7 +283,7 @@ export const SpacetimeNavigator: React.FC<SpacetimeNavigatorProps> = ({
           </button>
 
           {/* Direct tactile speed pills on wider screens */}
-          <div className="hidden md:flex items-center gap-0.5 rounded-full border border-white/10 bg-[#0b0e19]/80 p-0.5">
+          <div className="hidden md:inline-flex h-7 items-center gap-0.5 rounded-full border border-white/12 bg-[#0b0e19]/65 p-0.5">
             {SPEED_OPTIONS.map((opt) => {
               const active = Math.abs(opt.speed - timeSpeedDaysPerSec) < 1e-7;
               return (
@@ -293,12 +293,12 @@ export const SpacetimeNavigator: React.FC<SpacetimeNavigatorProps> = ({
                   disabled={locked}
                   title={locked ? 'Navigation temporelle verrouillée' : opt.label}
                   onClick={() => (locked ? onLockedAttempt?.() : onTimeSpeedChange(opt.speed))}
-                  className={`rounded-full px-2 py-0.5 text-[10px] font-medium transition-all whitespace-nowrap ${
+                  className={`h-full inline-flex items-center justify-center rounded-full px-2 text-[10.5px] transition-colors whitespace-nowrap ${
                     locked
-                      ? 'text-slate-600 cursor-not-allowed border border-transparent'
+                      ? 'text-slate-400 cursor-not-allowed'
                       : active
-                        ? 'bg-sky-400/25 text-sky-100 border border-sky-300/50 shadow-[0_0_10px_rgba(56,189,248,0.2)] cursor-pointer'
-                        : 'text-slate-300 hover:text-white border border-transparent cursor-pointer'
+                        ? 'bg-[#f2d98c] text-[#0b0e19] font-semibold cursor-pointer'
+                        : 'text-slate-200 font-medium hover:text-[#f3efe6] cursor-pointer'
                   }`}
                 >
                   {opt.shortLabel}
@@ -315,7 +315,7 @@ export const SpacetimeNavigator: React.FC<SpacetimeNavigatorProps> = ({
               (isPlaying ? 1 : 0)
             }
             onChange={(e) => onTimeSpeedChange(Number(e.target.value))}
-            className="md:hidden rounded-full border border-white/15 bg-[#0e1220] px-2.5 py-1 text-[11px] text-amber-100 cursor-pointer focus:border-amber-300/60 outline-none disabled:opacity-50"
+            className="md:hidden h-7 rounded-full border border-white/15 bg-[#0c101d]/90 px-2.5 text-[11px] text-[#f3efe6] cursor-pointer focus:border-[#f2d98c]/60 outline-none disabled:opacity-60"
           >
             <option value={0}>Pause (0x)</option>
             {SPEED_OPTIONS.map((opt) => (
@@ -328,10 +328,10 @@ export const SpacetimeNavigator: React.FC<SpacetimeNavigatorProps> = ({
       </div>
 
       {/* Middle Row: Continuous 60fps Orbital Timeline Scrubber */}
-      <div className="mt-2 flex flex-wrap items-center gap-2 rounded-2xl border border-white/10 bg-[#0a0d18]/75 px-3 py-1.5">
+      <div className="mt-2 flex flex-wrap items-center gap-2 rounded-2xl border border-white/10 bg-[#0a0d18]/60 px-3 py-1.5">
         <div className="flex items-center gap-1 shrink-0">
-          <MoveHorizontal className="h-3.5 w-3.5 text-amber-300/80" aria-hidden="true" />
-          <div className="flex items-center gap-0.5 rounded-full border border-white/10 bg-white/[0.03] p-0.5">
+          <MoveHorizontal className="h-3.5 w-3.5 text-[#f2d98c]/85" aria-hidden="true" />
+          <div className="h-6 inline-flex items-center gap-0.5 rounded-full border border-white/12 bg-white/[0.03] p-0.5">
             {SCRUB_SPANS.map((sp) => (
               <button
                 key={sp.id}
@@ -340,10 +340,10 @@ export const SpacetimeNavigator: React.FC<SpacetimeNavigatorProps> = ({
                   setScrubSpanId(sp.id);
                   setAnchorMs(currentMs);
                 }}
-                className={`rounded-full px-1.5 py-0.5 text-[10px] font-medium transition-all cursor-pointer whitespace-nowrap ${
+                className={`h-full inline-flex items-center justify-center rounded-full px-2 text-[10.5px] transition-colors cursor-pointer whitespace-nowrap ${
                   scrubSpanId === sp.id
-                    ? 'bg-amber-400/20 text-amber-100 border border-amber-300/45'
-                    : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                    ? 'bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                    : 'text-slate-300 font-medium hover:text-[#f3efe6]'
                 }`}
               >
                 {sp.label}
@@ -358,7 +358,7 @@ export const SpacetimeNavigator: React.FC<SpacetimeNavigatorProps> = ({
             className="pointer-events-none absolute left-0 right-0 h-1.5 rounded-full bg-white/10 overflow-hidden"
           >
             <div
-              className="h-full bg-gradient-to-r from-indigo-400/45 via-amber-300/75 to-sky-400/75"
+              className="h-full bg-[#f2d98c]/75"
               style={{ width: `${sliderProgress}%` }}
             />
           </div>
@@ -385,14 +385,14 @@ export const SpacetimeNavigator: React.FC<SpacetimeNavigatorProps> = ({
               const nextMs = Number(e.target.value);
               onSetTransitDate(new Date(nextMs));
             }}
-            className={`relative z-10 w-full h-4 appearance-none bg-transparent accent-amber-300 ${
+            className={`relative z-10 w-full h-4 appearance-none bg-transparent accent-[#f2d98c] ${
               locked ? 'cursor-not-allowed opacity-50' : 'cursor-ew-resize'
             }`}
           />
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
-          <span className="font-mono-tabular text-[10px] text-amber-200/90 min-w-[46px] text-right">
+          <span className="font-mono-tabular text-[10.5px] text-[#f2d98c] min-w-[46px] text-right">
             {formatDeltaOffset(deltaFromAnchor)}
           </span>
           {Math.abs(deltaFromAnchor) > 5000 && (
@@ -400,9 +400,9 @@ export const SpacetimeNavigator: React.FC<SpacetimeNavigatorProps> = ({
               type="button"
               onClick={() => setAnchorMs(currentMs)}
               title="Recentrer le curseur sur la date affichée"
-              className="flex items-center gap-0.5 rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] text-slate-300 hover:border-amber-300/40 hover:text-white transition-all cursor-pointer"
+              className="h-6 inline-flex items-center justify-center gap-1 rounded-full border border-white/15 bg-white/[0.03] px-2 text-[10.5px] text-slate-200 hover:border-[#f2d98c]/45 hover:text-[#f3efe6] transition-colors cursor-pointer"
             >
-              <RotateCcw className="h-2.5 w-2.5 text-amber-300/80" />
+              <RotateCcw className="h-2.5 w-2.5 text-[#f2d98c]" />
               <span className="hidden sm:inline">Ancrer</span>
             </button>
           )}
@@ -411,7 +411,7 @@ export const SpacetimeNavigator: React.FC<SpacetimeNavigatorProps> = ({
 
       {/* Bottom Row: Precision Hold-to-Glide Time Jump Buttons */}
       <div className="mt-1.5 flex items-center gap-1 overflow-x-auto cosmic-scroll pb-0.5">
-        <Rewind className="h-3 w-3 text-slate-400 shrink-0 mr-0.5" aria-hidden="true" />
+        <Rewind className="h-3 w-3 text-slate-300 shrink-0 mr-0.5" aria-hidden="true" />
         {STEP_BUTTONS.slice(0, 5).map((step) => (
           <button
             key={step.label}
@@ -427,13 +427,13 @@ export const SpacetimeNavigator: React.FC<SpacetimeNavigatorProps> = ({
                 onStepMinutes(step.minutes);
               }
             }}
-            className="rounded-full border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono-tabular text-[10.5px] font-medium text-slate-200 hover:border-amber-300/40 hover:bg-amber-400/10 hover:text-amber-100 active:scale-95 transition-all cursor-pointer whitespace-nowrap shrink-0 select-none"
+            className="h-6 inline-flex items-center justify-center rounded-full border border-white/12 bg-white/[0.03] px-2 font-mono-tabular text-[10.5px] font-medium text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer whitespace-nowrap shrink-0 select-none"
           >
             {step.label}
           </button>
         ))}
 
-        <div className="h-3.5 w-px bg-white/10 mx-0.5 shrink-0" aria-hidden="true" />
+        <div className="h-3.5 w-px bg-white/12 mx-0.5 shrink-0" aria-hidden="true" />
 
         {STEP_BUTTONS.slice(5).map((step) => (
           <button
@@ -450,12 +450,12 @@ export const SpacetimeNavigator: React.FC<SpacetimeNavigatorProps> = ({
                 onStepMinutes(step.minutes);
               }
             }}
-            className="rounded-full border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono-tabular text-[10.5px] font-medium text-sky-200 hover:border-sky-300/45 hover:bg-sky-400/10 hover:text-white active:scale-95 transition-all cursor-pointer whitespace-nowrap shrink-0 select-none"
+            className="h-6 inline-flex items-center justify-center rounded-full border border-white/12 bg-white/[0.03] px-2 font-mono-tabular text-[10.5px] font-medium text-sky-200 hover:border-sky-300/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer whitespace-nowrap shrink-0 select-none"
           >
             {step.label}
           </button>
         ))}
-        <FastForward className="h-3 w-3 text-sky-300/80 shrink-0 ml-0.5" aria-hidden="true" />
+        <FastForward className="h-3 w-3 text-sky-200 shrink-0 ml-0.5" aria-hidden="true" />
       </div>
     </section>
   );

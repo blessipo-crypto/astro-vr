@@ -256,11 +256,11 @@ export const SharePrintModal: React.FC<SharePrintModalProps> = ({
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 h-[320px] w-[320px] rounded-full bg-amber-500/5 blur-[120px]" />
       </div>
 
-      <div className="relative w-full max-w-4xl max-h-[92vh] flex flex-col rounded-3xl border border-amber-200/30 bg-[#151824]/92 backdrop-blur-xl text-[#f3efe6] shadow-2xl shadow-black/50 overflow-hidden">
+      <div className="relative w-full max-w-4xl max-h-[92vh] flex flex-col rounded-3xl border border-white/12 bg-[#0c0f1a]/88 backdrop-blur-xl text-[#f3efe6] shadow-2xl shadow-black/50 overflow-hidden">
         {/* Top Modal Header */}
         <div className="flex items-center justify-between gap-4 border-b border-white/10 px-6 py-4 shrink-0">
           <div>
-            <h2 className="font-display text-xl sm:text-2xl font-semibold bg-gradient-to-r from-amber-100 via-amber-200 to-indigo-200 bg-clip-text text-transparent tracking-widest uppercase">
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#f3efe6]">
               Exporter PDF, Imprimer &amp; Partager
             </h2>
             <p className="font-serif italic text-sm text-slate-300 mt-0.5">
@@ -271,7 +271,7 @@ export const SharePrintModal: React.FC<SharePrintModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Fermer"
-            className="rounded-full border border-white/10 bg-white/[0.03] p-2 text-slate-300 hover:border-amber-300/30 hover:text-white transition-all duration-300 cursor-pointer"
+            className="h-9 w-9 inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -279,19 +279,19 @@ export const SharePrintModal: React.FC<SharePrintModalProps> = ({
 
         {/* Action Bar: Real PDF Export + Print + HTML + WhatsApp + Mail */}
         <div className="border-b border-white/10 bg-white/[0.02] px-6 py-4 space-y-3 shrink-0 overflow-y-auto cosmic-scroll max-h-[54vh]">
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => void handleConvertAndDownloadPdf()}
               disabled={pdfBusy}
-              className="flex items-center gap-2 bg-gradient-to-r from-amber-500/80 via-amber-400/80 to-yellow-500/80 text-slate-950 font-semibold tracking-wide rounded-full px-6 py-2.5 text-xs shadow-[0_0_25px_rgba(245,158,11,0.3)] hover:shadow-[0_0_35px_rgba(245,158,11,0.5)] hover:scale-[1.02] disabled:opacity-60 transition-all cursor-pointer"
+              className="h-8 inline-flex items-center justify-center gap-1.5 rounded-full border border-[#f2d98c] bg-[#f2d98c] px-4 text-xs font-semibold text-[#0b0e19] hover:bg-[#f6e3a6] disabled:opacity-60 transition-colors cursor-pointer whitespace-nowrap"
             >
               {pdfBusy ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
               ) : pdfDone ? (
-                <Check className="w-4 h-4" />
+                <Check className="w-3.5 h-3.5" />
               ) : (
-                <FileDown className="w-4 h-4" />
+                <FileDown className="w-3.5 h-3.5" />
               )}
               <span>
                 {pdfBusy
@@ -305,18 +305,18 @@ export const SharePrintModal: React.FC<SharePrintModalProps> = ({
             <button
               type="button"
               onClick={handleDirectPrint}
-              className="flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-medium text-slate-100 hover:border-amber-300/30 hover:text-white transition-all duration-300 cursor-pointer"
+              className="h-8 inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-3.5 text-xs font-medium text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer whitespace-nowrap"
             >
-              <Printer className="w-4 h-4 text-amber-300/80" />
+              <Printer className="w-3.5 h-3.5 text-[#f2d98c]" />
               <span>Imprimer</span>
             </button>
 
             <button
               type="button"
               onClick={handleDownloadHtml}
-              className="flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-medium text-slate-200 hover:border-amber-300/30 hover:text-white transition-all duration-300 cursor-pointer"
+              className="h-8 inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-3.5 text-xs font-medium text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer whitespace-nowrap"
             >
-              <Download className="w-4 h-4 text-amber-300/80" />
+              <Download className="w-3.5 h-3.5 text-[#f2d98c]" />
               <span>Fiche HTML</span>
             </button>
 
@@ -324,22 +324,22 @@ export const SharePrintModal: React.FC<SharePrintModalProps> = ({
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-4 py-2 text-xs font-semibold text-emerald-200 hover:border-amber-300/30 hover:bg-emerald-500/25 transition-all duration-300"
+              className="h-8 inline-flex items-center justify-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3.5 text-xs font-medium text-emerald-100 hover:bg-emerald-500/25 transition-colors whitespace-nowrap"
             >
-              <MessageCircle className="w-4 h-4" />
+              <MessageCircle className="w-3.5 h-3.5" />
               <span>Envoyer vers WhatsApp</span>
             </a>
 
             <button
               type="button"
               onClick={handleOpenEmailComposer}
-              className={`flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-all duration-300 cursor-pointer ${
+              className={`h-8 inline-flex items-center justify-center gap-1.5 rounded-full border px-3.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                 emailComposerOpen
-                  ? 'border-amber-300/70 bg-amber-400/20 text-amber-100 shadow-[0_0_16px_rgba(251,191,36,0.25)]'
-                  : 'border-white/15 bg-white/[0.04] text-slate-200 hover:border-amber-300/40 hover:text-white'
+                  ? 'border-[#f2d98c]/65 bg-[#f2d98c]/15 text-[#f3efe6] font-semibold'
+                  : 'border-white/15 bg-white/[0.03] text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6]'
               }`}
             >
-              <Mail className="w-4 h-4 text-amber-300/80" />
+              <Mail className="w-3.5 h-3.5 text-[#f2d98c]" />
               <span>E-mail</span>
             </button>
 
@@ -347,29 +347,29 @@ export const SharePrintModal: React.FC<SharePrintModalProps> = ({
               <button
                 type="button"
                 onClick={() => void handleNativeShare()}
-                className="flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-medium text-indigo-100 hover:border-amber-300/30 transition-all duration-300 cursor-pointer"
+                className="h-8 inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-3.5 text-xs font-medium text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer whitespace-nowrap"
               >
-                <Share2 className="w-4 h-4 text-amber-300/80" />
+                <Share2 className="w-3.5 h-3.5 text-[#f2d98c]" />
                 <span>Partager</span>
               </button>
             )}
           </div>
 
           {emailComposerOpen && (
-            <div className="rounded-2xl border border-amber-300/35 bg-[#0b0e19]/90 p-4 space-y-3 text-xs">
+            <div className="rounded-2xl border border-white/12 bg-[#0b0e19]/80 p-4 space-y-3 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-widest text-amber-200">
-                  <Mail className="h-3.5 w-3.5 text-amber-300" />
+                <div className="flex items-center gap-2 font-serif text-base font-semibold text-[#f3efe6]">
+                  <Mail className="h-4 w-4 text-[#f2d98c]" />
                   <span>Préparer &amp; Envoyer par E-mail</span>
                 </div>
-                <span className="text-[11px] text-slate-400">
+                <span className="text-[11px] text-slate-300">
                   Choisissez Gmail, Outlook, votre messagerie locale ou copiez le message complet.
                 </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
-                  <label htmlFor="share-email-to" className="block text-[11px] text-slate-400 mb-1">
+                  <label htmlFor="share-email-to" className="block text-[11px] text-slate-300 mb-1">
                     Adresse e-mail du destinataire (optionnel)
                   </label>
                   <input
@@ -378,11 +378,11 @@ export const SharePrintModal: React.FC<SharePrintModalProps> = ({
                     value={emailTo}
                     onChange={(e) => setEmailTo(e.target.value)}
                     placeholder="destinataire@exemple.com"
-                    className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:border-amber-300/60 outline-none"
+                    className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2 text-xs text-[#f3efe6] placeholder:text-slate-400 focus:border-[#f2d98c]/55 outline-none"
                   />
                 </div>
                 <div>
-                  <label htmlFor="share-email-subject" className="block text-[11px] text-slate-400 mb-1">
+                  <label htmlFor="share-email-subject" className="block text-[11px] text-slate-300 mb-1">
                     Objet du message
                   </label>
                   <input
@@ -390,13 +390,13 @@ export const SharePrintModal: React.FC<SharePrintModalProps> = ({
                     type="text"
                     value={activeSubject}
                     onChange={(e) => setEmailSubject(e.target.value)}
-                    className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2 text-xs text-white focus:border-amber-300/60 outline-none"
+                    className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2 text-xs text-[#f3efe6] focus:border-[#f2d98c]/55 outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="share-email-body" className="block text-[11px] text-slate-400 mb-1">
+                <label htmlFor="share-email-body" className="block text-[11px] text-slate-300 mb-1">
                   Contenu du message
                 </label>
                 <textarea
@@ -404,7 +404,7 @@ export const SharePrintModal: React.FC<SharePrintModalProps> = ({
                   rows={4}
                   value={activeBody}
                   onChange={(e) => setEmailBody(e.target.value)}
-                  className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2 text-xs text-slate-200 focus:border-amber-300/60 outline-none leading-relaxed"
+                  className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2 text-xs text-slate-200 focus:border-[#f2d98c]/55 outline-none leading-relaxed"
                 />
               </div>
 
@@ -413,7 +413,7 @@ export const SharePrintModal: React.FC<SharePrintModalProps> = ({
                   href={gmailHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-rose-500/85 to-amber-500/85 px-4 py-2 text-xs font-semibold text-white shadow-[0_0_16px_rgba(244,63,94,0.28)] hover:scale-[1.02] transition-all"
+                  className="h-8 inline-flex items-center justify-center gap-1.5 rounded-full border border-[#f2d98c] bg-[#f2d98c] px-4 text-xs font-semibold text-[#0b0e19] hover:bg-[#f6e3a6] transition-colors whitespace-nowrap"
                 >
                   <Mail className="h-3.5 w-3.5" />
                   <span>Envoyer via Gmail Web</span>
@@ -422,26 +422,26 @@ export const SharePrintModal: React.FC<SharePrintModalProps> = ({
                   href={outlookHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-sky-300/40 bg-sky-500/20 px-4 py-2 text-xs font-semibold text-sky-100 hover:bg-sky-500/30 transition-all"
+                  className="h-8 inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-3.5 text-xs font-medium text-slate-200 hover:border-sky-300/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors whitespace-nowrap"
                 >
-                  <Mail className="h-3.5 w-3.5" />
+                  <Mail className="h-3.5 w-3.5 text-sky-300" />
                   <span>Envoyer via Outlook Web</span>
                 </a>
                 <a
                   href={mailtoHref}
                   target="_top"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-amber-400/15 px-4 py-2 text-xs font-semibold text-amber-100 hover:bg-amber-400/25 transition-all"
+                  className="h-8 inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-3.5 text-xs font-medium text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors whitespace-nowrap"
                 >
-                  <Mail className="h-3.5 w-3.5" />
+                  <Mail className="h-3.5 w-3.5 text-[#f2d98c]" />
                   <span>Messagerie appareil (mailto)</span>
                 </a>
                 <button
                   type="button"
                   onClick={() => void handleCopyFullEmail()}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-all cursor-pointer ${
+                  className={`h-8 inline-flex items-center justify-center gap-1.5 rounded-full border px-3.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                     emailCopied
                       ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-100'
-                      : 'border-white/15 bg-white/[0.05] text-slate-200 hover:border-amber-300/40'
+                      : 'border-white/15 bg-white/[0.03] text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6]'
                   }`}
                 >
                   {emailCopied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
@@ -456,7 +456,7 @@ export const SharePrintModal: React.FC<SharePrintModalProps> = ({
           )}
 
           <div className="flex items-center gap-2">
-            <label htmlFor="share-theme-url" className="text-[11px] text-slate-400 whitespace-nowrap">
+            <label htmlFor="share-theme-url" className="text-[11px] text-slate-300 whitespace-nowrap">
               Lien direct :
             </label>
             <input
@@ -465,18 +465,18 @@ export const SharePrintModal: React.FC<SharePrintModalProps> = ({
               readOnly
               value={reportProps.shareUrl}
               onFocus={(e) => e.currentTarget.select()}
-              className="flex-1 bg-white/[0.04] border border-white/15 rounded-xl px-3 py-2 font-mono-tabular text-[11px] text-white focus:border-amber-300/60 focus:ring-1 focus:ring-amber-300/40 outline-none transition-all"
+              className="h-8 flex-1 bg-white/[0.04] border border-white/15 rounded-xl px-3 font-mono-tabular text-[11px] text-[#f3efe6] focus:border-[#f2d98c]/55 outline-none transition-colors"
             />
             <button
               type="button"
               onClick={() => void handleCopyLink()}
-              className={`flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-medium transition-all duration-300 cursor-pointer whitespace-nowrap shrink-0 ${
+              className={`h-8 inline-flex items-center justify-center gap-1.5 rounded-full border px-3.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 copied
                   ? 'border-emerald-400/50 bg-emerald-500/20 text-emerald-200'
-                  : 'border-white/15 bg-white/[0.05] text-amber-100 hover:border-amber-300/30'
+                  : 'border-white/15 bg-white/[0.03] text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6]'
               }`}
             >
-              {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5 text-amber-300/80" />}
+              {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5 text-[#f2d98c]" />}
               <span>{copied ? 'Lien copié !' : 'Copier le lien'}</span>
             </button>
           </div>

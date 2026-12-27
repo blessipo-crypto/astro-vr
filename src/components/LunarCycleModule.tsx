@@ -177,10 +177,10 @@ const LunarCycleCircularGauge: React.FC<{
 
       {/* Numeric Circular Gauge Readout */}
       <div className="text-center space-y-0.5">
-        <div className="font-mono-tabular text-xs font-bold text-amber-200">
+        <div className="font-mono-tabular text-xs font-bold text-[#f2d98c]">
           {cyclePercent}% du cycle
         </div>
-        <div className="font-mono-tabular text-[11px] text-slate-400">
+        <div className="font-mono-tabular text-[11px] text-slate-300">
           Écart {Math.round(angle)}° · {illuminationPercent}% éclairée
         </div>
       </div>
@@ -202,29 +202,29 @@ export const LunarCycleModule: React.FC<LunarCycleModuleProps> = ({
   return (
     <section
       aria-label="Module Cycle Lunaire"
-      className="cosmic-glass-panel rounded-3xl border border-amber-200/30 bg-[#151824]/75 backdrop-blur-xl p-5 sm:p-6 shadow-[0_18px_50px_rgba(0,0,0,0.55)] ring-1 ring-amber-300/10"
+      className="cosmic-glass-panel rounded-3xl border border-white/12 bg-[#0c0f1a]/62 backdrop-blur-xl p-5 sm:p-6 shadow-[0_14px_38px_rgba(0,0,0,0.48)]"
     >
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3.5">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-2xl border border-indigo-300/40 bg-indigo-400/12 text-amber-200 shrink-0">
+          <div className="flex h-9 w-9 items-center justify-center rounded-2xl border border-[#f2d98c]/30 bg-[#f2d98c]/[0.07] text-[#f2d98c] shrink-0">
             <Moon className="h-4.5 w-4.5" />
           </div>
           <div>
-            <h2 className="font-display text-sm sm:text-base font-semibold tracking-widest uppercase bg-gradient-to-r from-amber-100 via-slate-100 to-indigo-200 bg-clip-text text-transparent">
+            <h2 className="font-serif text-lg sm:text-xl font-semibold text-[#f3efe6]">
               Cycle Lunaire
             </h2>
-            <p className="text-[11.5px] text-slate-400">
+            <p className="text-[11.5px] text-slate-300">
               Phase en cours, jauge orbitale &amp; prochaines lunaisons
             </p>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-300">
-          <span className="font-mono-tabular text-amber-200 font-semibold">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-200">
+          <span className="font-mono-tabular text-[#f2d98c] font-semibold">
             Jour {lunarCycle.lunarAgeDays.toFixed(1)} / {lunarCycle.synodicCycleDays.toFixed(1)}
           </span>
-          <span aria-hidden="true" className="text-white/25">·</span>
+          <span aria-hidden="true" className="text-slate-400">·</span>
           <span className="text-indigo-200">
             {lunarCycle.phase.isWaxing ? 'Lune croissante' : 'Lune décroissante'}
           </span>
@@ -243,18 +243,18 @@ export const LunarCycleModule: React.FC<LunarCycleModuleProps> = ({
 
           <div className="min-w-0 flex-1 space-y-2.5 text-center sm:text-left">
             <div>
-              <div className="text-[11px] font-medium uppercase tracking-wider text-purple-200">
+              <div className="text-[11px] font-medium text-purple-200">
                 {lunarCycle.phase.archetype}
               </div>
-              <h3 className="font-display text-lg sm:text-xl font-semibold text-amber-100 tracking-wide">
+              <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#f3efe6]">
                 {lunarCycle.phase.name}
               </h3>
               <div className="mt-1 flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs text-slate-300">
                 <span className="font-mono-tabular text-sky-200 font-medium">
                   ☽ {lunarCycle.currentDegFormatted} {lunarCycle.currentSignName}
                 </span>
-                <span aria-hidden="true" className="text-white/25">·</span>
-                <span className="text-amber-200/90">
+                <span aria-hidden="true" className="text-slate-400">·</span>
+                <span className="text-[#f2d98c]">
                   Maison {lunarCycle.currentNatalHouseRoman} natale
                 </span>
               </div>
@@ -264,7 +264,7 @@ export const LunarCycleModule: React.FC<LunarCycleModuleProps> = ({
               {lunarCycle.phase.interpretation}
             </p>
 
-            <p className="font-serif italic text-sm text-amber-100/85 leading-relaxed">
+            <p className="font-serif italic text-sm text-[#f3efe6]/85 leading-relaxed">
               « {lunarCycle.phase.guidance} »
             </p>
           </div>
@@ -277,7 +277,7 @@ export const LunarCycleModule: React.FC<LunarCycleModuleProps> = ({
             return (
               <article
                 key={ev.kind}
-                className="cosmic-glass-card rounded-2xl border border-white/10 bg-[#0b0e19]/80 p-3.5 flex items-center justify-between gap-3"
+                className="cosmic-glass-card rounded-2xl border border-white/10 bg-[#0b0e19]/65 p-3.5 flex items-center justify-between gap-3"
               >
                 <div className="min-w-0 space-y-1">
                   <div className="flex items-center gap-2 text-[11px] font-semibold">
@@ -285,14 +285,14 @@ export const LunarCycleModule: React.FC<LunarCycleModuleProps> = ({
                       className={`inline-block h-2.5 w-2.5 rounded-full border shrink-0 ${
                         isNew
                           ? 'border-indigo-300/70 bg-[#070a14]'
-                          : 'border-amber-200 bg-gradient-to-br from-amber-100 to-slate-200 shadow-[0_0_8px_rgba(253,230,138,0.65)]'
+                          : 'border-[#f2d98c] bg-[#f2d98c]'
                       }`}
                       aria-hidden="true"
                     />
-                    <span className={isNew ? 'text-indigo-200' : 'text-amber-200'}>
+                    <span className={isNew ? 'text-indigo-200' : 'text-[#f2d98c]'}>
                       {ev.label}
                     </span>
-                    <span className="text-slate-400 font-normal">
+                    <span className="text-slate-300 font-normal">
                       · {formatCountdownFr(ev.daysFromNow)}
                     </span>
                   </div>
@@ -311,9 +311,9 @@ export const LunarCycleModule: React.FC<LunarCycleModuleProps> = ({
                     type="button"
                     onClick={() => onInspectTransitDate(ev.date)}
                     title={`Voir ${ev.label} sur la roue`}
-                    className="flex items-center gap-1 rounded-full border border-amber-300/35 bg-amber-400/12 px-3 py-1.5 text-[11px] font-semibold text-amber-100 hover:bg-amber-400/25 transition-all cursor-pointer whitespace-nowrap shrink-0"
+                    className="h-7 inline-flex items-center justify-center gap-1 rounded-full border border-white/15 bg-white/[0.03] px-3 text-[11px] font-medium text-slate-100 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer whitespace-nowrap shrink-0"
                   >
-                    <Orbit className="h-3 w-3 text-amber-300" />
+                    <Orbit className="h-3 w-3 text-[#f2d98c]" />
                     <span>Roue</span>
                   </button>
                 )}

@@ -128,18 +128,18 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
     return (
       <aside
         aria-label="Interprétations, comparatif, affinités et transposition chinoise"
-        className="no-print pointer-events-auto fixed top-20 right-4 z-40 w-[455px] max-w-[calc(100vw-2rem)] max-h-[calc(100vh-11rem)] overflow-y-auto cosmic-scroll rounded-3xl border border-amber-200/30 bg-[#151824]/92 backdrop-blur-2xl p-5 text-slate-100 shadow-2xl shadow-black/60"
+        className="no-print pointer-events-auto fixed top-20 right-4 z-40 w-[455px] max-w-[calc(100vw-2rem)] max-h-[calc(100vh-11rem)] overflow-y-auto cosmic-scroll rounded-3xl border border-white/12 bg-[#0c0f1a]/78 backdrop-blur-2xl p-5 text-slate-100 shadow-[0_18px_48px_rgba(0,0,0,0.62)]"
       >
         <div className="flex items-start justify-between gap-3 border-b border-white/10 pb-3.5">
           <div>
-            <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-amber-200/80">
-              <Stars className="w-3.5 h-3.5 text-amber-300/80 shrink-0" />
+            <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#f2d98c]/85">
+              <Stars className="w-3.5 h-3.5 text-[#f2d98c]/85 shrink-0" />
               <span>{outerChart ? `Comparatif · ${baseChart.cityName}` : `Synthèse · ${baseChart.cityName}`}</span>
             </div>
-            <h2 className="font-display text-xl sm:text-2xl font-semibold bg-gradient-to-r from-amber-100 via-amber-200 to-indigo-200 bg-clip-text text-transparent tracking-widest uppercase mt-1">
+            <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#f3efe6] mt-1">
               {interpretation.headline}
             </h2>
-            <div className="text-xs font-serif italic text-indigo-200/90 mt-0.5">
+            <div className="text-xs font-serif italic text-slate-300 mt-0.5">
               {interpretation.subtitle}
             </div>
           </div>
@@ -150,9 +150,9 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 onClick={onOpenSharePrint}
                 title="Imprimer en PDF ou partager par lien"
                 aria-label="Imprimer en PDF ou partager par lien"
-                className="flex items-center gap-1.5 rounded-full border border-amber-300/35 bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium text-amber-200 hover:border-amber-300/60 hover:bg-amber-400/15 transition-all duration-300 cursor-pointer"
+                className="h-7 inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-3 text-[11px] font-medium text-slate-100 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer"
               >
-                <Printer className="w-3.5 h-3.5 text-amber-300/80" />
+                <Printer className="w-3.5 h-3.5 text-[#f2d98c]/85" />
                 <span>PDF / Lien</span>
               </button>
             )}
@@ -160,7 +160,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               type="button"
               onClick={onClose}
               aria-label="Fermer le panneau"
-              className="rounded-full border border-white/10 bg-white/[0.03] p-1.5 text-slate-400 hover:border-amber-300/30 hover:bg-white/10 hover:text-white transition-all duration-300 cursor-pointer"
+              className="h-7 w-7 inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-slate-300 hover:border-[#f2d98c]/45 hover:bg-white/[0.08] hover:text-[#f3efe6] transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -168,14 +168,14 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
         </div>
 
         {/* Clean 4-tab selector inside Inspector */}
-        <div className="mt-3.5 grid grid-cols-4 gap-1 rounded-2xl border border-white/10 bg-white/[0.03] p-1">
+        <div className="interp-tabs mt-3.5 grid grid-cols-4 gap-1 rounded-2xl border border-white/12 bg-white/[0.03] p-1">
           <button
             type="button"
             onClick={() => setSummaryTab('interpretation')}
-            className={`rounded-xl px-1.5 py-1.5 text-[11px] font-medium transition-all duration-300 cursor-pointer truncate ${
+            className={`rounded-xl border px-1.5 text-[11px] transition-colors cursor-pointer truncate ${
               summaryTab === 'interpretation'
-                ? 'bg-gradient-to-r from-amber-500/85 via-amber-400/85 to-yellow-500/85 text-slate-950 font-semibold shadow-[0_0_15px_rgba(245,158,11,0.3)]'
-                : 'text-slate-300 hover:text-white hover:bg-white/[0.04]'
+                ? 'border-[#f2d98c] bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                : 'border-transparent text-slate-200 font-medium hover:text-[#f3efe6] hover:bg-white/[0.05]'
             }`}
           >
             Interprétation
@@ -183,10 +183,10 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
           <button
             type="button"
             onClick={() => setSummaryTab('table')}
-            className={`rounded-xl px-1.5 py-1.5 text-[11px] font-medium transition-all duration-300 cursor-pointer truncate ${
+            className={`rounded-xl border px-1.5 text-[11px] transition-colors cursor-pointer truncate ${
               summaryTab === 'table'
-                ? 'bg-sky-400/90 text-slate-950 font-semibold shadow-[0_0_15px_rgba(56,189,248,0.28)]'
-                : 'text-slate-300 hover:text-white hover:bg-white/[0.04]'
+                ? 'border-[#f2d98c] bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                : 'border-transparent text-slate-200 font-medium hover:text-[#f3efe6] hover:bg-white/[0.05]'
             }`}
           >
             {outerChart ? 'Comparatif' : 'Positions'}
@@ -194,10 +194,10 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
           <button
             type="button"
             onClick={() => setSummaryTab('affinities')}
-            className={`rounded-xl px-1.5 py-1.5 text-[11px] font-medium transition-all duration-300 cursor-pointer truncate ${
+            className={`rounded-xl border px-1.5 text-[11px] transition-colors cursor-pointer truncate ${
               summaryTab === 'affinities'
-                ? 'bg-emerald-400/90 text-slate-950 font-semibold shadow-[0_0_15px_rgba(52,211,153,0.25)]'
-                : 'text-slate-300 hover:text-white hover:bg-white/[0.04]'
+                ? 'border-[#f2d98c] bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                : 'border-transparent text-slate-200 font-medium hover:text-[#f3efe6] hover:bg-white/[0.05]'
             }`}
           >
             Axes & Affinités
@@ -205,10 +205,10 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
           <button
             type="button"
             onClick={() => setSummaryTab('chinese')}
-            className={`rounded-xl px-1.5 py-1.5 text-[11px] font-medium transition-all duration-300 cursor-pointer truncate ${
+            className={`rounded-xl border px-1.5 text-[11px] transition-colors cursor-pointer truncate ${
               summaryTab === 'chinese'
-                ? 'bg-gradient-to-r from-rose-500/90 to-amber-500/85 text-white font-semibold shadow-[0_0_15px_rgba(244,63,94,0.28)]'
-                : 'text-slate-300 hover:text-white hover:bg-white/[0.04]'
+                ? 'border-[#f2d98c] bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                : 'border-transparent text-slate-200 font-medium hover:text-[#f3efe6] hover:bg-white/[0.05]'
             }`}
           >
             Chinois 龍
@@ -218,9 +218,9 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
         {/* SUB-TAB 1: Complete French Interpretations for ALL Themes + Exhaustive Natal & RS Details */}
         {summaryTab === 'interpretation' && (
           <div className="mt-4 space-y-3.5 text-xs">
-            <div className="rounded-2xl border border-amber-300/20 bg-white/[0.03] backdrop-blur-xl p-4 leading-relaxed text-slate-200 shadow-lg shadow-black/30 hover:border-amber-300/30 transition-all duration-300">
-              <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-amber-300/80 mb-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-amber-300/80" />
+            <div className="rounded-2xl border border-white/12 bg-white/[0.03] backdrop-blur-xl p-4 leading-relaxed text-slate-200 hover:border-[#f2d98c]/30 transition-colors">
+              <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#f2d98c] mb-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-[#f2d98c]/85" />
                 <span>Essence du thème</span>
               </div>
               <p className="leading-relaxed text-slate-200 whitespace-pre-line">{interpretation.synthesis}</p>
@@ -229,9 +229,9 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   {interpretation.synthesisPoints.map((point) => (
                     <div
                       key={point.label}
-                      className="rounded-xl border border-amber-300/15 bg-black/25 px-3 py-2.5"
+                      className="rounded-xl border border-white/10 bg-black/25 px-3 py-2.5"
                     >
-                      <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-amber-300/90">
+                      <div className="text-[10.5px] font-semibold text-[#f2d98c]">
                         {point.label}
                       </div>
                       <p className="mt-1 text-[11px] leading-relaxed text-slate-200">{point.text}</p>
@@ -242,11 +242,11 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
             </div>
 
             {mode === 'solarReturn' && solarReturnAnalysis && outerChart && (
-              <div className="rounded-2xl border border-amber-300/35 bg-gradient-to-br from-amber-500/[0.08] via-[#121628]/90 to-indigo-500/[0.08] backdrop-blur-xl p-4 space-y-3 shadow-lg shadow-black/40">
+              <div className="rounded-2xl border border-[#f2d98c]/25 bg-white/[0.03] backdrop-blur-xl p-4 space-y-3">
                 <div className="flex flex-wrap items-start justify-between gap-2 border-b border-white/10 pb-2.5">
                   <div>
-                    <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-amber-300 font-semibold">
-                      <Sun className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                    <div className="flex items-center gap-1.5 text-[11px] text-[#f2d98c] font-semibold">
+                      <Sun className="w-3.5 h-3.5 text-[#f2d98c] shrink-0" />
                       <span>Révolution Solaire {outerChart.date.getFullYear()}</span>
                     </div>
                     <div className="mt-1 text-xs font-medium text-sky-200 font-mono-tabular">
@@ -259,20 +259,20 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                     </div>
                   </div>
                   <div className="text-right text-[11px] text-slate-300">
-                    <div className="font-semibold text-amber-100">{outerChart.cityName}</div>
-                    <div className="font-mono-tabular text-[10px] text-slate-400">
+                    <div className="font-semibold text-[#f3efe6]">{outerChart.cityName}</div>
+                    <div className="font-mono-tabular text-[10.5px] text-slate-300">
                       {outerChart.latitude.toFixed(2)}°, {outerChart.longitude.toFixed(2)}°
                     </div>
                   </div>
                 </div>
 
                 {/* Encart vedette : Ascendant de Révolution Solaire */}
-                <div className="rounded-2xl border border-amber-300/40 bg-[#0b0e19]/90 p-3 space-y-2">
+                <div className="rounded-2xl border border-[#f2d98c]/25 bg-[#0b0e19]/75 p-3 space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="text-[10px] uppercase tracking-[0.18em] text-amber-300/90 font-semibold">
+                    <div className="text-[10.5px] text-[#f2d98c] font-semibold">
                       Ascendant de Révolution (ASC RS)
                     </div>
-                    <span className="rounded-full border border-amber-300/35 bg-amber-400/15 px-2 py-0.5 text-[10px] font-medium text-amber-100">
+                    <span className="rounded-full border border-[#f2d98c]/30 bg-white/[0.04] px-2 py-0.5 text-[10.5px] font-medium text-[#f2d98c]">
                       {solarReturnAnalysis.ascDecan}
                       {solarReturnAnalysis.ascDecan === 1 ? 'er' : 'e'} décan · {outerChart.ascSign.element}
                     </span>
@@ -280,11 +280,11 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
 
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-300/40 bg-amber-400/10 font-glyph text-2xl text-amber-200">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#f2d98c]/35 bg-[#f2d98c]/10 font-glyph text-2xl text-[#f2d98c]">
                         {outerChart.ascSign.symbol}
                       </div>
                       <div className="min-w-0">
-                        <div className="font-display text-base font-semibold text-amber-100 tracking-wide">
+                        <div className="font-serif text-base font-semibold text-[#f3efe6]">
                           {solarReturnAnalysis.ascDegFormatted} {outerChart.ascSign.name}
                         </div>
                         <div className="text-[11px] text-sky-200 font-medium">
@@ -296,25 +296,25 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
 
                   <div className="grid grid-cols-1 gap-1.5 pt-1 border-t border-white/10 text-[11px]">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-slate-400">Rapport à l’ASC Natal ({baseChart.ascSign.symbol} {baseChart.ascSign.name}) :</span>
+                      <span className="text-slate-300">Rapport à l’ASC Natal ({baseChart.ascSign.symbol} {baseChart.ascSign.name}) :</span>
                       <span className="font-medium text-indigo-200 text-right">
                         {solarReturnAnalysis.ascRelationToNatal.label}
                       </span>
                     </div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-slate-400">Maître de l’ASC RS (Gouverneur) :</span>
+                      <span className="text-slate-300">Maître de l’ASC RS (Gouverneur) :</span>
                       {solarReturnAnalysis.srAscRulerPlanet ? (
                         <button
                           type="button"
                           onClick={() => onSelectPlanet(solarReturnAnalysis.srAscRulerPlanet!.id, 'outer')}
-                          className="font-medium text-amber-200 hover:text-amber-100 underline decoration-amber-300/40 underline-offset-2 cursor-pointer text-right"
+                          className="font-medium text-[#f2d98c] hover:text-[#f3efe6] underline decoration-[#f2d98c]/40 underline-offset-2 cursor-pointer text-right"
                         >
                           {solarReturnAnalysis.srAscRulerPlanet.symbol} {solarReturnAnalysis.srAscRulerPlanet.name} en{' '}
                           {solarReturnAnalysis.srAscRulerPlanet.sign.name} (M.{solarReturnAnalysis.srAscRulerSrHouse?.roman} RS
                           {solarReturnAnalysis.srAscRulerNatalHouse ? ` · M.${solarReturnAnalysis.srAscRulerNatalHouse.roman} nat.` : ''})
                         </button>
                       ) : (
-                        <span className="font-medium text-amber-200">{solarReturnAnalysis.srAscRuler}</span>
+                        <span className="font-medium text-[#f2d98c]">{solarReturnAnalysis.srAscRuler}</span>
                       )}
                     </div>
                   </div>
@@ -323,21 +323,21 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 {/* Repères complémentaires : MC, Soleil, Dominantes angulaires */}
                 <div className="grid grid-cols-2 gap-1.5 font-mono-tabular text-[11px] text-slate-300">
                   <div className="rounded-xl border border-white/10 bg-white/[0.03] px-2.5 py-1.5">
-                    <div className="text-[9.5px] uppercase text-slate-400">Milieu du Ciel RS</div>
+                    <div className="text-[10.5px] text-slate-300">Milieu du Ciel RS</div>
                     <div className="text-sky-100 font-semibold">
-                      <span className="font-glyph text-amber-200">{outerChart.mcSign.symbol}</span>{' '}
+                      <span className="font-glyph text-[#f2d98c]">{outerChart.mcSign.symbol}</span>{' '}
                       {solarReturnAnalysis.mcDegFormatted} {outerChart.mcSign.name}
                     </div>
-                    <div className="text-[10px] text-slate-400">
+                    <div className="text-[10.5px] text-slate-300">
                       Maison {solarReturnAnalysis.mcInNatalHouse.roman} natale
                     </div>
                   </div>
                   <div className="rounded-xl border border-white/10 bg-white/[0.03] px-2.5 py-1.5">
-                    <div className="text-[9.5px] uppercase text-slate-400">Soleil RS</div>
-                    <div className="text-amber-100 font-semibold">
+                    <div className="text-[10.5px] text-slate-300">Soleil RS</div>
+                    <div className="text-[#f3efe6] font-semibold">
                       Maison {solarReturnAnalysis.sunInSrHouse.roman} RS
                     </div>
-                    <div className="text-[10px] text-slate-400">
+                    <div className="text-[10.5px] text-slate-300">
                       {solarReturnAnalysis.sunInSrHouse.title} (M.{solarReturnAnalysis.sunInNatalHouse.roman} nat.)
                     </div>
                   </div>
@@ -345,7 +345,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
 
                 {solarReturnAnalysis.angularPlanets.length > 0 && (
                   <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                    <span className="text-[10px] uppercase tracking-wider text-rose-300 font-semibold">
+                    <span className="text-[10.5px] text-rose-300 font-semibold">
                       Angles RS :
                     </span>
                     {solarReturnAnalysis.angularPlanets.map((ang) => (
@@ -369,17 +369,17 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               const revAscNatalHouse = baseChart.houses[findHouseForLongitude(outerChart.ascendant, baseChart.houses) - 1];
               const revMcNatalHouse = baseChart.houses[findHouseForLongitude(outerChart.midheaven, baseChart.houses) - 1];
               return (
-                <div className="rounded-2xl border border-amber-300/30 bg-[#0b0e19]/85 p-3.5 space-y-2">
-                  <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.18em] text-amber-300 font-semibold">
+                <div className="rounded-2xl border border-[#f2d98c]/25 bg-[#0b0e19]/75 p-3.5 space-y-2">
+                  <div className="flex items-center justify-between text-[11px] text-[#f2d98c] font-semibold">
                     <span>Ascendant de {mode === 'lunarReturn' ? 'Révolution Lunaire' : 'Révolution Planétaire'}</span>
-                    <span className="text-slate-400 font-normal normal-case">{outerChart.cityName}</span>
+                    <span className="text-slate-300 font-normal">{outerChart.cityName}</span>
                   </div>
                   <div className="flex items-center gap-2.5">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-amber-300/35 bg-amber-400/10 font-glyph text-xl text-amber-200">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#f2d98c]/35 bg-[#f2d98c]/10 font-glyph text-xl text-[#f2d98c]">
                       {outerChart.ascSign.symbol}
                     </div>
                     <div>
-                      <div className="font-display text-sm font-semibold text-amber-100">
+                      <div className="font-serif text-base font-semibold text-[#f3efe6]">
                         {revAscFmt.formattedDeg} {outerChart.ascSign.name}
                       </div>
                       <div className="text-[11px] text-sky-200">
@@ -393,14 +393,14 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
 
             {/* Exhaustive Sub-navigation for Natal & Solar Return (Planètes, Maisons, Aspects) */}
             {(interpretation.detailedPlanets || interpretation.detailedHouses || interpretation.detailedAspects) && (
-              <div className="grid grid-cols-4 gap-1 rounded-2xl border border-white/10 bg-white/[0.03] p-1">
+              <div className="interp-tabs grid grid-cols-4 gap-1 rounded-2xl border border-white/12 bg-white/[0.03] p-1">
                 <button
                   type="button"
                   onClick={() => setInterpFilter('overview')}
-                  className={`rounded-xl px-1.5 py-1.5 text-[11px] font-medium transition-all duration-300 cursor-pointer truncate ${
+                  className={`rounded-xl border px-1.5 text-[11px] transition-colors cursor-pointer truncate ${
                     interpFilter === 'overview'
-                      ? 'bg-white/15 text-amber-100 font-semibold border border-amber-300/25'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'border-[#f2d98c]/55 bg-[#f2d98c]/15 text-[#f3efe6] font-semibold'
+                      : 'border-transparent text-slate-300 font-medium hover:text-[#f3efe6] hover:bg-white/[0.05]'
                   }`}
                 >
                   Synthèse
@@ -408,10 +408,10 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 <button
                   type="button"
                   onClick={() => setInterpFilter('planets')}
-                  className={`rounded-xl px-1.5 py-1.5 text-[11px] font-medium transition-all duration-300 cursor-pointer truncate ${
+                  className={`rounded-xl border px-1.5 text-[11px] transition-colors cursor-pointer truncate ${
                     interpFilter === 'planets'
-                      ? 'bg-amber-400/20 text-amber-200 font-semibold border border-amber-300/35'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'border-[#f2d98c]/55 bg-[#f2d98c]/15 text-[#f3efe6] font-semibold'
+                      : 'border-transparent text-slate-300 font-medium hover:text-[#f3efe6] hover:bg-white/[0.05]'
                   }`}
                 >
                   Planètes ({interpretation.detailedPlanets?.length ?? 0})
@@ -419,10 +419,10 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 <button
                   type="button"
                   onClick={() => setInterpFilter('houses')}
-                  className={`rounded-xl px-1.5 py-1.5 text-[11px] font-medium transition-all duration-300 cursor-pointer truncate ${
+                  className={`rounded-xl border px-1.5 text-[11px] transition-colors cursor-pointer truncate ${
                     interpFilter === 'houses'
-                      ? 'bg-sky-400/20 text-sky-200 font-semibold border border-sky-300/35'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'border-[#f2d98c]/55 bg-[#f2d98c]/15 text-[#f3efe6] font-semibold'
+                      : 'border-transparent text-slate-300 font-medium hover:text-[#f3efe6] hover:bg-white/[0.05]'
                   }`}
                 >
                   Maisons ({interpretation.detailedHouses?.length ?? 0})
@@ -430,10 +430,10 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 <button
                   type="button"
                   onClick={() => setInterpFilter('aspects')}
-                  className={`rounded-xl px-1.5 py-1.5 text-[11px] font-medium transition-all duration-300 cursor-pointer truncate ${
+                  className={`rounded-xl border px-1.5 text-[11px] transition-colors cursor-pointer truncate ${
                     interpFilter === 'aspects'
-                      ? 'bg-emerald-400/20 text-emerald-200 font-semibold border border-emerald-300/35'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'border-[#f2d98c]/55 bg-[#f2d98c]/15 text-[#f3efe6] font-semibold'
+                      : 'border-transparent text-slate-300 font-medium hover:text-[#f3efe6] hover:bg-white/[0.05]'
                   }`}
                 >
                   Aspects ({(interpretation.detailedAspects?.length ?? 0) + (interpretation.secondaryAspects?.length ?? 0)})
@@ -484,14 +484,14 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 )}
 
                 {mode === 'solarReturn' && interpretation.solarReturnSynthesis && (
-                  <div className="rounded-2xl border border-amber-300/35 bg-gradient-to-br from-amber-500/[0.07] via-[#121628]/90 to-sky-500/[0.06] backdrop-blur-xl p-4 space-y-3.5 shadow-lg shadow-black/40">
+                  <div className="rounded-2xl border border-[#f2d98c]/25 bg-white/[0.03] backdrop-blur-xl p-4 space-y-3.5">
                     <div className="flex flex-wrap items-start justify-between gap-2 border-b border-white/10 pb-2.5">
                       <div>
-                        <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-amber-300 font-semibold">
-                          <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                        <div className="flex items-center gap-1.5 text-[11px] text-[#f2d98c] font-semibold">
+                          <Sparkles className="w-3.5 h-3.5 text-[#f2d98c] shrink-0" />
                           <span>Synthèse Croisée · Planètes + Maisons + Aspects</span>
                         </div>
-                        <div className="text-xs font-semibold text-amber-100 mt-0.5">
+                        <div className="text-xs font-semibold text-[#f3efe6] mt-0.5">
                           {interpretation.solarReturnSynthesis.aspectClimate.climateLabel}
                         </div>
                       </div>
@@ -505,7 +505,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                               setTimeout(() => setCopiedSrSynthesis(false), 2200);
                             });
                         }}
-                        className="flex items-center gap-1 rounded-full border border-amber-300/35 bg-white/[0.04] px-2.5 py-1 text-[10.5px] font-medium text-amber-200 hover:border-amber-300/65 hover:bg-amber-400/15 transition-all cursor-pointer"
+                        className="h-7 inline-flex items-center justify-center gap-1 rounded-full border border-white/15 bg-white/[0.04] px-2.5 text-[11px] font-medium text-slate-200 hover:border-[#f2d98c]/50 hover:text-[#f3efe6] transition-colors cursor-pointer"
                       >
                         {copiedSrSynthesis ? (
                           <>
@@ -514,7 +514,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                           </>
                         ) : (
                           <>
-                            <Copy className="w-3 h-3 text-amber-300" />
+                            <Copy className="w-3 h-3 text-[#f2d98c]" />
                             <span>Copier l’analyse</span>
                           </>
                         )}
@@ -522,40 +522,40 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                     </div>
 
                     {/* Climat des Aspects */}
-                    <div className="rounded-xl border border-white/10 bg-[#0b0e19]/85 p-3 space-y-2">
+                    <div className="rounded-xl border border-white/10 bg-[#0b0e19]/75 p-3 space-y-2">
                       <div className="grid grid-cols-2 gap-2 text-[10.5px] font-mono-tabular">
                         <div className="rounded-lg border border-white/10 bg-white/[0.02] px-2.5 py-1.5">
-                          <div className="text-[9.5px] uppercase text-slate-400">RS → Natal ({interpretation.solarReturnSynthesis.aspectClimate.rsToNatal.total})</div>
+                          <div className="text-[10px] text-slate-300">RS → Natal ({interpretation.solarReturnSynthesis.aspectClimate.rsToNatal.total})</div>
                           <div className="text-slate-200 mt-0.5">
                             <span className="text-emerald-300">{interpretation.solarReturnSynthesis.aspectClimate.rsToNatal.harmonious} harm.</span> ·{' '}
                             <span className="text-rose-300">{interpretation.solarReturnSynthesis.aspectClimate.rsToNatal.tense} tens.</span> ·{' '}
-                            <span className="text-amber-200">{interpretation.solarReturnSynthesis.aspectClimate.rsToNatal.fusion} conj.</span>
+                            <span className="text-[#f2d98c]">{interpretation.solarReturnSynthesis.aspectClimate.rsToNatal.fusion} conj.</span>
                           </div>
                         </div>
                         <div className="rounded-lg border border-white/10 bg-white/[0.02] px-2.5 py-1.5">
-                          <div className="text-[9.5px] uppercase text-slate-400">RS ↔ RS ({interpretation.solarReturnSynthesis.aspectClimate.rsInternal.total})</div>
+                          <div className="text-[10px] text-slate-300">RS ↔ RS ({interpretation.solarReturnSynthesis.aspectClimate.rsInternal.total})</div>
                           <div className="text-slate-200 mt-0.5">
                             <span className="text-emerald-300">{interpretation.solarReturnSynthesis.aspectClimate.rsInternal.harmonious} harm.</span> ·{' '}
                             <span className="text-rose-300">{interpretation.solarReturnSynthesis.aspectClimate.rsInternal.tense} tens.</span> ·{' '}
-                            <span className="text-amber-200">{interpretation.solarReturnSynthesis.aspectClimate.rsInternal.fusion} conj.</span>
+                            <span className="text-[#f2d98c]">{interpretation.solarReturnSynthesis.aspectClimate.rsInternal.fusion} conj.</span>
                           </div>
                         </div>
                       </div>
-                      <p className="text-[11px] leading-relaxed text-slate-300">
+                      <p className="text-[11px] leading-relaxed text-slate-200">
                         {interpretation.solarReturnSynthesis.aspectClimate.climateNarrative}
                       </p>
                       {(interpretation.solarReturnSynthesis.aspectClimate.tightestTrigger ||
                         interpretation.solarReturnSynthesis.aspectClimate.tightestInternal) && (
                         <div className="space-y-1 border-t border-white/10 pt-1.5 text-[10.5px]">
                           {interpretation.solarReturnSynthesis.aspectClimate.tightestTrigger && (
-                            <div className="text-amber-100">
-                              <span className="text-slate-400">Déclencheur RS→Natal : </span>
+                            <div className="text-[#f3efe6]">
+                              <span className="text-slate-300">Déclencheur RS→Natal : </span>
                               {interpretation.solarReturnSynthesis.aspectClimate.tightestTrigger}
                             </div>
                           )}
                           {interpretation.solarReturnSynthesis.aspectClimate.tightestInternal && (
                             <div className="text-sky-100">
-                              <span className="text-slate-400">Aspect interne clé : </span>
+                              <span className="text-slate-300">Aspect interne clé : </span>
                               {interpretation.solarReturnSynthesis.aspectClimate.tightestInternal}
                             </div>
                           )}
@@ -565,27 +565,27 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
 
                     {/* Planètes-Piliers (Planète + Maison + Aspect) */}
                     <div className="space-y-2">
-                      <div className="text-[10.5px] uppercase tracking-wider font-semibold text-amber-200">
+                      <div className="text-[11px] font-semibold text-[#f2d98c]">
                         Planètes-Piliers de l’Année
                       </div>
                       {interpretation.solarReturnSynthesis.pillarPlanets.map((pp) => (
                         <div
                           key={pp.planetId}
-                          className="rounded-xl border border-white/10 bg-[#0b0e19]/80 p-3 space-y-1.5 hover:border-amber-300/35 transition-all"
+                          className="rounded-xl border border-white/10 bg-[#0b0e19]/70 p-3 space-y-1.5 hover:border-[#f2d98c]/35 transition-colors"
                         >
                           <div className="flex items-start justify-between gap-2">
                             <button
                               type="button"
                               onClick={() => onSelectPlanet(pp.planetId, 'outer')}
-                              className="text-left font-semibold text-amber-100 hover:text-amber-300 transition-colors cursor-pointer"
+                              className="text-left font-semibold text-[#f3efe6] hover:text-[#f2d98c] transition-colors cursor-pointer"
                             >
-                              <span className="font-glyph text-amber-300">{pp.symbol}</span> {pp.name}
+                              <span className="font-glyph text-[#f2d98c]">{pp.symbol}</span> {pp.name}
                             </button>
-                            <span className="rounded-full border border-amber-300/25 bg-amber-400/10 px-2 py-0.5 text-[9.5px] text-amber-200">
+                            <span className="rounded-full border border-[#f2d98c]/25 bg-[#f2d98c]/10 px-2 py-0.5 text-[10px] text-[#f2d98c]">
                               {pp.roleReason}
                             </span>
                           </div>
-                          <div className="font-mono-tabular text-[10px] text-sky-200">
+                          <div className="font-mono-tabular text-[10.5px] text-sky-200">
                             {pp.positionSummary}
                           </div>
                           <p className="text-[11px] leading-relaxed text-slate-200">{pp.synthesis}</p>
@@ -594,7 +594,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                               {pp.aspectHighlights.map((ah) => (
                                 <span
                                   key={ah}
-                                  className="rounded-full border border-white/10 bg-white/[0.03] px-2 py-0.5 text-[9.5px] text-slate-300"
+                                  className="rounded-full border border-white/10 bg-white/[0.03] px-2 py-0.5 text-[10px] text-slate-200"
                                 >
                                   {ah}
                                 </span>
@@ -607,19 +607,19 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
 
                     {/* Maisons RS Dominantes */}
                     <div className="space-y-2">
-                      <div className="text-[10.5px] uppercase tracking-wider font-semibold text-sky-200">
+                      <div className="text-[11px] font-semibold text-sky-200">
                         Maisons RS les plus activées
                       </div>
                       {interpretation.solarReturnSynthesis.dominantHouses.map((dh) => (
                         <div
                           key={dh.house}
-                          className="rounded-xl border border-sky-300/20 bg-[#0b0e19]/80 p-3 space-y-1"
+                          className="rounded-xl border border-white/10 bg-[#0b0e19]/70 p-3 space-y-1"
                         >
                           <div className="flex items-center justify-between gap-2">
                             <span className="font-semibold text-sky-100">
                               Maison {dh.roman} RS · {dh.title}
                             </span>
-                            <span className="text-[10px] text-indigo-200">
+                            <span className="text-[10.5px] text-indigo-200">
                               → M.{dh.superposedNatalRoman} natale
                             </span>
                           </div>
@@ -630,7 +630,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
 
                     {/* Synthèse par Grands Domaines de Vie */}
                     <div className="space-y-2">
-                      <div className="text-[10.5px] uppercase tracking-wider font-semibold text-emerald-200">
+                      <div className="text-[11px] font-semibold text-emerald-200">
                         Synthèse par Domaines de Vie
                       </div>
                       {interpretation.solarReturnSynthesis.lifeAxes.map((ax) => (
@@ -638,8 +638,8 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                           key={ax.id}
                           className="rounded-xl border border-white/10 bg-white/[0.025] p-3 space-y-1"
                         >
-                          <div className="font-semibold text-amber-100">{ax.title}</div>
-                          <div className="text-[10px] font-mono-tabular text-slate-400">
+                          <div className="font-semibold text-[#f3efe6]">{ax.title}</div>
+                          <div className="text-[10.5px] font-mono-tabular text-slate-300">
                             {ax.housesInvolved}
                           </div>
                           <p className="text-[11px] leading-relaxed text-slate-200">{ax.synthesis}</p>
@@ -649,15 +649,15 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
 
                     {/* Caps d'Action & Vigilances */}
                     <div className="space-y-1.5 border-t border-white/10 pt-2.5">
-                      <div className="text-[10.5px] uppercase tracking-wider font-semibold text-amber-200">
+                      <div className="text-[11px] font-semibold text-[#f2d98c]">
                         Caps d’Action & Vigilances
                       </div>
                       {interpretation.solarReturnSynthesis.actionLevers.map((lev) => (
                         <div
                           key={lev}
-                          className="flex items-start gap-2 rounded-xl border border-amber-300/20 bg-amber-400/[0.06] px-3 py-2 text-[11px] leading-relaxed text-slate-100"
+                          className="flex items-start gap-2 rounded-xl border border-[#f2d98c]/20 bg-[#f2d98c]/[0.05] px-3 py-2 text-[11px] leading-relaxed text-slate-100"
                         >
-                          <Stars className="w-3 h-3 text-amber-300 shrink-0 mt-0.5" />
+                          <Stars className="w-3 h-3 text-[#f2d98c] shrink-0 mt-0.5" />
                           <span>{lev}</span>
                         </div>
                       ))}
@@ -670,19 +670,19 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                     sec.accent === 'cyan'
                       ? 'text-sky-200'
                       : sec.accent === 'amber'
-                        ? 'text-amber-200'
+                        ? 'text-[#f2d98c]'
                         : sec.accent === 'emerald'
                           ? 'text-emerald-200'
                           : sec.accent === 'rose'
                             ? 'text-rose-200'
-                            : 'text-amber-100';
+                            : 'text-[#f3efe6]';
                   return (
                     <div
                       key={sec.title}
-                      className="rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-4 space-y-2.5 hover:border-amber-300/30 transition-all duration-300"
+                      className="rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-4 space-y-2.5 hover:border-[#f2d98c]/30 transition-colors"
                     >
-                      <h3 className={`flex items-center gap-1.5 font-display text-xs tracking-wider uppercase font-semibold ${titleColor}`}>
-                        <Sparkles className="w-3.5 h-3.5 text-amber-300/80 shrink-0" />
+                      <h3 className={`flex items-center gap-1.5 font-serif text-sm font-semibold ${titleColor}`}>
+                        <Sparkles className="w-3.5 h-3.5 text-[#f2d98c]/85 shrink-0" />
                         <span>{sec.title}</span>
                       </h3>
                       <p className="leading-relaxed text-slate-200">{sec.body}</p>
@@ -693,7 +693,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                               key={h}
                               className="flex items-start gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-[11px] leading-relaxed text-slate-200"
                             >
-                              <Stars className="w-3 h-3 text-amber-300/80 shrink-0 mt-0.5" />
+                              <Stars className="w-3 h-3 text-[#f2d98c]/85 shrink-0 mt-0.5" />
                               <span>{h}</span>
                             </div>
                           ))}
@@ -722,10 +722,10 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                       onClick={() => onSelectPlanet(dp.planetId, dp.layer)}
                       className="w-full flex items-center justify-between gap-2 text-left hover:text-amber-200 transition-colors cursor-pointer"
                     >
-                      <span className="font-display tracking-wide text-sm text-amber-100 flex items-center gap-2">
-                        <span className="font-glyph text-base text-amber-300/90">{dp.symbol}</span>
+                      <span className="font-serif text-base font-semibold text-[#f3efe6] flex items-center gap-2">
+                        <span className="font-glyph text-base text-[#f2d98c]">{dp.symbol}</span>
                         <span>{dp.name}</span>
-                        {dp.retrograde && <span className="text-amber-300 text-xs">℞</span>}
+                        {dp.retrograde && <span className="text-[#f2d98c] text-xs">℞</span>}
                       </span>
                       <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono-tabular text-[11px] text-sky-200">
                         {dp.formattedDeg} <span className="font-glyph">{dp.signSymbol}</span> {dp.signName}
@@ -792,12 +792,12 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                         <button
                           type="button"
                           onClick={() => onSelectHouse(dh.house)}
-                          className="text-left font-display tracking-wide font-semibold text-amber-100 hover:text-sky-200 transition-colors cursor-pointer"
+                          className="text-left font-serif text-sm font-semibold text-[#f3efe6] hover:text-[#f2d98c] transition-colors cursor-pointer"
                         >
                           Maison {dh.roman} · {dh.title}
                         </button>
                       ) : (
-                        <div className="font-display tracking-wide font-semibold text-amber-100">
+                        <div className="font-serif text-sm font-semibold text-[#f3efe6]">
                           Maison {dh.roman} · {dh.title}
                         </div>
                       )}
@@ -853,7 +853,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
             {interpFilter === 'aspects' && (
               <div className="space-y-3">
                 {/* Harmony Filter */}
-                <div className="grid grid-cols-4 gap-1 rounded-2xl border border-white/10 bg-white/[0.03] p-1">
+                <div className="interp-tabs grid grid-cols-4 gap-1 rounded-2xl border border-white/12 bg-white/[0.03] p-1">
                   {(
                     [
                       { id: 'all', label: 'Tous' },
@@ -866,10 +866,10 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                       key={f.id}
                       type="button"
                       onClick={() => setAspectHarmonyFilter(f.id)}
-                      className={`rounded-xl px-1.5 py-1 text-[10.5px] font-medium transition-all duration-300 cursor-pointer ${
+                      className={`rounded-xl border px-1.5 text-[10.5px] transition-colors cursor-pointer ${
                         aspectHarmonyFilter === f.id
-                          ? 'bg-gradient-to-r from-amber-500/85 via-amber-400/85 to-yellow-500/85 text-slate-950 font-semibold'
-                          : 'text-slate-300 hover:text-white'
+                          ? 'border-[#f2d98c] bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                          : 'border-transparent text-slate-200 font-medium hover:text-[#f3efe6] hover:bg-white/[0.05]'
                       }`}
                     >
                       {f.label}
@@ -924,10 +924,10 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                                 </span>
                                 {asp.applying !== undefined && (
                                   <span
-                                    className={`inline-block rounded-full border px-2 py-0.5 text-[10px] font-semibold ${
+                                    className={`inline-block rounded-full border px-2 py-0.5 text-[10.5px] font-medium ${
                                       asp.applying
-                                        ? 'border-amber-300/40 bg-amber-400/10 text-amber-200'
-                                        : 'border-slate-400/25 bg-white/[0.03] text-slate-400'
+                                        ? 'border-[#f2d98c]/40 bg-[#f2d98c]/12 text-[#f2d98c]'
+                                        : 'border-white/15 bg-white/[0.04] text-slate-200'
                                     }`}
                                   >
                                     {asp.applying ? '↗ Appliquant' : '↘ Séparant'}
@@ -1024,9 +1024,9 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 </div>
 
                 <div className="rounded-lg border border-white/10 overflow-hidden">
-                  <div className="grid grid-cols-12 bg-white/[0.04] px-2.5 py-1.5 text-[10px] font-semibold text-slate-400">
+                  <div className="grid grid-cols-12 bg-white/[0.04] px-2.5 py-1.5 text-[10.5px] font-semibold text-slate-300">
                     <div className="col-span-3">Astre</div>
-                    <div className="col-span-4 text-[#e7cfa0]">Base (Or)</div>
+                    <div className="col-span-4 text-[#f2d98c]">Base (Or)</div>
                     <div className="col-span-4 text-[#7dd3fc]">{outerLabel}</div>
                     <div className="col-span-1 text-right">M.</div>
                   </div>
@@ -1353,10 +1353,10 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
 
             {/* Transposition table: Western Planet -> Chinese Animal Branch */}
             <div className="rounded-lg border border-white/10 overflow-hidden">
-              <div className="grid grid-cols-12 bg-white/[0.04] px-2.5 py-1.5 text-[10px] font-semibold text-slate-400">
+              <div className="grid grid-cols-12 bg-white/[0.04] px-2.5 py-1.5 text-[10.5px] font-semibold text-slate-300">
                 <div className="col-span-4">Astre</div>
                 <div className="col-span-3">Occidental</div>
-                <div className="col-span-5 text-amber-300">Signe Chinois (Rameau)</div>
+                <div className="col-span-5 text-[#f2d98c]">Signe Chinois (Rameau)</div>
               </div>
               <div className="divide-y divide-white/5">
                 {baseChart.planets.map((p) => {
@@ -1414,19 +1414,19 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
     return (
       <aside
         aria-label="Détails de l’astre sélectionné"
-        className="no-print pointer-events-auto fixed top-20 right-4 z-40 w-[375px] max-w-[calc(100vw-2rem)] max-h-[calc(100vh-11rem)] overflow-y-auto cosmic-scroll rounded-3xl border border-amber-200/30 bg-[#151824]/92 backdrop-blur-2xl p-5 text-slate-100 shadow-2xl shadow-black/60"
+        className="no-print pointer-events-auto fixed top-20 right-4 z-40 w-[375px] max-w-[calc(100vw-2rem)] max-h-[calc(100vh-11rem)] overflow-y-auto cosmic-scroll rounded-3xl border border-white/12 bg-[#0c0f1a]/78 backdrop-blur-2xl p-5 text-slate-100 shadow-[0_18px_48px_rgba(0,0,0,0.62)]"
       >
         <div className="flex items-start justify-between gap-3">
           <div>
-            <div className={`flex flex-wrap items-center gap-1.5 text-[11px] uppercase tracking-wider ${isOuter ? 'text-sky-300' : 'text-amber-200/80'}`}>
-              <Moon className="w-3.5 h-3.5 text-amber-300/80 shrink-0" />
+            <div className={`flex flex-wrap items-center gap-1.5 text-[11px] font-medium ${isOuter ? 'text-sky-200' : 'text-[#f2d98c]/85'}`}>
+              <Moon className="w-3.5 h-3.5 text-[#f2d98c]/85 shrink-0" />
               <span>{isOuter ? outerLabel : mode === 'composite' ? 'Composite' : mode === 'live' ? 'En direct' : 'Base'}</span>
               <span aria-hidden="true">·</span>
               <span>Maison {house.roman}{isOuter ? ` ${outerLabel}` : ''}</span>
               {natalActivatedHouse && (
                 <>
                   <span aria-hidden="true">·</span>
-                  <span className="text-amber-200">M.{natalActivatedHouse.roman} base</span>
+                  <span className="text-[#f2d98c]">M.{natalActivatedHouse.roman} base</span>
                 </>
               )}
               <span aria-hidden="true">·</span>
@@ -1434,13 +1434,13 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               {p.retrograde && (
                 <>
                   <span aria-hidden="true">·</span>
-                  <span className="text-amber-300">℞</span>
+                  <span className="text-[#f2d98c]">℞</span>
                 </>
               )}
             </div>
             <h2 className="mt-1 flex items-center gap-2.5">
               <span className="text-2xl" style={{ color: `#${p.colorHex.toString(16).padStart(6, '0')}` }}>{p.symbol}</span>
-              <span className="font-display text-2xl sm:text-3xl font-semibold bg-gradient-to-r from-amber-100 via-amber-200 to-indigo-200 bg-clip-text text-transparent tracking-widest uppercase">
+              <span className="font-serif text-2xl sm:text-3xl font-semibold text-[#f3efe6]">
                 {p.name}
               </span>
             </h2>
@@ -1449,7 +1449,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Fermer l’inspection"
-            className="rounded-full border border-white/10 bg-white/[0.03] p-1.5 text-slate-400 hover:border-amber-300/30 hover:bg-white/10 hover:text-white transition-all duration-300 cursor-pointer"
+            className="h-7 w-7 inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-slate-300 hover:border-[#f2d98c]/45 hover:bg-white/[0.08] hover:text-[#f3efe6] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -1605,15 +1605,15 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
     return (
       <aside
         aria-label="Détails de la maison sélectionnée"
-        className="no-print pointer-events-auto fixed top-20 right-4 z-40 w-[360px] max-w-[calc(100vw-2rem)] max-h-[calc(100vh-11rem)] overflow-y-auto cosmic-scroll rounded-3xl border border-amber-200/30 bg-[#151824]/92 backdrop-blur-2xl p-5 text-slate-100 shadow-2xl shadow-black/60"
+        className="no-print pointer-events-auto fixed top-20 right-4 z-40 w-[360px] max-w-[calc(100vw-2rem)] max-h-[calc(100vh-11rem)] overflow-y-auto cosmic-scroll rounded-3xl border border-white/12 bg-[#0c0f1a]/78 backdrop-blur-2xl p-5 text-slate-100 shadow-[0_18px_48px_rgba(0,0,0,0.62)]"
       >
         <div className="flex items-start justify-between gap-3">
           <div>
-            <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-amber-200/80">
-              <Compass className="w-3.5 h-3.5 text-amber-300/80 shrink-0" />
+            <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#f2d98c]/85">
+              <Compass className="w-3.5 h-3.5 text-[#f2d98c]/85 shrink-0" />
               <span>Secteur écliptique · Maison {hs.roman}</span>
             </div>
-            <h2 className="font-display text-xl sm:text-2xl font-semibold bg-gradient-to-r from-amber-100 via-amber-200 to-indigo-200 bg-clip-text text-transparent tracking-widest uppercase mt-1">
+            <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#f3efe6] mt-1">
               {hs.title}
             </h2>
           </div>
@@ -1621,7 +1621,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Fermer l’inspection"
-            className="rounded-full border border-white/10 bg-white/[0.03] p-1.5 text-slate-400 hover:border-amber-300/30 hover:bg-white/10 hover:text-white transition-all duration-300 cursor-pointer"
+            className="h-7 w-7 inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-slate-300 hover:border-[#f2d98c]/45 hover:bg-white/[0.08] hover:text-[#f3efe6] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>

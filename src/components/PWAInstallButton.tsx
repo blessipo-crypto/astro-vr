@@ -13,9 +13,9 @@ export const PWAInstallButton: React.FC = () => {
       <button
         type="button"
         onClick={() => void install()}
-        className="flex items-center gap-2 rounded-full border border-white/10 bg-[#07070C]/70 bg-white/[0.03] backdrop-blur-xl px-3.5 py-1.5 text-xs font-medium text-[#f3efe6] hover:border-amber-300/30 transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer shadow-lg shadow-black/30"
+        className="flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-2.5 text-[11px] font-medium text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
       >
-        <Download className="w-3.5 h-3.5 text-amber-300/80" />
+        <Download className="w-3.5 h-3.5 text-[#f2d98c]/85" />
         Installer l’app
       </button>
     );
@@ -27,24 +27,24 @@ export const PWAInstallButton: React.FC = () => {
         <button
           type="button"
           onClick={() => setShowIOSGuide(true)}
-          className="flex items-center gap-2 rounded-full border border-white/10 bg-[#07070C]/70 bg-white/[0.03] backdrop-blur-xl px-3.5 py-1.5 text-xs font-medium text-[#f3efe6] hover:border-amber-300/30 transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer shadow-lg shadow-black/30"
+          className="flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-2.5 text-[11px] font-medium text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
-          <Download className="w-3.5 h-3.5 text-amber-300/80" />
+          <Download className="w-3.5 h-3.5 text-[#f2d98c]/85" />
           Installer sur iOS
         </button>
 
         {showIOSGuide && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#07070C]/80 backdrop-blur-xl p-4">
-            <div className="w-full max-w-sm rounded-3xl border border-white/10 bg-[#0d0d16]/90 bg-white/[0.03] backdrop-blur-xl p-6 text-[#f3efe6] shadow-2xl shadow-black/50">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#07070C]/75 backdrop-blur-xl p-4">
+            <div className="w-full max-w-sm rounded-3xl border border-white/12 bg-[#0c0f1a]/86 backdrop-blur-2xl p-6 text-[#f3efe6] shadow-[0_18px_48px_rgba(0,0,0,0.65)]">
               <div className="flex items-center justify-between">
-                <h3 className="font-display text-lg font-semibold bg-gradient-to-r from-amber-100 via-amber-200 to-indigo-200 bg-clip-text text-transparent tracking-widest uppercase">
+                <h3 className="font-serif text-xl font-semibold text-[#f3efe6]">
                   Installer sur iOS
                 </h3>
                 <button
                   type="button"
                   onClick={() => setShowIOSGuide(false)}
                   aria-label="Fermer"
-                  className="rounded-full p-1.5 text-slate-400 hover:bg-white/[0.06] hover:text-white transition-all duration-300 cursor-pointer"
+                  className="h-8 w-8 inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-slate-300 hover:border-[#f2d98c]/45 hover:text-[#f3efe6] transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -57,7 +57,7 @@ export const PWAInstallButton: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowIOSGuide(false)}
-                className="mt-6 w-full bg-gradient-to-r from-amber-500/80 via-amber-400/80 to-yellow-500/80 text-slate-950 font-semibold tracking-wide rounded-full px-8 py-3.5 text-xs shadow-[0_0_25px_rgba(245,158,11,0.3)] hover:shadow-[0_0_35px_rgba(245,158,11,0.5)] hover:scale-[1.02] transition-all cursor-pointer"
+                className="mt-6 h-10 w-full inline-flex items-center justify-center rounded-full border border-[#f2d98c] bg-[#f2d98c] px-6 text-xs font-semibold text-[#0b0e19] hover:bg-[#f6e3a8] transition-colors cursor-pointer"
               >
                 Compris
               </button>

@@ -106,14 +106,14 @@ export const CelestialDataSheetView: React.FC<CelestialDataSheetViewProps> = ({
     <div className="no-print fixed inset-0 z-10 overflow-y-auto cosmic-scroll pt-20 pb-24 px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl space-y-5">
         {/* Header & Search Banner */}
-        <section className="cosmic-glass-panel rounded-3xl border border-amber-200/30 bg-[#151824]/75 backdrop-blur-xl p-5 sm:p-6 shadow-2xl shadow-black/50">
+        <section className="cosmic-glass-panel rounded-3xl border border-white/12 bg-[#0c0f1a]/62 backdrop-blur-xl p-5 sm:p-6 shadow-[0_14px_38px_rgba(0,0,0,0.48)]">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-purple-300/30 bg-purple-500/10 px-3 py-1 text-[11px] font-medium text-purple-200">
-                <Database className="h-3.5 w-3.5 text-purple-300" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-3 py-1 text-[11px] font-medium text-slate-200">
+                <Database className="h-3.5 w-3.5 text-[#f2d98c]" />
                 <span>Chart Point DataSheet · 700+ Étoiles · 26 000+ Astéroïdes</span>
               </div>
-              <h1 className="mt-2 font-display text-xl sm:text-2xl font-semibold tracking-widest uppercase bg-gradient-to-r from-amber-100 via-amber-200 to-indigo-200 bg-clip-text text-transparent">
+              <h1 className="mt-2 font-serif text-2xl sm:text-3xl font-semibold text-[#f3efe6]">
                 Catalogue Céleste & Points Spéciaux
               </h1>
               <p className="mt-1 text-xs text-slate-300">
@@ -125,9 +125,9 @@ export const CelestialDataSheetView: React.FC<CelestialDataSheetViewProps> = ({
               <button
                 type="button"
                 onClick={onOpenWheel}
-                className="flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-amber-400/15 px-4 py-2 text-xs font-semibold text-amber-100 hover:bg-amber-400/25 transition-all cursor-pointer whitespace-nowrap"
+                className="h-9 inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-4 text-xs font-medium text-slate-100 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer whitespace-nowrap"
               >
-                <Pin className="h-3.5 w-3.5 text-amber-300" />
+                <Pin className="h-3.5 w-3.5 text-[#f2d98c]" />
                 <span>Voir sur la Roue ({pinnedCatalogPoints.length} épinglés)</span>
               </button>
             </div>
@@ -136,22 +136,22 @@ export const CelestialDataSheetView: React.FC<CelestialDataSheetViewProps> = ({
           {/* Search Input & Filter Controls */}
           <div className="mt-4 flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-amber-300/75" />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#f2d98c]/85" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Rechercher étoile fixe (Algol, Sirius…), astéroïde (Chiron, Sedna, #2060…), nœud, lot arabe…"
-                className="w-full rounded-2xl border border-white/15 bg-white/[0.04] pl-10 pr-4 py-2.5 text-xs text-white placeholder:text-slate-400 focus:border-amber-300/60 focus:ring-1 focus:ring-amber-300/40 outline-none"
+                className="h-9 w-full rounded-2xl border border-white/15 bg-white/[0.04] pl-10 pr-4 text-xs text-white placeholder:text-slate-400 focus:border-[#f2d98c]/60 outline-none"
               />
             </div>
 
-            <label className="flex items-center gap-2 rounded-2xl border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs text-slate-200 cursor-pointer shrink-0">
+            <label className="h-9 flex items-center gap-2 rounded-2xl border border-white/15 bg-white/[0.03] px-3.5 text-xs text-slate-200 cursor-pointer shrink-0">
               <input
                 type="checkbox"
                 checked={onlyContactsOrParans}
                 onChange={(e) => setOnlyContactsOrParans(e.target.checked)}
-                className="accent-amber-400"
+                className="accent-[#f2d98c]"
               />
               <span>Conjonctions & Parans natals uniquement</span>
             </label>
@@ -164,10 +164,10 @@ export const CelestialDataSheetView: React.FC<CelestialDataSheetViewProps> = ({
                 key={t.id}
                 type="button"
                 onClick={() => setFilter(t.id)}
-                className={`rounded-full px-3 py-1.5 text-xs font-medium transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`h-7 inline-flex items-center justify-center rounded-full border px-3 text-xs transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   filter === t.id
-                    ? 'bg-gradient-to-r from-amber-400/90 to-yellow-400/90 text-slate-950 font-semibold shadow-[0_0_14px_rgba(251,191,36,0.3)]'
-                    : 'border border-white/10 bg-white/[0.03] text-slate-300 hover:border-amber-300/35 hover:text-amber-100'
+                    ? 'border-[#f2d98c] bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                    : 'border-white/12 bg-white/[0.03] text-slate-200 font-medium hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6]'
                 }`}
               >
                 {t.label}
@@ -178,19 +178,19 @@ export const CelestialDataSheetView: React.FC<CelestialDataSheetViewProps> = ({
 
         {/* Active Fixed Stars Conjunctions & Parans Highlights */}
         {activeStarContacts.length > 0 && (
-          <section className="cosmic-glass-panel rounded-3xl border border-amber-200/25 bg-[#151824]/65 backdrop-blur-xl p-4 sm:p-5">
-            <div className="flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-widest text-amber-200 mb-3">
-              <Stars className="h-4 w-4 text-amber-300" />
+          <section className="cosmic-glass-panel rounded-3xl border border-white/12 bg-[#0c0f1a]/62 backdrop-blur-xl p-4 sm:p-5">
+            <div className="flex items-center gap-2 font-serif text-base font-semibold text-[#f3efe6] mb-3">
+              <Stars className="h-4 w-4 text-[#f2d98c]" />
               <span>Étoiles Fixes en Conjonction ou Paran Natal ({activeStarContacts.length})</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
               {activeStarContacts.slice(0, 6).map((st) => (
                 <div
                   key={st.id}
-                  className="cosmic-glass-card rounded-2xl border border-white/10 bg-[#0b0e19]/80 p-3 text-xs space-y-1"
+                  className="cosmic-glass-card rounded-2xl border border-white/10 bg-[#0b0e19]/65 p-3 text-xs space-y-1"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-semibold text-amber-100 truncate">{st.name}</span>
+                    <span className="font-semibold text-[#f3efe6] truncate">{st.name}</span>
                     <span className="font-mono-tabular text-[11px] text-sky-200 shrink-0">
                       {st.formattedDeg} {st.sign.symbol}
                     </span>
@@ -198,7 +198,7 @@ export const CelestialDataSheetView: React.FC<CelestialDataSheetViewProps> = ({
                   <div className="text-[11px] text-purple-200">
                     {st.natalContact || st.paranNote}
                   </div>
-                  <p className="text-[11px] text-slate-400 line-clamp-2">{st.natureOrKeywords}</p>
+                  <p className="text-[11px] text-slate-300 line-clamp-2">{st.natureOrKeywords}</p>
                 </div>
               ))}
             </div>
@@ -206,11 +206,11 @@ export const CelestialDataSheetView: React.FC<CelestialDataSheetViewProps> = ({
         )}
 
         {/* Precision DataSheet Table */}
-        <section className="cosmic-glass-panel rounded-3xl border border-amber-200/25 bg-[#151824]/75 backdrop-blur-xl overflow-hidden shadow-2xl shadow-black/50">
+        <section className="cosmic-glass-panel rounded-3xl border border-white/12 bg-[#0c0f1a]/62 backdrop-blur-xl overflow-hidden shadow-[0_14px_38px_rgba(0,0,0,0.48)]">
           <div className="overflow-x-auto cosmic-scroll">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-white/10 bg-[#0c101d]/80 text-[11px] uppercase tracking-wider text-amber-200/90">
+                <tr className="border-b border-white/10 bg-[#0b0e19]/75 text-[11px] font-semibold text-[#f2d98c]">
                   <th className="py-3 px-4 font-semibold">Astre / Point</th>
                   <th className="py-3 px-3 font-semibold">Position Écliptique</th>
                   <th className="py-3 px-3 font-semibold">Maison</th>
@@ -230,21 +230,21 @@ export const CelestialDataSheetView: React.FC<CelestialDataSheetViewProps> = ({
                     >
                       <td className="py-2.5 px-4">
                         <div className="flex items-center gap-2.5">
-                          <span className="flex h-7 w-7 items-center justify-center rounded-full border border-amber-300/30 bg-amber-400/10 font-glyph text-sm text-amber-200 shrink-0">
+                          <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#f2d98c]/30 bg-[#f2d98c]/[0.07] font-glyph text-sm text-[#f2d98c] shrink-0">
                             {pt.symbol}
                           </span>
                           <div className="min-w-0">
                             <div className="font-semibold text-slate-100 truncate max-w-[200px]">
                               {pt.name}
                             </div>
-                            <div className="text-[10px] text-slate-400 truncate max-w-[220px]">
+                            <div className="text-[10.5px] text-slate-300 truncate max-w-[220px]">
                               {pt.subLabel}
                             </div>
                           </div>
                         </div>
                       </td>
                       <td className="py-2.5 px-3 font-mono-tabular whitespace-nowrap">
-                        <span className="text-amber-100 font-semibold">{pt.formattedDeg}</span>{' '}
+                        <span className="text-[#f3efe6] font-semibold">{pt.formattedDeg}</span>{' '}
                         <span style={{ color: pt.sign.color }}>
                           {pt.sign.symbol} {pt.sign.name}
                         </span>
@@ -252,30 +252,30 @@ export const CelestialDataSheetView: React.FC<CelestialDataSheetViewProps> = ({
                       <td className="py-2.5 px-3 font-mono-tabular text-sky-200 whitespace-nowrap">
                         Maison {baseChart.houses[pt.house - 1]?.roman ?? pt.house}
                       </td>
-                      <td className="py-2.5 px-3 font-mono-tabular text-slate-300 whitespace-nowrap">
+                      <td className="py-2.5 px-3 font-mono-tabular text-slate-200 whitespace-nowrap">
                         {Math.abs(pt.declinationDeg).toFixed(2)}° {pt.declinationDeg >= 0 ? 'N' : 'S'}
                       </td>
                       <td className="py-2.5 px-3 whitespace-nowrap">
                         {pt.natalContact || pt.paranNote ? (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-purple-300/40 bg-purple-500/15 px-2 py-0.5 text-[10px] font-medium text-purple-100">
-                            <Sparkles className="h-2.5 w-2.5 text-purple-300" />
+                          <span className="inline-flex items-center gap-1 rounded-full border border-purple-300/35 bg-purple-500/12 px-2 py-0.5 text-[10.5px] font-medium text-purple-100">
+                            <Sparkles className="h-2.5 w-2.5 text-purple-200" />
                             {pt.natalContact || pt.paranNote}
                           </span>
                         ) : (
-                          <span className="text-slate-500">—</span>
+                          <span className="text-slate-400">—</span>
                         )}
                       </td>
-                      <td className="py-2.5 px-4 text-[11px] text-slate-300 max-w-xs">
+                      <td className="py-2.5 px-4 text-[11px] text-slate-200 max-w-xs">
                         {pt.natureOrKeywords}
                       </td>
                       <td className="py-2.5 px-4 text-right whitespace-nowrap">
                         <button
                           type="button"
                           onClick={() => onTogglePinPoint(pt)}
-                          className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-all cursor-pointer ${
+                          className={`h-7 inline-flex items-center justify-center gap-1 rounded-full border px-2.5 text-[11px] font-medium transition-colors cursor-pointer ${
                             isPinned
-                              ? 'border-emerald-300/50 bg-emerald-500/20 text-emerald-100'
-                              : 'border-amber-200/30 bg-white/[0.04] text-amber-100 hover:border-amber-300/60'
+                              ? 'border-emerald-400/45 bg-emerald-500/15 text-emerald-100'
+                              : 'border-white/15 bg-white/[0.03] text-slate-100 hover:border-[#f2d98c]/45 hover:text-[#f3efe6]'
                           }`}
                         >
                           {isPinned ? (
@@ -285,7 +285,7 @@ export const CelestialDataSheetView: React.FC<CelestialDataSheetViewProps> = ({
                             </>
                           ) : (
                             <>
-                              <Plus className="h-3 w-3" />
+                              <Plus className="h-3 w-3 text-[#f2d98c]" />
                               <span>Épingler</span>
                             </>
                           )}
@@ -298,7 +298,7 @@ export const CelestialDataSheetView: React.FC<CelestialDataSheetViewProps> = ({
             </table>
           </div>
           {displayedPoints.length === 0 && (
-            <div className="p-8 text-center text-xs text-slate-400">
+            <div className="p-8 text-center text-xs text-slate-300">
               Aucun point céleste ne correspond à cette recherche. Essayez un autre nom (ex: Sirius, Chiron, #136199) ou réinitialisez les filtres.
             </div>
           )}

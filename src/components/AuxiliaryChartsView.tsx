@@ -292,10 +292,10 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
     <div className="no-print fixed inset-0 z-10 overflow-y-auto cosmic-scroll pt-20 pb-24 px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl space-y-5">
         {/* Top Module Switcher */}
-        <section className="cosmic-glass-panel rounded-3xl border border-amber-200/30 bg-[#151824]/75 backdrop-blur-xl p-5 shadow-2xl shadow-black/50">
+        <section className="cosmic-glass-panel rounded-3xl border border-white/12 bg-[#0c0f1a]/62 backdrop-blur-xl p-5 shadow-[0_14px_38px_rgba(0,0,0,0.48)]">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-              <h1 className="font-display text-xl sm:text-2xl font-semibold tracking-widest uppercase bg-gradient-to-r from-amber-100 via-amber-200 to-indigo-200 bg-clip-text text-transparent">
+              <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-[#f3efe6]">
                 Thème Natal, Synastrie & Cartes Auxiliaires
               </h1>
               <p className="mt-1 text-xs text-slate-300">
@@ -306,7 +306,7 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
               <button
                 type="button"
                 onClick={onOpenWheel}
-                className="flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500/85 to-yellow-400/85 px-4 py-2 text-xs font-semibold text-slate-950 shadow-[0_0_20px_rgba(245,158,11,0.3)] hover:scale-[1.02] transition-all cursor-pointer"
+                className="h-9 inline-flex items-center justify-center gap-1.5 rounded-full border border-[#f2d98c] bg-[#f2d98c] px-4 text-xs font-semibold text-[#0b0e19] hover:bg-[#f6e3a8] transition-colors cursor-pointer"
               >
                 <Orbit className="h-3.5 w-3.5" />
                 <span>Afficher sur la Roue</span>
@@ -314,7 +314,7 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
               <button
                 type="button"
                 onClick={onOpenFullSummary}
-                className="rounded-full border border-amber-200/30 bg-white/[0.04] px-4 py-2 text-xs font-semibold text-amber-100 hover:border-amber-300/60 cursor-pointer"
+                className="h-9 inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.03] px-4 text-xs font-medium text-slate-100 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer"
               >
                 Bilan Complet
               </button>
@@ -332,10 +332,10 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
                 key={t.id}
                 type="button"
                 onClick={() => setSubTab(t.id)}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+                className={`h-8 inline-flex items-center justify-center rounded-full border px-3.5 text-xs transition-colors cursor-pointer ${
                   subTab === t.id
-                    ? 'bg-gradient-to-r from-amber-400/90 to-yellow-400/90 text-slate-950 shadow-[0_0_14px_rgba(251,191,36,0.3)]'
-                    : 'border border-white/10 bg-white/[0.03] text-slate-300 hover:border-amber-300/35 hover:text-white'
+                    ? 'border-[#f2d98c] bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                    : 'border-white/12 bg-white/[0.03] text-slate-200 font-medium hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6]'
                 }`}
               >
                 {t.label}
@@ -357,11 +357,11 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
 
         {/* Sub-section 1: Natal Profile Editor */}
         {subTab === 'natal' && (
-          <section className="cosmic-glass-panel rounded-3xl border border-amber-200/30 bg-[#151824]/75 backdrop-blur-xl p-6 space-y-5">
+          <section className="cosmic-glass-panel rounded-3xl border border-white/12 bg-[#0c0f1a]/62 backdrop-blur-xl p-6 space-y-5">
             {profilesLocked && (
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-300/40 bg-amber-400/10 px-4 py-3 text-xs text-amber-100">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#f2d98c]/35 bg-[#f2d98c]/[0.06] px-4 py-3 text-xs text-[#f3efe6]">
                 <div className="flex items-center gap-2">
-                  <Lock className="h-4 w-4 text-amber-300 shrink-0" />
+                  <Lock className="h-4 w-4 text-[#f2d98c] shrink-0" />
                   <span>
                     L’édition, la création et la suppression des thèmes natals sont verrouillées par l’administrateur.
                   </span>
@@ -370,7 +370,7 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
                   <button
                     type="button"
                     onClick={onOpenAdmin}
-                    className="rounded-full border border-amber-300/50 bg-amber-400/20 px-3 py-1 text-[11px] font-semibold text-amber-100 hover:bg-amber-400/30 cursor-pointer whitespace-nowrap"
+                    className="h-7 inline-flex items-center rounded-full border border-[#f2d98c]/50 bg-[#f2d98c]/15 px-3 text-[11px] font-semibold text-[#f3efe6] hover:bg-[#f2d98c]/25 cursor-pointer whitespace-nowrap"
                   >
                     Déverrouiller Admin
                   </button>
@@ -380,8 +380,8 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
 
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <User className="h-4 w-4 text-amber-300" />
-                <h2 className="font-display text-sm font-semibold uppercase tracking-widest text-amber-200">
+                <User className="h-4 w-4 text-[#f2d98c]" />
+                <h2 className="font-serif text-lg font-semibold text-[#f3efe6]">
                   Édition du Thème Natal
                 </h2>
               </div>
@@ -389,7 +389,7 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
                 <select
                   value={activeProfileId}
                   onChange={(e) => onSelectProfile(e.target.value)}
-                  className="rounded-xl border border-white/15 bg-[#0c101d] px-3 py-1.5 text-xs text-white"
+                  className="h-8 rounded-xl border border-white/15 bg-[#0c101d]/90 px-3 text-xs text-white"
                 >
                   {profiles.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -401,18 +401,18 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
                   type="button"
                   disabled={profilesLocked}
                   onClick={onCreateNewProfile}
-                  className="flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs text-slate-200 hover:border-amber-300/40 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  className="h-8 inline-flex items-center justify-center gap-1 rounded-full border border-white/15 bg-white/[0.03] px-3 text-xs text-slate-200 hover:border-[#f2d98c]/45 hover:text-[#f3efe6] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                 >
-                  <Plus className="h-3.5 w-3.5 text-amber-300" />
+                  <Plus className="h-3.5 w-3.5 text-[#f2d98c]" />
                   <span>Nouveau</span>
                 </button>
                 {onOpenLibrary && (
                   <button
                     type="button"
                     onClick={onOpenLibrary}
-                    className="flex items-center gap-1 rounded-full border border-indigo-300/35 bg-indigo-500/15 px-3 py-1.5 text-xs font-medium text-indigo-100 hover:border-amber-300/50 cursor-pointer"
+                    className="h-8 inline-flex items-center justify-center gap-1 rounded-full border border-white/15 bg-white/[0.03] px-3 text-xs font-medium text-slate-200 hover:border-[#f2d98c]/45 hover:text-[#f3efe6] transition-colors cursor-pointer"
                   >
-                    <BookMarked className="h-3.5 w-3.5 text-amber-300" />
+                    <BookMarked className="h-3.5 w-3.5 text-[#f2d98c]" />
                     <span>Bibliothèque des Astres</span>
                   </button>
                 )}
@@ -420,7 +420,7 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
                   type="button"
                   disabled={profilesLocked}
                   onClick={onSaveProfile}
-                  className="flex items-center gap-1 rounded-full bg-amber-400/90 px-3.5 py-1.5 text-xs font-semibold text-slate-950 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  className="h-8 inline-flex items-center justify-center gap-1 rounded-full border border-[#f2d98c] bg-[#f2d98c] px-3.5 text-xs font-semibold text-[#0b0e19] hover:bg-[#f6e3a8] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                 >
                   <Save className="h-3.5 w-3.5" />
                   <span>Enregistrer</span>
@@ -431,7 +431,7 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
                     disabled={profilesLocked}
                     onClick={() => onDeleteProfile(activeProfileId)}
                     title={profilesLocked ? 'Suppression verrouillée' : 'Supprimer ce thème'}
-                    className="rounded-full border border-rose-400/30 bg-rose-500/10 p-1.5 text-rose-200 hover:bg-rose-500/20 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                    className="h-8 w-8 inline-flex items-center justify-center rounded-full border border-rose-400/35 bg-rose-500/10 text-rose-200 hover:bg-rose-500/20 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -572,11 +572,11 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
         {/* Sub-section 2: Synastry & Composite */}
         {subTab === 'synastry' && (
           <section className="space-y-4">
-            <div className="cosmic-glass-panel rounded-3xl border border-amber-200/30 bg-[#151824]/75 backdrop-blur-xl p-6 space-y-4">
+            <div className="cosmic-glass-panel rounded-3xl border border-white/12 bg-[#0c0f1a]/62 backdrop-blur-xl p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   <Heart className="h-4 w-4 text-rose-300" />
-                  <h2 className="font-display text-sm font-semibold uppercase tracking-widest text-amber-200">
+                  <h2 className="font-serif text-lg font-semibold text-[#f3efe6]">
                     Synastrie & Thème Composite (Thème A vs Thème B)
                   </h2>
                 </div>
@@ -585,10 +585,10 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
                     type="button"
                     disabled={modesLocked}
                     onClick={() => onModeChange('synastry')}
-                    className={`rounded-full px-3.5 py-1.5 text-xs font-semibold disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer ${
+                    className={`h-8 inline-flex items-center justify-center rounded-full border px-3.5 text-xs disabled:opacity-45 disabled:cursor-not-allowed transition-colors cursor-pointer ${
                       mode === 'synastry'
-                        ? 'bg-amber-400 text-slate-950'
-                        : 'border border-white/15 bg-white/[0.04] text-slate-200'
+                        ? 'border-[#f2d98c] bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                        : 'border-white/15 bg-white/[0.03] text-slate-200 font-medium hover:border-[#f2d98c]/45'
                     }`}
                   >
                     Mode Synastrie
@@ -597,10 +597,10 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
                     type="button"
                     disabled={modesLocked}
                     onClick={() => onModeChange('composite')}
-                    className={`rounded-full px-3.5 py-1.5 text-xs font-semibold disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer ${
+                    className={`h-8 inline-flex items-center justify-center rounded-full border px-3.5 text-xs disabled:opacity-45 disabled:cursor-not-allowed transition-colors cursor-pointer ${
                       mode === 'composite'
-                        ? 'bg-purple-400 text-slate-950'
-                        : 'border border-white/15 bg-white/[0.04] text-slate-200'
+                        ? 'border-[#f2d98c] bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                        : 'border-white/15 bg-white/[0.03] text-slate-200 font-medium hover:border-[#f2d98c]/45'
                     }`}
                   >
                     Mode Composite
@@ -610,7 +610,7 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[11px] text-slate-400 mb-1">Thème A (Base)</label>
+                  <label className="block text-[11px] text-slate-300 mb-1">Thème A (Base)</label>
                   <select
                     value={activeProfileId}
                     onChange={(e) => onSelectProfile(e.target.value)}
@@ -624,7 +624,7 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[11px] text-slate-400 mb-1">Partenaire B</label>
+                  <label className="block text-[11px] text-slate-300 mb-1">Partenaire B</label>
                   <select
                     value={partnerProfileId}
                     onChange={(e) => onPartnerProfileChange(e.target.value)}
@@ -642,9 +642,9 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
 
             {/* Compatibility Progress Ring Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="cosmic-glass-card flex items-center gap-4 rounded-3xl border border-amber-200/25 bg-[#151824]/70 backdrop-blur-xl p-5">
+              <div className="cosmic-glass-card flex items-center gap-4 rounded-3xl border border-white/12 bg-[#0c0f1a]/62 backdrop-blur-xl p-5">
                 <div className="flex-1">
-                  <div className="font-display text-xs uppercase tracking-wider text-amber-200">
+                  <div className="font-serif text-base font-semibold text-[#f3efe6]">
                     Affinité Affective
                   </div>
                   <p className="mt-1 text-[11px] text-slate-300">
@@ -654,9 +654,9 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
                 <CircularCosmicProgress percentage={synMetrics.affection} color="gold" />
               </div>
 
-              <div className="cosmic-glass-card flex items-center gap-4 rounded-3xl border border-amber-200/25 bg-[#151824]/70 backdrop-blur-xl p-5">
+              <div className="cosmic-glass-card flex items-center gap-4 rounded-3xl border border-white/12 bg-[#0c0f1a]/62 backdrop-blur-xl p-5">
                 <div className="flex-1">
-                  <div className="font-display text-xs uppercase tracking-wider text-sky-200">
+                  <div className="font-serif text-base font-semibold text-[#f3efe6]">
                     Dialogue Mental
                   </div>
                   <p className="mt-1 text-[11px] text-slate-300">
@@ -666,9 +666,9 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
                 <CircularCosmicProgress percentage={synMetrics.mind} color="glacier" />
               </div>
 
-              <div className="cosmic-glass-card flex items-center gap-4 rounded-3xl border border-amber-200/25 bg-[#151824]/70 backdrop-blur-xl p-5">
+              <div className="cosmic-glass-card flex items-center gap-4 rounded-3xl border border-white/12 bg-[#0c0f1a]/62 backdrop-blur-xl p-5">
                 <div className="flex-1">
-                  <div className="font-display text-xs uppercase tracking-wider text-purple-200">
+                  <div className="font-serif text-base font-semibold text-[#f3efe6]">
                     Croissance Mutuelle
                   </div>
                   <p className="mt-1 text-[11px] text-slate-300">
@@ -683,10 +683,10 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
 
         {/* Sub-section 3: Planetary Returns (25+ points), Progressions & Solar Arc */}
         {subTab === 'returns' && (
-          <section className="cosmic-glass-panel rounded-3xl border border-amber-200/30 bg-[#151824]/75 backdrop-blur-xl p-6 space-y-5">
+          <section className="cosmic-glass-panel rounded-3xl border border-white/12 bg-[#0c0f1a]/62 backdrop-blur-xl p-6 space-y-5">
             <div className="flex items-center gap-2">
-              <Sun className="h-4 w-4 text-amber-300" />
-              <h2 className="font-display text-sm font-semibold uppercase tracking-widest text-amber-200">
+              <Sun className="h-4 w-4 text-[#f2d98c]" />
+              <h2 className="font-serif text-lg font-semibold text-[#f3efe6]">
                 Révolutions Planétaires (27 Points), Progressions & Arc Solaire
               </h2>
             </div>
@@ -703,10 +703,10 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
                   key={m.id}
                   type="button"
                   onClick={() => onModeChange(m.id)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold cursor-pointer ${
+                  className={`h-8 inline-flex items-center justify-center rounded-full border px-3.5 text-xs transition-colors cursor-pointer ${
                     mode === m.id
-                      ? 'bg-amber-400 text-slate-950'
-                      : 'border border-white/15 bg-white/[0.04] text-slate-200'
+                      ? 'border-[#f2d98c] bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                      : 'border-white/15 bg-white/[0.03] text-slate-200 font-medium hover:border-[#f2d98c]/45'
                   }`}
                 >
                   {m.label}
@@ -757,15 +757,15 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
             </div>
 
             {/* Implantation du lieu de résidence le jour de l’anniversaire */}
-            <div className="rounded-2xl border border-amber-300/25 bg-[#0b0e19]/85 p-4 space-y-3.5">
+            <div className="rounded-2xl border border-white/12 bg-[#0b0e19]/70 p-4 space-y-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <MapPin className="h-4 w-4 text-amber-300 shrink-0" />
+                  <MapPin className="h-4 w-4 text-[#f2d98c] shrink-0" />
                   <div>
-                    <h3 className="font-display text-xs font-semibold uppercase tracking-widest text-amber-200">
+                    <h3 className="font-serif text-base font-semibold text-[#f3efe6]">
                       Implantation du lieu de résidence — Jour de l’anniversaire
                     </h3>
-                    <p className="text-[11px] text-slate-400">
+                    <p className="text-[11px] text-slate-300">
                       Indispensable pour calculer l’Ascendant, le Milieu du Ciel et les Maisons de votre Révolution Solaire {solarReturnYear}.
                     </p>
                   </div>
@@ -871,7 +871,7 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
                           if (e.key === 'Enter') void handleSrCitySearch();
                         }}
                         placeholder="Ex: 06000, Annecy, Tokyo, Montréal..."
-                        className="w-full rounded-xl border border-white/15 bg-white/[0.04] pl-8 pr-3 py-2 text-xs text-white placeholder:text-slate-500 focus:border-amber-300/60 outline-none disabled:opacity-50"
+                        className="w-full rounded-xl border border-white/15 bg-white/[0.04] pl-8 pr-3 py-2 text-xs text-white placeholder:text-slate-400 focus:border-[#f2d98c]/60 outline-none disabled:opacity-50"
                       />
                     </div>
                     {showVoiceSearchButtons && (
@@ -927,37 +927,37 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
               {srManualOpen && (
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 pt-1 border-t border-white/10">
                   <div className="sm:col-span-2">
-                    <label className="block text-[10px] text-slate-400 mb-1">Nom du lieu / Résidence</label>
+                    <label className="block text-[11px] text-slate-300 mb-1">Nom du lieu / Résidence</label>
                     <input
                       type="text"
                       value={srManualName}
                       onChange={(e) => setSrManualName(e.target.value)}
                       placeholder="Ex: Résidence Lyon 6e"
-                      className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs text-white"
+                      className="h-8 w-full rounded-xl border border-white/15 bg-white/[0.04] px-3 text-xs text-white placeholder:text-slate-400"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] text-slate-400 mb-1">Latitude (°)</label>
+                    <label className="block text-[11px] text-slate-300 mb-1">Latitude (°)</label>
                     <input
                       type="text"
                       value={srManualLat}
                       onChange={(e) => setSrManualLat(e.target.value)}
-                      className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3 py-1.5 font-mono-tabular text-xs text-white"
+                      className="h-8 w-full rounded-xl border border-white/15 bg-white/[0.04] px-3 font-mono-tabular text-xs text-white"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] text-slate-400 mb-1">Longitude (°)</label>
+                    <label className="block text-[11px] text-slate-300 mb-1">Longitude (°)</label>
                     <div className="flex items-center gap-1.5">
                       <input
                         type="text"
                         value={srManualLon}
                         onChange={(e) => setSrManualLon(e.target.value)}
-                        className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3 py-1.5 font-mono-tabular text-xs text-white"
+                        className="h-8 w-full rounded-xl border border-white/15 bg-white/[0.04] px-3 font-mono-tabular text-xs text-white"
                       />
                       <button
                         type="button"
                         onClick={handleApplySrManualGps}
-                        className="rounded-xl bg-amber-400 px-3 py-1.5 text-xs font-semibold text-slate-950 hover:bg-amber-300 cursor-pointer shrink-0"
+                        className="h-8 inline-flex items-center justify-center rounded-xl border border-[#f2d98c] bg-[#f2d98c] px-3 text-xs font-semibold text-[#0b0e19] hover:bg-[#f6e3a8] transition-colors cursor-pointer shrink-0"
                       >
                         OK
                       </button>
@@ -969,15 +969,15 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
 
             {/* Instant exact de Révolution Solaire / Planétaire + bouton d'affichage sur la roue */}
             {(mode === 'solarReturn' && solarReturnExactDate ? solarReturnExactDate : planetaryReturnExact?.date) && (
-              <div className="rounded-2xl border border-amber-300/30 bg-[#0b0e19] p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+              <div className="rounded-2xl border border-[#f2d98c]/25 bg-[#0b0e19]/75 p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
                 <div className="flex items-center gap-2">
-                  <Sparkles className="h-4 w-4 text-amber-300 shrink-0" />
+                  <Sparkles className="h-4 w-4 text-[#f2d98c] shrink-0" />
                   <span>
                     {mode === 'solarReturn' ? `Révolution Solaire ${solarReturnYear} à ` : 'Instant calculé du retour : '}
                     {mode === 'solarReturn' && (
-                      <strong className="text-amber-100">{activeSrLocation.name} · </strong>
+                      <strong className="text-[#f3efe6]">{activeSrLocation.name} · </strong>
                     )}
-                    <strong className="font-mono-tabular text-amber-200">
+                    <strong className="font-mono-tabular text-[#f2d98c]">
                       {new Intl.DateTimeFormat('fr-FR', {
                         dateStyle: 'full',
                         timeStyle: 'short',
@@ -991,7 +991,7 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
                 </div>
                 <div className="flex items-center gap-2">
                   {planetaryReturnExact && mode !== 'solarReturn' && (
-                    <span className="font-mono-tabular text-[11px] text-sky-300">
+                    <span className="font-mono-tabular text-[11px] text-sky-200">
                       Écart orbe : {planetaryReturnExact.angularErrorDeg}°
                     </span>
                   )}
@@ -1003,7 +1003,7 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
                       }
                       onOpenWheel();
                     }}
-                    className="rounded-full bg-gradient-to-r from-amber-500/85 to-yellow-400/85 px-3.5 py-1.5 text-[11px] font-semibold text-slate-950 hover:scale-[1.02] transition-all cursor-pointer"
+                    className="h-8 inline-flex items-center justify-center rounded-full border border-[#f2d98c] bg-[#f2d98c] px-3.5 text-[11px] font-semibold text-[#0b0e19] hover:bg-[#f6e3a8] transition-colors cursor-pointer"
                   >
                     Afficher sur la Roue
                   </button>
@@ -1015,7 +1015,7 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
                       }
                       onOpenFullSummary();
                     }}
-                    className="rounded-full border border-amber-300/45 bg-amber-400/15 px-3.5 py-1.5 text-[11px] font-semibold text-amber-100 hover:bg-amber-400/25 transition-all cursor-pointer"
+                    className="h-8 inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.03] px-3.5 text-[11px] font-medium text-slate-100 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer"
                   >
                     Interprétation complète
                   </button>
@@ -1025,11 +1025,11 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
 
             {/* Synthèse croisée Planètes + Maisons + Aspects de la Révolution Solaire */}
             {mode === 'solarReturn' && srSynthesis && (
-              <div className="rounded-2xl border border-amber-300/35 bg-gradient-to-br from-amber-500/[0.06] via-[#0b0e19]/95 to-sky-500/[0.06] p-5 space-y-4">
+              <div className="rounded-2xl border border-[#f2d98c]/25 bg-white/[0.025] p-5 space-y-4">
                 <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/10 pb-3">
                   <div>
-                    <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-amber-300 font-semibold">
-                      <Sparkles className="h-3.5 w-3.5 text-amber-300 shrink-0" />
+                    <div className="flex items-center gap-1.5 font-serif text-base font-semibold text-[#f3efe6]">
+                      <Sparkles className="h-4 w-4 text-[#f2d98c] shrink-0" />
                       <span>{srSynthesis.headline}</span>
                     </div>
                     <div className="text-xs text-sky-200 mt-1">{srSynthesis.subtitle}</div>
@@ -1045,7 +1045,7 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
                             setTimeout(() => setCopiedSrSynth(false), 2200);
                           });
                       }}
-                      className="flex items-center gap-1.5 rounded-full border border-amber-300/35 bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium text-amber-100 hover:border-amber-300/60 hover:bg-amber-400/15 transition-all cursor-pointer"
+                      className="h-8 inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-3 text-[11px] font-medium text-slate-100 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] transition-colors cursor-pointer"
                     >
                       {copiedSrSynth ? (
                         <>
@@ -1054,7 +1054,7 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
                         </>
                       ) : (
                         <>
-                          <Copy className="h-3.5 w-3.5 text-amber-300" />
+                          <Copy className="h-3.5 w-3.5 text-[#f2d98c]" />
                           <span>Copier la synthèse</span>
                         </>
                       )}
@@ -1062,7 +1062,7 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
                     <button
                       type="button"
                       onClick={onOpenFullSummary}
-                      className="rounded-full bg-amber-400/90 px-3.5 py-1.5 text-[11px] font-semibold text-slate-950 hover:bg-amber-300 transition-all cursor-pointer"
+                      className="h-8 inline-flex items-center justify-center rounded-full border border-[#f2d98c] bg-[#f2d98c] px-3.5 text-[11px] font-semibold text-[#0b0e19] hover:bg-[#f6e3a8] transition-colors cursor-pointer"
                     >
                       Détails Planètes / Maisons / Aspects
                     </button>
@@ -1146,11 +1146,11 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
 
         {/* Sub-section 4: Relocated Charts */}
         {subTab === 'relocated' && (
-          <section className="cosmic-glass-panel rounded-3xl border border-amber-200/30 bg-[#151824]/75 backdrop-blur-xl p-6 space-y-4">
+          <section className="cosmic-glass-panel rounded-3xl border border-white/12 bg-[#0c0f1a]/62 backdrop-blur-xl p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <Compass className="h-4 w-4 text-sky-300" />
-                <h2 className="font-display text-sm font-semibold uppercase tracking-widest text-amber-200">
+                <Compass className="h-4 w-4 text-[#f2d98c]" />
+                <h2 className="font-serif text-lg font-semibold text-[#f3efe6]">
                   Thème Relocalisé (Même instant UT · Nouveau Méridien)
                 </h2>
               </div>
@@ -1160,7 +1160,7 @@ export const AuxiliaryChartsView: React.FC<AuxiliaryChartsViewProps> = ({
                   onModeChange('relocated');
                   onOpenWheel();
                 }}
-                className="rounded-full bg-amber-400 px-4 py-1.5 text-xs font-semibold text-slate-950 cursor-pointer"
+                className="h-8 inline-flex items-center justify-center rounded-full border border-[#f2d98c] bg-[#f2d98c] px-4 text-xs font-semibold text-[#0b0e19] hover:bg-[#f6e3a8] transition-colors cursor-pointer"
               >
                 Activer & Voir sur la Roue
               </button>
