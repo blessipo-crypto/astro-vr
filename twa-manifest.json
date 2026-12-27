@@ -19,7 +19,7 @@
     "path": "./android.keystore",
     "alias": "uranie-vr"
   },
-  "appVersionName": "1.0.2",
+  "appVersionName": "1.0.4",
   "appVersionCode": 3,
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",

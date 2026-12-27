@@ -2379,9 +2379,9 @@ export default function App() {
           <button
             type="button"
             onClick={() => setShow3DDock((v) => !v)}
-            className="no-print fixed left-4 top-20 z-20 flex items-center gap-1.5 rounded-full border border-amber-200/30 bg-[#151824]/80 backdrop-blur-xl px-3.5 py-1.5 text-xs font-medium text-amber-100 hover:border-amber-300/60 transition-all cursor-pointer shadow-lg shadow-black/40"
+            className="no-print fixed left-4 top-20 z-20 flex items-center gap-1.5 h-8 rounded-full border border-white/15 bg-[#0c0f1a]/72 backdrop-blur-xl px-3.5 text-xs font-medium text-[#f3efe6] hover:border-[#f2d98c]/60 transition-all cursor-pointer shadow-lg shadow-black/40"
           >
-            <SlidersHorizontal className="h-3.5 w-3.5 text-amber-300" />
+            <SlidersHorizontal className="h-3.5 w-3.5 text-[#f2d98c]" />
             <span>{show3DDock ? 'Masquer Atelier 3D' : 'Atelier 3D / VR'}</span>
           </button>
         </>
@@ -2571,9 +2571,9 @@ export default function App() {
 
       {contextLost && (
         <div className="no-print fixed inset-0 z-40 flex items-center justify-center bg-[#080911]/90 backdrop-blur-xl p-6 text-center">
-          <div className="max-w-md rounded-3xl border border-amber-200/30 bg-[#151824]/80 backdrop-blur-xl p-8 shadow-2xl shadow-black/50">
+          <div className="max-w-md rounded-3xl border border-white/12 bg-[#0c0f1a]/82 backdrop-blur-xl p-8 shadow-2xl shadow-black/50">
             <Sparkles className="mx-auto mb-3 h-6 w-6 text-amber-300/80" />
-            <h2 className="font-display text-2xl font-semibold bg-gradient-to-r from-amber-100 via-amber-200 to-indigo-200 bg-clip-text text-transparent tracking-widest uppercase">
+            <h2 className="font-serif text-2xl font-semibold text-[#f3efe6]">
               Contexte 3D interrompu
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-200">
@@ -2931,10 +2931,10 @@ export default function App() {
       {/* Confirmation dialog before quitting Uranie VR */}
       {quitConfirmOpen && !appExited && (
         <div className="no-print fixed inset-0 z-50 flex items-center justify-center bg-[#07070C]/80 p-4 backdrop-blur-xl">
-          <div className="w-full max-w-md rounded-3xl border border-white/10 bg-[#0d0d16]/90 bg-white/[0.03] backdrop-blur-xl p-7 shadow-2xl shadow-black/50">
+          <div className="w-full max-w-md rounded-3xl border border-white/12 bg-[#0c0f1a]/88 backdrop-blur-xl p-7 shadow-2xl shadow-black/50">
             <div className="flex items-center gap-3">
               <Power className="h-5 w-5 text-amber-300/80 shrink-0" />
-              <h2 className="font-display text-xl font-semibold bg-gradient-to-r from-amber-100 via-amber-200 to-indigo-200 bg-clip-text text-transparent tracking-widest uppercase">
+              <h2 className="font-serif text-xl font-semibold text-[#f3efe6]">
                 Quitter Uranie VR ?
               </h2>
             </div>
@@ -2976,7 +2976,7 @@ export default function App() {
             <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full border border-amber-300/30 bg-white/[0.04] text-amber-300/80">
               <Stars className="h-6 w-6" />
             </div>
-            <h1 className="font-display text-2xl font-semibold bg-gradient-to-r from-amber-100 via-amber-200 to-indigo-200 bg-clip-text text-transparent tracking-widest uppercase">
+            <h1 className="font-serif text-2xl font-semibold text-[#f3efe6]">
               Session Uranie VR terminée
             </h1>
             <p className="mt-2 font-serif italic text-base text-amber-100/80">
@@ -2989,7 +2989,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setAppExited(false)}
-              className="mt-7 inline-flex items-center gap-2 bg-gradient-to-r from-amber-500/80 via-amber-400/80 to-yellow-500/80 text-slate-950 font-semibold tracking-wide rounded-full px-8 py-3.5 text-sm shadow-[0_0_25px_rgba(245,158,11,0.3)] hover:shadow-[0_0_35px_rgba(245,158,11,0.5)] hover:scale-[1.02] transition-all cursor-pointer"
+              className="mt-7 inline-flex h-11 items-center gap-2 bg-[#f2d98c] text-[#0b0e19] font-semibold rounded-full px-8 text-sm hover:bg-[#f7e3a8] transition-all cursor-pointer"
             >
               <RotateCcw className="h-4 w-4" />
               <span>Relancer Uranie VR</span>
