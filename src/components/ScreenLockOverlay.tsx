@@ -67,16 +67,16 @@ export const ScreenLockOverlay: React.FC<ScreenLockOverlayProps> = ({
         <div className="absolute bottom-0 right-1/4 h-[400px] w-[400px] rounded-full bg-indigo-900/20 blur-[120px]" />
       </div>
 
-      <div className="cosmic-glass-panel relative w-full max-w-md rounded-3xl border border-amber-200/30 bg-[#151824]/85 backdrop-blur-xl p-7 shadow-2xl shadow-black/70 space-y-5">
+      <div className="cosmic-glass-panel relative w-full max-w-md rounded-3xl border border-white/12 bg-[#0c0f1a]/82 backdrop-blur-xl p-7 shadow-2xl shadow-black/60 space-y-5">
         <div className="text-center space-y-2">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-amber-300/40 bg-amber-400/10 text-amber-300 shadow-[0_0_24px_rgba(251,191,36,0.2)]">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#f2d98c]/35 bg-[#f2d98c]/10 text-[#f2d98c]">
             <Lock className="h-6 w-6" />
           </div>
-          <div className="flex items-center justify-center gap-1.5 text-[11px] uppercase tracking-widest text-amber-200/80">
-            <Stars className="h-3.5 w-3.5 text-amber-300" />
+          <div className="flex items-center justify-center gap-1.5 text-xs text-slate-300">
+            <Stars className="h-3.5 w-3.5 text-[#f2d98c]" />
             <span>Uranie · Cosmic Insights</span>
           </div>
-          <h2 className="font-display text-xl font-semibold uppercase tracking-widest bg-gradient-to-r from-amber-100 via-amber-200 to-indigo-200 bg-clip-text text-transparent">
+          <h2 className="font-serif text-2xl font-semibold text-[#f3efe6]">
             Logiciel Verrouillé
           </h2>
           <p className="text-xs text-slate-300 leading-relaxed">
@@ -94,13 +94,13 @@ export const ScreenLockOverlay: React.FC<ScreenLockOverlayProps> = ({
               disabled={cooldownSec > 0}
               autoComplete="current-password"
               placeholder="Mot de passe Administrateur…"
-              className="w-full rounded-xl border border-white/15 bg-[#0c101d] pl-4 pr-10 py-3 text-sm text-white focus:border-amber-300/60 disabled:opacity-50 outline-none"
+              className="h-10 w-full rounded-xl border border-white/15 bg-[#0b0e19]/80 pl-4 pr-10 text-sm text-[#f3efe6] placeholder:text-slate-400 focus:border-[#f2d98c]/55 disabled:opacity-50 outline-none"
             />
             <button
               type="button"
               onClick={() => setShowPass((v) => !v)}
               aria-label={showPass ? 'Masquer' : 'Afficher'}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-amber-200 cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-300 hover:text-[#f2d98c] cursor-pointer"
             >
               {showPass ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </button>
@@ -117,7 +117,7 @@ export const ScreenLockOverlay: React.FC<ScreenLockOverlayProps> = ({
           <button
             type="submit"
             disabled={busy || cooldownSec > 0}
-            className="w-full flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-amber-400/90 via-amber-300/90 to-yellow-400/90 px-6 py-3 text-xs font-semibold text-slate-950 shadow-[0_0_24px_rgba(251,191,36,0.3)] hover:scale-[1.01] disabled:opacity-50 transition-all cursor-pointer"
+            className="h-10 w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#f2d98c] bg-[#f2d98c] px-6 text-xs font-semibold text-[#0b0e19] hover:bg-[#f6e3a6] disabled:opacity-50 transition-colors cursor-pointer"
           >
             <Unlock className="h-4 w-4" />
             <span>{busy ? 'Déverrouillage…' : 'Déverrouiller le logiciel'}</span>

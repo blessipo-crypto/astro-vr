@@ -305,14 +305,14 @@ export const SoftwareGuideHelpView: React.FC<{
     <div className="no-print fixed inset-0 z-10 overflow-y-auto cosmic-scroll pt-20 pb-28 px-4 sm:px-6">
       <div className="mx-auto max-w-[1320px] space-y-5">
         {/* Hero Header */}
-        <section className="cosmic-glass-panel rounded-3xl border border-amber-200/30 bg-[#151824]/75 backdrop-blur-xl p-6 shadow-2xl shadow-black/50">
+        <section className="cosmic-glass-panel rounded-3xl border border-white/12 bg-[#0c0f1a]/62 backdrop-blur-xl p-6 shadow-xl shadow-black/35">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="space-y-2 max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-amber-300/35 bg-amber-400/10 px-3 py-1 text-[11px] font-medium text-amber-200">
-                <HelpCircle className="h-3.5 w-3.5 text-amber-300" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-3 py-1 text-[11px] font-medium text-slate-200">
+                <HelpCircle className="h-3.5 w-3.5 text-[#f2d98c]" />
                 <span>Guide Complet &amp; Récapitulatif du Logiciel · Uranie Cosmic Insights</span>
               </div>
-              <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-widest uppercase bg-gradient-to-r from-amber-100 via-amber-200 to-indigo-200 bg-clip-text text-transparent">
+              <h1 className="font-serif text-3xl sm:text-4xl font-semibold tracking-normal text-[#f3efe6]">
                 Toutes les Possibilités d’Uranie
               </h1>
               <p className="text-sm text-slate-300 leading-relaxed">
@@ -326,33 +326,33 @@ export const SoftwareGuideHelpView: React.FC<{
               <button
                 type="button"
                 onClick={actions.onOpenHome}
-                className="flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-slate-200 hover:border-amber-300/40 hover:text-white transition-all cursor-pointer"
+                className="h-8 inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-3.5 text-xs font-medium text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer whitespace-nowrap"
               >
-                <Home className="h-3.5 w-3.5 text-amber-300/80" />
+                <Home className="h-3.5 w-3.5 text-[#f2d98c]" />
                 <span>Accueil</span>
               </button>
               {actions.onOpenTutorial && (
                 <button
                   type="button"
                   onClick={actions.onOpenTutorial}
-                  className="flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-amber-400/15 px-3.5 py-2 text-xs font-semibold text-amber-100 hover:bg-amber-400/25 transition-all cursor-pointer"
+                  className="h-8 inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-3.5 text-xs font-medium text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  <GraduationCap className="h-3.5 w-3.5 text-amber-300" />
+                  <GraduationCap className="h-3.5 w-3.5 text-[#f2d98c]" />
                   <span>Didacticiel pas à pas</span>
                 </button>
               )}
               <button
                 type="button"
                 onClick={actions.onOpenAboutAudio}
-                className="flex items-center gap-1.5 rounded-full border border-indigo-300/35 bg-indigo-500/15 px-4 py-2 text-xs font-semibold text-indigo-100 hover:border-amber-300/40 transition-all cursor-pointer"
+                className="h-8 inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-3.5 text-xs font-medium text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer whitespace-nowrap"
               >
-                <Volume2 className="h-3.5 w-3.5 text-amber-300" />
+                <Volume2 className="h-3.5 w-3.5 text-[#f2d98c]" />
                 <span>Visite guidée audio &amp; Musique</span>
               </button>
               <button
                 type="button"
                 onClick={actions.onOpenQuestGuide}
-                className="flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500/85 via-amber-400/85 to-yellow-500/85 px-4 py-2 text-xs font-semibold text-slate-950 shadow-[0_0_20px_rgba(245,158,11,0.3)] hover:scale-[1.02] transition-all cursor-pointer"
+                className="h-8 inline-flex items-center justify-center gap-1.5 rounded-full border border-[#f2d98c] bg-[#f2d98c] px-4 text-xs font-semibold text-[#0b0e19] hover:bg-[#f6e3a6] transition-colors cursor-pointer whitespace-nowrap"
               >
                 <Glasses className="h-3.5 w-3.5" />
                 <span>Guide Meta Quest 3</span>
@@ -363,19 +363,19 @@ export const SoftwareGuideHelpView: React.FC<{
           {/* Stats Strip */}
           <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
             {[
-              { label: 'Modes de cartes', value: '12', accent: 'text-amber-200' },
+              { label: 'Modes de cartes', value: '12', accent: 'text-[#f2d98c]' },
               { label: 'Systèmes Maisons', value: '33', accent: 'text-sky-200' },
               { label: 'Aspects & Parallèles', value: '21 + 2', accent: 'text-purple-200' },
               { label: 'Étoiles & Astéroïdes', value: '26 700+', accent: 'text-emerald-200' },
-              { label: 'Communes françaises', value: '35 000+', accent: 'text-amber-200' },
+              { label: 'Communes françaises', value: '35 000+', accent: 'text-[#f2d98c]' },
               { label: 'Roues SVG 2D', value: '8 styles', accent: 'text-indigo-200' },
             ].map((stat) => (
               <div
                 key={stat.label}
-                className="rounded-2xl border border-white/10 bg-[#0b0e19]/80 px-3.5 py-2.5 text-center"
+                className="rounded-2xl border border-white/10 bg-[#0b0e19]/65 px-3.5 py-2.5 text-center"
               >
-                <div className={`font-display text-lg font-bold ${stat.accent}`}>{stat.value}</div>
-                <div className="text-[11px] text-slate-400">{stat.label}</div>
+                <div className={`font-serif text-xl font-semibold ${stat.accent}`}>{stat.value}</div>
+                <div className="text-[11px] text-slate-300">{stat.label}</div>
               </div>
             ))}
           </div>
@@ -384,13 +384,13 @@ export const SoftwareGuideHelpView: React.FC<{
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 flex-1 min-w-[240px]">
               <div className="relative flex-1">
-                <Search className="h-4 w-4 text-amber-300/75 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="h-4 w-4 text-[#f2d98c]/80 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Rechercher une possibilité (ex : 33 maisons, Chiron, e-mail, Meta Quest, voix, PDF...)"
-                  className="w-full rounded-xl border border-white/15 bg-white/[0.04] pl-10 pr-4 py-2 text-xs text-white placeholder:text-slate-500 focus:border-amber-300/60 focus:ring-1 focus:ring-amber-300/40 outline-none transition-all"
+                  className="h-9 w-full rounded-xl border border-white/15 bg-white/[0.04] pl-10 pr-4 text-xs text-[#f3efe6] placeholder:text-slate-400 focus:border-[#f2d98c]/55 focus:ring-1 focus:ring-[#f2d98c]/30 outline-none transition-colors"
                 />
               </div>
               <VoiceDictationButton
@@ -416,10 +416,10 @@ export const SoftwareGuideHelpView: React.FC<{
                   key={catId}
                   type="button"
                   onClick={() => setCategory(catId)}
-                  className={`rounded-full px-3 py-1.5 text-[11px] font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                  className={`h-7 inline-flex items-center justify-center rounded-full border px-3 text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                     category === catId
-                      ? 'bg-gradient-to-r from-amber-400/90 via-amber-300/90 to-yellow-400/90 text-slate-950 shadow-[0_0_16px_rgba(251,191,36,0.28)]'
-                      : 'border border-white/10 bg-white/[0.03] text-slate-300 hover:border-amber-300/35 hover:text-white'
+                      ? 'border-[#f2d98c] bg-[#f2d98c] text-[#0b0e19]'
+                      : 'border-white/15 bg-white/[0.03] text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6]'
                   }`}
                 >
                   {label}
@@ -436,15 +436,15 @@ export const SoftwareGuideHelpView: React.FC<{
             return (
               <article
                 key={item.id}
-                className="cosmic-glass-card flex flex-col justify-between gap-4 rounded-3xl border border-amber-200/25 bg-[#151824]/75 backdrop-blur-xl p-5 shadow-2xl shadow-black/50"
+                className="cosmic-glass-card flex flex-col justify-between gap-4 rounded-3xl border border-white/12 bg-[#0c0f1a]/62 backdrop-blur-xl p-5 shadow-xl shadow-black/35"
               >
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-2.5">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-2xl border border-amber-300/35 bg-amber-400/10 text-amber-300 shrink-0">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-2xl border border-[#f2d98c]/30 bg-[#f2d98c]/10 text-[#f2d98c] shrink-0">
                         <Icon className="h-4.5 w-4.5" />
                       </div>
-                      <h2 className="font-display text-sm font-semibold tracking-wide text-amber-100 leading-snug">
+                      <h2 className="font-serif text-base font-semibold text-[#f3efe6] leading-snug">
                         {item.title}
                       </h2>
                     </div>
@@ -458,7 +458,7 @@ export const SoftwareGuideHelpView: React.FC<{
                   <ul className="space-y-1.5 text-[11.5px] text-slate-200 leading-relaxed">
                     {item.highlights.map((bullet) => (
                       <li key={bullet} className="flex items-start gap-2">
-                        <Sparkles className="h-3 w-3 text-amber-300/80 shrink-0 mt-1" />
+                        <Sparkles className="h-3 w-3 text-[#f2d98c]/85 shrink-0 mt-1" />
                         <span>{bullet}</span>
                       </li>
                     ))}
@@ -469,10 +469,10 @@ export const SoftwareGuideHelpView: React.FC<{
                   <button
                     type="button"
                     onClick={() => item.runAction(actions)}
-                    className="flex items-center gap-1.5 rounded-full border border-amber-300/35 bg-amber-400/12 px-4 py-1.5 text-xs font-semibold text-amber-100 hover:bg-amber-400/25 hover:border-amber-300/60 transition-all cursor-pointer"
+                    className="h-8 inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-3.5 text-xs font-medium text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer"
                   >
                     <span>{item.actionLabel}</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    <ArrowRight className="h-3.5 w-3.5 text-[#f2d98c]" />
                   </button>
                 </div>
               </article>
@@ -480,7 +480,7 @@ export const SoftwareGuideHelpView: React.FC<{
           })}
 
           {filtered.length === 0 && (
-            <div className="col-span-full rounded-3xl border border-white/10 bg-[#151824]/75 p-6 text-center text-sm text-slate-300">
+            <div className="col-span-full rounded-3xl border border-white/12 bg-[#0c0f1a]/62 p-6 text-center text-sm text-slate-300">
               Aucune fonction ne correspond à « {query} ». Essayez un autre mot-clé ou cliquez sur « Toutes ».
             </div>
           )}
@@ -488,37 +488,37 @@ export const SoftwareGuideHelpView: React.FC<{
 
         {/* Bottom Reference Row: Shortcuts, Voice Examples & Export Summary */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <section className="cosmic-glass-card rounded-3xl border border-white/10 bg-[#151824]/70 backdrop-blur-xl p-5 space-y-3">
-            <div className="flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-widest text-amber-200">
-              <Keyboard className="h-4 w-4 text-amber-300" />
+          <section className="cosmic-glass-card rounded-3xl border border-white/12 bg-[#0c0f1a]/62 backdrop-blur-xl p-5 space-y-3">
+            <div className="flex items-center gap-2 font-serif text-base font-semibold text-[#f3efe6]">
+              <Keyboard className="h-4 w-4 text-[#f2d98c]" />
               <span>Gestes &amp; Raccourcis</span>
             </div>
             <div className="space-y-2 text-xs">
               {SHORTCUTS.map((sc) => (
                 <div
                   key={sc.key}
-                  className="rounded-2xl border border-white/10 bg-[#0b0e19]/80 px-3 py-2"
+                  className="rounded-2xl border border-white/10 bg-[#0b0e19]/65 px-3 py-2"
                 >
-                  <div className="font-semibold text-amber-100">{sc.key}</div>
+                  <div className="font-semibold text-[#f3efe6]">{sc.key}</div>
                   <div className="text-[11px] text-slate-300 mt-0.5">{sc.desc}</div>
                 </div>
               ))}
             </div>
           </section>
 
-          <section className="cosmic-glass-card rounded-3xl border border-white/10 bg-[#151824]/70 backdrop-blur-xl p-5 space-y-3">
+          <section className="cosmic-glass-card rounded-3xl border border-white/12 bg-[#0c0f1a]/62 backdrop-blur-xl p-5 space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-widest text-sky-200">
+              <div className="flex items-center gap-2 font-serif text-base font-semibold text-[#f3efe6]">
                 <Mic className="h-4 w-4 text-sky-300" />
                 <span>Exemples de Commandes Vocales</span>
               </div>
               <button
                 type="button"
                 onClick={actions.onToggleVoiceMode}
-                className={`rounded-full border px-3 py-1 text-[11px] font-semibold transition-all cursor-pointer ${
+                className={`h-7 inline-flex items-center justify-center rounded-full border px-3 text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                   voiceModeEnabled
                     ? 'border-rose-400/60 bg-rose-500/20 text-rose-100'
-                    : 'border-sky-300/40 bg-sky-500/15 text-sky-100 hover:bg-sky-500/25'
+                    : 'border-white/15 bg-white/[0.03] text-slate-200 hover:border-sky-300/45 hover:bg-white/[0.06] hover:text-[#f3efe6]'
                 }`}
               >
                 {voiceModeEnabled ? 'Couper la voix' : 'Activer la voix'}
@@ -528,7 +528,7 @@ export const SoftwareGuideHelpView: React.FC<{
               {QUICK_VOICES.map((ex) => (
                 <div
                   key={ex}
-                  className="rounded-2xl border border-white/10 bg-[#0b0e19]/80 px-3 py-2 text-slate-200"
+                  className="rounded-2xl border border-white/10 bg-[#0b0e19]/65 px-3 py-2 text-slate-200"
                 >
                   {ex}
                 </div>
@@ -536,8 +536,8 @@ export const SoftwareGuideHelpView: React.FC<{
             </div>
           </section>
 
-          <section className="cosmic-glass-card rounded-3xl border border-white/10 bg-[#151824]/70 backdrop-blur-xl p-5 space-y-3">
-            <div className="flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-widest text-emerald-200">
+          <section className="cosmic-glass-card rounded-3xl border border-white/12 bg-[#0c0f1a]/62 backdrop-blur-xl p-5 space-y-3">
+            <div className="flex items-center gap-2 font-serif text-base font-semibold text-[#f3efe6]">
               <BookOpen className="h-4 w-4 text-emerald-300" />
               <span>Export &amp; Communication</span>
             </div>
@@ -548,31 +548,31 @@ export const SoftwareGuideHelpView: React.FC<{
               <button
                 type="button"
                 onClick={actions.onOpenSharePrint}
-                className="flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-amber-400/15 px-3.5 py-1.5 text-xs font-semibold text-amber-100 hover:bg-amber-400/25 transition-all cursor-pointer"
+                className="h-8 inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-3.5 text-xs font-medium text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer"
               >
-                <FileDown className="h-3.5 w-3.5" />
+                <FileDown className="h-3.5 w-3.5 text-[#f2d98c]" />
                 <span>PDF / Imprimer</span>
               </button>
               <button
                 type="button"
                 onClick={actions.onOpenSharePrint}
-                className="flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3.5 py-1.5 text-xs font-semibold text-emerald-100 hover:bg-emerald-500/25 transition-all cursor-pointer"
+                className="h-8 inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-3.5 text-xs font-medium text-slate-200 hover:border-emerald-300/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer"
               >
-                <MessageCircle className="h-3.5 w-3.5" />
+                <MessageCircle className="h-3.5 w-3.5 text-emerald-300" />
                 <span>WhatsApp</span>
               </button>
               <button
                 type="button"
                 onClick={actions.onOpenSharePrint}
-                className="flex items-center gap-1.5 rounded-full border border-sky-300/40 bg-sky-500/15 px-3.5 py-1.5 text-xs font-semibold text-sky-100 hover:bg-sky-500/25 transition-all cursor-pointer"
+                className="h-8 inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-3.5 text-xs font-medium text-slate-200 hover:border-sky-300/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer"
               >
-                <Mail className="h-3.5 w-3.5" />
+                <Mail className="h-3.5 w-3.5 text-sky-300" />
                 <span>E-mail (Gmail / Outlook)</span>
               </button>
             </div>
-            <div className="pt-1 flex items-center gap-1.5 text-[11px] text-slate-400">
-              <Layers className="h-3.5 w-3.5 text-amber-300/70 shrink-0" />
-              <Stars className="h-3.5 w-3.5 text-indigo-300/70 shrink-0" />
+            <div className="pt-1 flex items-center gap-1.5 text-[11px] text-slate-300">
+              <Layers className="h-3.5 w-3.5 text-[#f2d98c]/80 shrink-0" />
+              <Stars className="h-3.5 w-3.5 text-indigo-300/80 shrink-0" />
               <span>Calculs 100 % locaux dans votre navigateur, y compris hors-ligne.</span>
             </div>
           </section>

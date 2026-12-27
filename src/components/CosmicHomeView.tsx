@@ -313,33 +313,33 @@ export const CosmicHomeView: React.FC<CosmicHomeViewProps> = ({
     <div className="no-print fixed inset-0 z-10 overflow-y-auto cosmic-scroll pt-20 pb-24 px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl space-y-6">
         {/* Hero Cosmic Identity Banner */}
-        <section className="cosmic-glass-panel rounded-3xl border border-amber-200/30 bg-[#151824]/75 backdrop-blur-xl p-6 sm:p-7 shadow-[0_18px_50px_rgba(0,0,0,0.6)] ring-1 ring-amber-300/10">
+        <section className="cosmic-glass-panel rounded-3xl border border-white/12 bg-[#0c0f1a]/62 backdrop-blur-xl p-6 sm:p-7 shadow-[0_14px_38px_rgba(0,0,0,0.48)]">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
             <div className="space-y-2 max-w-2xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-amber-300/30 bg-amber-400/10 px-3 py-1 text-[11px] font-medium text-amber-200">
-                <Sparkles className="h-3.5 w-3.5 text-amber-300" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#f2d98c]/30 bg-white/[0.03] px-3 py-1 text-[11px] font-medium text-[#f2d98c]">
+                <Sparkles className="h-3.5 w-3.5 text-[#f2d98c]/85" />
                 <span>Synthèse Astrale · {houseMeta?.shortName ?? 'Placidus'}</span>
               </div>
-              <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-widest uppercase bg-gradient-to-r from-amber-100 via-amber-200 to-indigo-200 bg-clip-text text-transparent">
+              <h1 className="font-serif text-2xl sm:text-3xl font-semibold tracking-normal text-[#f3efe6]">
                 {draftProfile.name.trim() || 'Observatoire Personnel'}
               </h1>
-              <p className="font-serif italic text-base sm:text-lg text-amber-100/85">
+              <p className="font-serif italic text-base sm:text-lg text-[#f3efe6]/85">
                 {interp.headline}
               </p>
               <p className="text-xs sm:text-sm leading-relaxed text-slate-300">
-                {baseChart.cityName} · Ascendant <span className="text-amber-200 font-semibold">{baseChart.ascSign.symbol} {baseChart.ascSign.name}</span> · Milieu du Ciel <span className="text-sky-200 font-semibold">{baseChart.mcSign.symbol} {baseChart.mcSign.name}</span>
+                {baseChart.cityName} · Ascendant <span className="text-[#f2d98c] font-semibold">{baseChart.ascSign.symbol} {baseChart.ascSign.name}</span> · Milieu du Ciel <span className="text-sky-200 font-semibold">{baseChart.mcSign.symbol} {baseChart.mcSign.name}</span>
               </p>
             </div>
 
             {/* Profile Switcher + Direct Workspace Shortcuts */}
             <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3 shrink-0">
               <div className="flex items-center gap-2">
-                <UserCheck className="h-4 w-4 text-amber-300/80 shrink-0" />
+                <UserCheck className="h-4 w-4 text-[#f2d98c]/85 shrink-0" />
                 <select
                   aria-label="Profil natal actif"
                   value={activeProfileId}
                   onChange={(e) => onSelectProfile(e.target.value)}
-                  className="rounded-xl border border-amber-200/25 bg-[#0c101d] px-3 py-2 text-xs font-medium text-amber-100 focus:border-amber-300/60 outline-none cursor-pointer"
+                  className="h-9 rounded-xl border border-white/15 bg-[#0c101d]/90 px-3 text-xs font-medium text-[#f3efe6] focus:border-[#f2d98c]/60 outline-none cursor-pointer"
                 >
                   {profiles.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -353,7 +353,7 @@ export const CosmicHomeView: React.FC<CosmicHomeViewProps> = ({
                 <button
                   type="button"
                   onClick={onOpenWheel}
-                  className="flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500/90 via-amber-400/90 to-yellow-500/90 px-4 py-2 text-xs font-semibold text-slate-950 shadow-[0_0_24px_rgba(245,158,11,0.35)] hover:scale-[1.02] transition-all cursor-pointer whitespace-nowrap"
+                  className="h-9 inline-flex items-center justify-center gap-1.5 rounded-full border border-[#f2d98c] bg-[#f2d98c] px-4 text-xs font-semibold text-[#0b0e19] hover:bg-[#f6e3a8] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <Orbit className="h-3.5 w-3.5" />
                   <span>Roue & Spacetime</span>
@@ -361,10 +361,10 @@ export const CosmicHomeView: React.FC<CosmicHomeViewProps> = ({
                 <button
                   type="button"
                   onClick={onOpenFullSummary}
-                  className="flex items-center gap-1.5 rounded-full border border-amber-200/30 bg-white/[0.04] px-4 py-2 text-xs font-semibold text-amber-100 hover:border-amber-300/60 transition-all cursor-pointer whitespace-nowrap"
+                  className="h-9 inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-4 text-xs font-medium text-slate-100 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <span>Interprétation Complète</span>
-                  <ArrowRight className="h-3.5 w-3.5 text-amber-300" />
+                  <ArrowRight className="h-3.5 w-3.5 text-[#f2d98c]/85" />
                 </button>
               </div>
             </div>
@@ -389,10 +389,10 @@ export const CosmicHomeView: React.FC<CosmicHomeViewProps> = ({
                       ? 'from-sky-400 to-indigo-400'
                       : 'from-purple-400 to-blue-500';
               return (
-                <div key={el} className="rounded-2xl border border-white/10 bg-white/[0.02] px-3.5 py-2.5">
+                <div key={el} className="rounded-2xl border border-white/10 bg-white/[0.025] px-3.5 py-2.5">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-medium text-slate-200">{el}</span>
-                    <span className="font-mono-tabular font-semibold text-amber-200">{pct}%</span>
+                    <span className="font-mono-tabular font-semibold text-[#f2d98c]">{pct}%</span>
                   </div>
                   <div className="mt-1.5 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
                     <div
@@ -415,30 +415,30 @@ export const CosmicHomeView: React.FC<CosmicHomeViewProps> = ({
         {/* 30-Day Major Planetary Transits Notifications Feed */}
         <section
           aria-label="Notifications des transits planétaires des 30 prochains jours"
-          className="cosmic-glass-panel rounded-3xl border border-amber-200/30 bg-[#151824]/75 backdrop-blur-xl p-5 sm:p-6 shadow-[0_18px_50px_rgba(0,0,0,0.55)] ring-1 ring-amber-300/10"
+          className="cosmic-glass-panel rounded-3xl border border-white/12 bg-[#0c0f1a]/62 backdrop-blur-xl p-5 sm:p-6 shadow-[0_14px_38px_rgba(0,0,0,0.48)]"
         >
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-white/10 pb-4">
             <div className="flex items-start gap-3">
-              <div className="relative flex h-10 w-10 items-center justify-center rounded-2xl border border-amber-300/40 bg-amber-400/12 text-amber-300 shrink-0">
+              <div className="relative flex h-10 w-10 items-center justify-center rounded-2xl border border-[#f2d98c]/30 bg-[#f2d98c]/[0.07] text-[#f2d98c] shrink-0">
                 <Bell className="h-5 w-5" />
                 {unreadCount > 0 && (
-                  <span className="absolute -top-1.5 -right-1.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-gradient-to-r from-amber-400 to-rose-400 px-1 font-mono-tabular text-[10px] font-bold text-slate-950 shadow-[0_0_12px_rgba(251,191,36,0.6)]">
+                  <span className="absolute -top-1.5 -right-1.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#f2d98c] px-1 font-mono-tabular text-[10px] font-bold text-[#0b0e19]">
                     {unreadCount}
                   </span>
                 )}
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="font-display text-sm sm:text-base font-semibold tracking-widest uppercase bg-gradient-to-r from-amber-100 via-amber-200 to-indigo-200 bg-clip-text text-transparent">
+                  <h2 className="font-serif text-lg sm:text-xl font-semibold text-[#f3efe6]">
                     Alertes Transits · 30 Prochains Jours
                   </h2>
-                  <span className="rounded-full border border-indigo-300/30 bg-indigo-500/15 px-2.5 py-0.5 text-[10px] font-medium text-indigo-200">
+                  <span className="rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-0.5 text-[11px] font-medium text-slate-200">
                     {upcomingNotifications.length} événement{upcomingNotifications.length > 1 ? 's' : ''} détecté{upcomingNotifications.length > 1 ? 's' : ''}
                   </span>
                 </div>
                 <p className="text-xs text-slate-300 mt-0.5">
                   Entrées dans vos maisons natales (ex. Saturne en Maison VII), aspects exacts, changements de signes et stations pour{' '}
-                  <span className="text-amber-200 font-medium">{draftProfile.name.trim() || 'ce thème natal'}</span>.
+                  <span className="text-[#f2d98c] font-medium">{draftProfile.name.trim() || 'ce thème natal'}</span>.
                 </p>
               </div>
             </div>
@@ -447,7 +447,7 @@ export const CosmicHomeView: React.FC<CosmicHomeViewProps> = ({
               <button
                 type="button"
                 onClick={markAllRead}
-                className="flex items-center gap-1.5 self-start md:self-auto rounded-full border border-white/15 bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium text-slate-200 hover:border-amber-300/45 hover:text-amber-100 transition-all cursor-pointer whitespace-nowrap shrink-0"
+                className="h-8 inline-flex items-center justify-center gap-1.5 self-start md:self-auto rounded-full border border-white/15 bg-white/[0.03] px-3 text-[11px] font-medium text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 <CheckCheck className="h-3.5 w-3.5 text-emerald-300" />
                 <span>Tout marquer lu</span>
@@ -471,10 +471,10 @@ export const CosmicHomeView: React.FC<CosmicHomeViewProps> = ({
                 key={fKey}
                 type="button"
                 onClick={() => setNotifFilter(fKey)}
-                className={`rounded-full px-3 py-1 text-[11px] font-medium transition-all cursor-pointer whitespace-nowrap ${
+                className={`h-7 inline-flex items-center justify-center rounded-full border px-3 text-[11px] transition-colors cursor-pointer whitespace-nowrap ${
                   notifFilter === fKey
-                    ? 'bg-gradient-to-r from-amber-400/90 via-amber-300/90 to-yellow-400/90 text-slate-950 font-semibold shadow-[0_0_14px_rgba(251,191,36,0.28)]'
-                    : 'border border-white/10 bg-white/[0.03] text-slate-300 hover:border-amber-300/35 hover:text-white'
+                    ? 'border-[#f2d98c] bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                    : 'border-white/12 bg-white/[0.03] text-slate-200 font-medium hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6]'
                 }`}
               >
                 {fLabel}
@@ -488,9 +488,9 @@ export const CosmicHomeView: React.FC<CosmicHomeViewProps> = ({
               const isRead = readSet.has(notif.id);
               const priorityBadge =
                 notif.priority === 'major'
-                  ? 'border-amber-300/45 bg-amber-400/15 text-amber-200'
+                  ? 'border-[#f2d98c]/40 bg-[#f2d98c]/12 text-[#f2d98c]'
                   : notif.priority === 'notable'
-                    ? 'border-sky-300/40 bg-sky-400/15 text-sky-200'
+                    ? 'border-sky-300/35 bg-sky-400/12 text-sky-200'
                     : 'border-purple-300/35 bg-purple-400/10 text-purple-200';
               const priorityLabel =
                 notif.priority === 'major'
@@ -504,18 +504,18 @@ export const CosmicHomeView: React.FC<CosmicHomeViewProps> = ({
                   key={notif.id}
                   className={`cosmic-glass-card flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border p-3.5 ${
                     isRead
-                      ? 'border-white/10 bg-white/[0.02] opacity-75'
+                      ? 'border-white/10 bg-white/[0.02] opacity-85'
                       : notif.priority === 'major'
-                        ? 'border-amber-300/40 bg-amber-500/[0.06] shadow-[0_0_24px_rgba(251,191,36,0.08)]'
-                        : 'border-white/15 bg-white/[0.035]'
+                        ? 'border-[#f2d98c]/35 bg-[#f2d98c]/[0.04]'
+                        : 'border-white/12 bg-white/[0.03]'
                   }`}
                 >
                   <div className="flex items-start gap-3 min-w-0">
                     <div
                       className={`flex h-10 w-10 items-center justify-center rounded-2xl border text-lg font-semibold shrink-0 ${
                         notif.priority === 'major'
-                          ? 'border-amber-300/50 bg-amber-400/15 text-amber-200'
-                          : 'border-sky-300/35 bg-sky-500/10 text-sky-200'
+                          ? 'border-[#f2d98c]/40 bg-[#f2d98c]/10 text-[#f2d98c]'
+                          : 'border-sky-300/30 bg-sky-500/10 text-sky-200'
                       }`}
                       style={{ fontFamily: 'var(--font-glyph)', fontVariantEmoji: 'text' }}
                     >
@@ -526,22 +526,22 @@ export const CosmicHomeView: React.FC<CosmicHomeViewProps> = ({
                       <div className="flex flex-wrap items-center gap-1.5">
                         {!isRead && (
                           <span
-                            className="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.9)]"
+                            className="h-2 w-2 rounded-full bg-[#f2d98c]"
                             aria-label="Non lu"
                           />
                         )}
-                        <span className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${priorityBadge}`}>
+                        <span className={`rounded-full border px-2 py-0.5 text-[10.5px] font-semibold ${priorityBadge}`}>
                           {priorityLabel}
                         </span>
-                        <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-[#0b0e19]/80 px-2 py-0.5 font-mono-tabular text-[10px] text-sky-200">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-white/12 bg-[#0b0e19]/75 px-2 py-0.5 font-mono-tabular text-[10.5px] text-sky-200">
                           <CalendarClock className="h-2.5 w-2.5 text-sky-300" />
                           <span>{formatCountdownFr(notif.daysFromNow)} · {fmtNotifDate(notif.date)}</span>
                         </span>
                       </div>
 
-                      <h3 className="text-xs sm:text-sm font-semibold text-amber-100">
+                      <h3 className="text-xs sm:text-sm font-semibold text-[#f3efe6]">
                         {notif.title}{' '}
-                        <span className="font-normal text-indigo-200/90">— {notif.subtitle}</span>
+                        <span className="font-normal text-slate-300">— {notif.subtitle}</span>
                       </h3>
                       <p className="text-[11.5px] text-slate-300 leading-relaxed">
                         {notif.description}
@@ -555,9 +555,9 @@ export const CosmicHomeView: React.FC<CosmicHomeViewProps> = ({
                         type="button"
                         onClick={() => onInspectTransitDate(notif.date)}
                         title="Positionner la Roue SVG sur cet instant exact"
-                        className="flex items-center gap-1 rounded-full border border-amber-300/40 bg-amber-400/15 px-3 py-1.5 text-[11px] font-semibold text-amber-100 hover:bg-amber-400/25 transition-all cursor-pointer whitespace-nowrap"
+                        className="h-7 inline-flex items-center justify-center gap-1 rounded-full border border-white/15 bg-white/[0.04] px-3 text-[11px] font-medium text-slate-100 hover:border-[#f2d98c]/50 hover:bg-white/[0.07] hover:text-[#f3efe6] transition-colors cursor-pointer whitespace-nowrap"
                       >
-                        <Orbit className="h-3 w-3 text-amber-300" />
+                        <Orbit className="h-3 w-3 text-[#f2d98c]" />
                         <span>Voir sur la roue</span>
                       </button>
                     )}
@@ -565,10 +565,10 @@ export const CosmicHomeView: React.FC<CosmicHomeViewProps> = ({
                       type="button"
                       onClick={() => toggleReadNotif(notif.id)}
                       title={isRead ? 'Marquer comme non lu' : 'Marquer comme lu'}
-                      className={`rounded-full border p-1.5 transition-all cursor-pointer ${
+                      className={`h-7 w-7 inline-flex items-center justify-center rounded-full border transition-colors cursor-pointer ${
                         isRead
                           ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-200'
-                          : 'border-white/15 bg-white/[0.04] text-slate-300 hover:border-amber-300/40 hover:text-white'
+                          : 'border-white/15 bg-white/[0.04] text-slate-200 hover:border-[#f2d98c]/45 hover:text-[#f3efe6]'
                       }`}
                     >
                       <Check className="h-3.5 w-3.5" />
@@ -579,7 +579,7 @@ export const CosmicHomeView: React.FC<CosmicHomeViewProps> = ({
             })}
 
             {filteredNotifications.length === 0 && (
-              <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 text-center text-xs text-slate-400">
+              <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-4 text-center text-xs text-slate-300">
                 Aucun transit correspondant à ce filtre sur les 30 prochains jours.
               </div>
             )}
@@ -590,7 +590,7 @@ export const CosmicHomeView: React.FC<CosmicHomeViewProps> = ({
               <button
                 type="button"
                 onClick={() => setShowAllNotifs((v) => !v)}
-                className="rounded-full border border-amber-200/25 bg-white/[0.04] px-4 py-1.5 text-xs font-medium text-amber-200 hover:border-amber-300/50 hover:text-white transition-all cursor-pointer"
+                className="h-8 inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.03] px-4 text-xs font-medium text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer"
               >
                 {showAllNotifs
                   ? 'Réduire la liste'
@@ -607,17 +607,17 @@ export const CosmicHomeView: React.FC<CosmicHomeViewProps> = ({
             return (
               <article
                 key={card.id}
-                className="cosmic-glass-card group flex items-center gap-4 rounded-3xl border border-amber-200/30 bg-[#151824]/70 backdrop-blur-xl p-5 shadow-2xl shadow-black/50 ring-1 ring-white/[0.04]"
+                className="cosmic-glass-card group flex items-center gap-4 rounded-3xl border border-white/12 bg-[#0c0f1a]/62 backdrop-blur-xl p-5 shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
               >
                 <div className={`flex h-12 w-12 items-center justify-center rounded-2xl border shrink-0 ${card.iconBg}`}>
                   <Icon className="h-5 w-5" />
                 </div>
 
                 <div className="min-w-0 flex-1 space-y-1">
-                  <div className="font-mono-tabular text-[11px] font-medium text-amber-200/90 truncate">
+                  <div className="font-mono-tabular text-[11px] font-medium text-[#f2d98c]/90 truncate">
                     {card.tag}
                   </div>
-                  <h2 className="font-display text-sm font-semibold tracking-wider text-amber-100 uppercase">
+                  <h2 className="font-serif text-base font-semibold text-[#f3efe6]">
                     {card.title}
                   </h2>
                   <p className="text-xs leading-relaxed text-slate-300 line-clamp-3">
@@ -636,9 +636,9 @@ export const CosmicHomeView: React.FC<CosmicHomeViewProps> = ({
           <button
             type="button"
             onClick={onOpenDataSheet}
-            className="cosmic-glass-card text-left rounded-3xl border border-amber-200/25 bg-[#151824]/70 backdrop-blur-xl p-5 cursor-pointer"
+            className="cosmic-glass-card text-left rounded-3xl border border-white/12 bg-[#0c0f1a]/62 backdrop-blur-xl p-5 cursor-pointer"
           >
-            <div className="font-display text-sm font-semibold text-amber-200 uppercase tracking-wider">
+            <div className="font-serif text-base font-semibold text-[#f3efe6]">
               Catalogue Céleste & DataSheet
             </div>
             <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
@@ -649,9 +649,9 @@ export const CosmicHomeView: React.FC<CosmicHomeViewProps> = ({
           <button
             type="button"
             onClick={onOpenAuxiliary}
-            className="cosmic-glass-card text-left rounded-3xl border border-amber-200/25 bg-[#151824]/70 backdrop-blur-xl p-5 cursor-pointer"
+            className="cosmic-glass-card text-left rounded-3xl border border-white/12 bg-[#0c0f1a]/62 backdrop-blur-xl p-5 cursor-pointer"
           >
-            <div className="font-display text-sm font-semibold text-purple-200 uppercase tracking-wider">
+            <div className="font-serif text-base font-semibold text-[#f3efe6]">
               Synastrie, Progressions & Profils
             </div>
             <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
@@ -662,9 +662,9 @@ export const CosmicHomeView: React.FC<CosmicHomeViewProps> = ({
           <button
             type="button"
             onClick={onOpenConfig}
-            className="cosmic-glass-card text-left rounded-3xl border border-amber-200/25 bg-[#151824]/70 backdrop-blur-xl p-5 cursor-pointer"
+            className="cosmic-glass-card text-left rounded-3xl border border-white/12 bg-[#0c0f1a]/62 backdrop-blur-xl p-5 cursor-pointer"
           >
-            <div className="font-display text-sm font-semibold text-sky-200 uppercase tracking-wider">
+            <div className="font-serif text-base font-semibold text-[#f3efe6]">
               33 Maisons · 21 Aspects · Déclinaisons
             </div>
             <p className="mt-1.5 text-xs leading-relaxed text-slate-300">

@@ -1779,374 +1779,375 @@ export const Chart2DCanvas: React.FC<Chart2DCanvasProps> = ({
       <Sky2DBackdrop skyAnimations={skyAnimations} />
 
       {/* 2D Wheel Selector Bar (PC Study Mode) */}
-      <div className="wheel-toolbar relative z-10 mx-auto w-full max-w-5xl px-4 pt-1 pb-1.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[11px] font-medium text-amber-200/85 mr-1 flex items-center gap-1">
-            <Compass className="w-3.5 h-3.5 text-amber-300/80" />
-            <span>Roue 2D :</span>
-          </span>
-          {WHEEL_2D_STYLES.map((st) => {
-            const active = wheel2DStyle === st.id;
-            return (
-              <button
-                key={st.id}
-                type="button"
-                title={st.description}
-                onClick={() => onWheel2DStyleChange(st.id)}
-                className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-all duration-300 cursor-pointer whitespace-nowrap shrink-0 ${
-                  active
-                    ? 'border-amber-300/50 bg-amber-400/15 text-amber-100 shadow-[0_0_14px_rgba(245,158,11,0.2)]'
-                    : 'border-white/10 bg-white/[0.03] text-slate-300 hover:border-amber-300/30 hover:text-white'
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className="h-3 w-3 rounded-full border shrink-0"
-                  style={{
-                    backgroundColor: st.swatchPrimary,
-                    borderColor: st.swatchAccent,
-                  }}
-                />
-                <span>{st.shortLabel}</span>
-              </button>
-            );
-          })}
-        </div>
+      <div className="relative z-20 mx-auto w-full max-w-5xl px-4 pt-1 pb-1.5">
+        <div className="wheel-toolbar flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="inline-flex h-7 items-center gap-1 text-[11px] font-medium text-slate-300 mr-1">
+              <Compass className="w-3.5 h-3.5 text-[#f2d98c]/85" />
+              <span>Roue 2D :</span>
+            </span>
+            {WHEEL_2D_STYLES.map((st) => {
+              const active = wheel2DStyle === st.id;
+              return (
+                <button
+                  key={st.id}
+                  type="button"
+                  title={st.description}
+                  onClick={() => onWheel2DStyleChange(st.id)}
+                  className={`flex items-center gap-1.5 rounded-full border px-2.5 text-[11px] font-medium transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
+                    active
+                      ? 'border-[#f2d98c]/65 bg-[#f2d98c]/15 text-[#f3efe6]'
+                      : 'border-white/12 bg-white/[0.03] text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6]'
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="h-3 w-3 rounded-full border shrink-0"
+                    style={{
+                      backgroundColor: st.swatchPrimary,
+                      borderColor: st.swatchAccent,
+                    }}
+                  />
+                  <span>{st.shortLabel}</span>
+                </button>
+              );
+            })}
+          </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
-          <select
-            aria-label="Orientation de la roue 2D"
-            value={wheel2DOrientation}
-            onChange={(e) => onWheel2DOrientationChange(e.target.value as Wheel2DOrientation)}
-            className="rounded-xl border border-white/15 bg-white/[0.04] px-2.5 py-1 text-[11px] text-white cursor-pointer focus:border-amber-300/60 focus:ring-1 focus:ring-amber-300/40 outline-none transition-all"
-          >
-            <option value="ascendant">ASC à gauche (Classique)</option>
-            <option value="aries0">0° Bélier à gauche (Naturel)</option>
-            <option value="mcTop">MC en haut (Méridien)</option>
-          </select>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <select
+              aria-label="Orientation de la roue 2D"
+              value={wheel2DOrientation}
+              onChange={(e) => onWheel2DOrientationChange(e.target.value as Wheel2DOrientation)}
+              className="rounded-full border border-white/15 bg-[#0c0f1a]/75 px-2.5 text-[11px] text-slate-100 cursor-pointer focus:border-[#f2d98c]/60 outline-none transition-colors"
+            >
+              <option value="ascendant">ASC à gauche (Classique)</option>
+              <option value="aries0">0° Bélier à gauche (Naturel)</option>
+              <option value="mcTop">MC en haut (Méridien)</option>
+            </select>
 
-          <select
-            aria-label="Style des glyphes"
-            value={signStyle}
-            onChange={(e) => onSignStyleChange(e.target.value as ZodiacSignStyle)}
-            className="rounded-xl border border-white/15 bg-white/[0.04] px-2.5 py-1 text-[11px] text-amber-200 cursor-pointer focus:border-amber-300/60 focus:ring-1 focus:ring-amber-300/40 outline-none transition-all"
-          >
-            {ZODIAC_SIGN_STYLES.map((s) => (
-              <option key={s.id} value={s.id}>
-                Signes : {s.shortLabel}
-              </option>
-            ))}
-          </select>
+            <select
+              aria-label="Style des glyphes"
+              value={signStyle}
+              onChange={(e) => onSignStyleChange(e.target.value as ZodiacSignStyle)}
+              className="rounded-full border border-white/15 bg-[#0c0f1a]/75 px-2.5 text-[11px] text-[#f2d98c] cursor-pointer focus:border-[#f2d98c]/60 outline-none transition-colors"
+            >
+              {ZODIAC_SIGN_STYLES.map((s) => (
+                <option key={s.id} value={s.id}>
+                  Signes : {s.shortLabel}
+                </option>
+              ))}
+            </select>
 
-          <button
-            type="button"
-            onClick={() => {
-              if (onDignityConfigChange) {
-                onDignityConfigChange({ showDecans: !showDecanRing });
-              } else {
-                setLocalDecans((v) => !v);
-              }
-            }}
-            className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-all duration-300 cursor-pointer whitespace-nowrap shrink-0 ${
-              showDecanRing
-                ? 'border-amber-300/45 bg-amber-400/15 text-amber-100'
-                : 'border-white/15 bg-white/[0.04] text-slate-300 hover:border-amber-300/30 hover:text-white'
-            }`}
-          >
-            Décans
-          </button>
-
-          {onDignityConfigChange && (
-            <>
-              <button
-                type="button"
-                onClick={() => onDignityConfigChange({ showTerms: !showTermsRing })}
-                className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-all duration-300 cursor-pointer whitespace-nowrap shrink-0 ${
-                  showTermsRing
-                    ? 'border-purple-300/45 bg-purple-400/15 text-purple-100'
-                    : 'border-white/15 bg-white/[0.04] text-slate-300 hover:border-amber-300/30 hover:text-white'
-                }`}
-              >
-                Termes
-              </button>
-              <button
-                type="button"
-                onClick={() => onDignityConfigChange({ showDodecatemoria: !showDodecaRing })}
-                className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-all duration-300 cursor-pointer whitespace-nowrap shrink-0 ${
-                  showDodecaRing
-                    ? 'border-sky-300/45 bg-sky-400/15 text-sky-100'
-                    : 'border-white/15 bg-white/[0.04] text-slate-300 hover:border-amber-300/30 hover:text-white'
-                }`}
-              >
-                Dodéca.
-              </button>
-            </>
-          )}
-
-          <button
-            type="button"
-            onClick={() => setShowDegreesOnWheel((v) => !v)}
-            className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-all duration-300 cursor-pointer whitespace-nowrap shrink-0 ${
-              showDegreesOnWheel
-                ? 'border-sky-300/45 bg-sky-400/15 text-sky-200'
-                : 'border-white/15 bg-white/[0.04] text-slate-300 hover:border-amber-300/30 hover:text-white'
-            }`}
-          >
-            Degrés
-          </button>
-
-          {highlightedAspectId && (
             <button
               type="button"
-              onClick={() => onHighlightAspect(null)}
-              title="Réinitialiser la mise en évidence d’aspect"
-              className="flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-1 text-[11px] text-slate-300 hover:border-amber-300/30 hover:text-white transition-all cursor-pointer"
+              onClick={() => {
+                if (onDignityConfigChange) {
+                  onDignityConfigChange({ showDecans: !showDecanRing });
+                } else {
+                  setLocalDecans((v) => !v);
+                }
+              }}
+              className={`rounded-full border px-2.5 text-[11px] font-medium transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
+                showDecanRing
+                  ? 'border-[#f2d98c]/55 bg-[#f2d98c]/15 text-[#f3efe6]'
+                  : 'border-white/15 bg-white/[0.03] text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6]'
+              }`}
             >
-              <RotateCcw className="w-3 h-3 text-amber-300/80" />
-              <span>Aspects</span>
+              Décans
             </button>
-          )}
 
-          {solarReturnPanel && (
-            <div className="relative">
+            {onDignityConfigChange && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => onDignityConfigChange({ showTerms: !showTermsRing })}
+                  className={`rounded-full border px-2.5 text-[11px] font-medium transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
+                    showTermsRing
+                      ? 'border-purple-300/50 bg-purple-400/15 text-purple-100'
+                      : 'border-white/15 bg-white/[0.03] text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6]'
+                  }`}
+                >
+                  Termes
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onDignityConfigChange({ showDodecatemoria: !showDodecaRing })}
+                  className={`rounded-full border px-2.5 text-[11px] font-medium transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
+                    showDodecaRing
+                      ? 'border-sky-300/50 bg-sky-400/15 text-sky-100'
+                      : 'border-white/15 bg-white/[0.03] text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6]'
+                  }`}
+                >
+                  Dodéca.
+                </button>
+              </>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setShowDegreesOnWheel((v) => !v)}
+              className={`rounded-full border px-2.5 text-[11px] font-medium transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
+                showDegreesOnWheel
+                  ? 'border-[#f2d98c]/50 bg-[#f2d98c]/12 text-[#f3efe6]'
+                  : 'border-white/15 bg-white/[0.03] text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6]'
+              }`}
+            >
+              Degrés
+            </button>
+
+            {highlightedAspectId && (
+              <button
+                type="button"
+                onClick={() => onHighlightAspect(null)}
+                title="Réinitialiser la mise en évidence d’aspect"
+                className="flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.03] px-2.5 text-[11px] text-slate-200 hover:border-[#f2d98c]/45 hover:text-[#f3efe6] transition-colors cursor-pointer"
+              >
+                <RotateCcw className="w-3 h-3 text-[#f2d98c]/85" />
+                <span>Aspects</span>
+              </button>
+            )}
+
+            {solarReturnPanel && (
               <button
                 type="button"
                 onClick={() => setSrPopoverOpen((v) => !v)}
                 title="Implanter le lieu de résidence le jour de l’anniversaire pour la Révolution Solaire"
-                className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-all duration-300 cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`flex items-center gap-1.5 rounded-full border px-2.5 text-[11px] font-medium transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
                   srPopoverOpen
-                    ? 'border-amber-300/70 bg-amber-400/20 text-amber-100 shadow-[0_0_16px_rgba(245,158,11,0.3)]'
-                    : 'border-amber-300/35 bg-amber-400/10 text-amber-200 hover:border-amber-300/60 hover:text-amber-100'
+                    ? 'border-[#f2d98c]/65 bg-[#f2d98c]/18 text-[#f3efe6]'
+                    : 'border-[#f2d98c]/35 bg-white/[0.03] text-[#f2d98c] hover:border-[#f2d98c]/60 hover:text-[#f3efe6]'
                 }`}
               >
-                <MapPin className="w-3 h-3 text-amber-300 shrink-0" />
+                <MapPin className="w-3 h-3 text-[#f2d98c] shrink-0" />
                 <span className="max-w-[140px] truncate">
                   RS {solarReturnPanel.year} · {solarReturnPanel.locationName.split(' (')[0]}
                 </span>
               </button>
+            )}
 
-              {srPopoverOpen && (
-                <div className="absolute right-0 top-9 z-40 w-[min(92vw,370px)] rounded-3xl border border-amber-200/35 bg-[#0c0e18]/95 backdrop-blur-2xl p-4 text-xs text-slate-200 shadow-2xl shadow-black/75 space-y-3">
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <div className="text-[10px] uppercase tracking-[0.2em] text-amber-300 font-semibold flex items-center gap-1.5">
-                        <MapPin className="w-3 h-3" />
-                        <span>Résidence anniversaire (RS)</span>
-                      </div>
-                      <p className="mt-0.5 text-[11px] text-slate-400 leading-snug">
-                        Recalcule immédiatement l’Ascendant, le MC et les 12 Maisons de votre Révolution Solaire.
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setSrPopoverOpen(false)}
-                      aria-label="Fermer le sélecteur de résidence anniversaire"
-                      className="rounded-full border border-white/10 bg-white/[0.04] p-1 text-slate-400 hover:text-white cursor-pointer"
-                    >
-                      <X className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
+            <button
+              type="button"
+              onClick={onSwitchTo3D}
+              className="flex items-center gap-1.5 rounded-full border border-[#f2d98c] bg-[#f2d98c] px-3.5 text-[11px] font-semibold text-[#0b0e19] hover:bg-[#f6e3a8] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            >
+              <Box className="w-3.5 h-3.5" />
+              <span>Vue 3D / VR</span>
+            </button>
+          </div>
+        </div>
 
-                  <div className="rounded-2xl border border-amber-300/25 bg-amber-400/[0.06] px-3 py-2 flex items-center justify-between gap-2">
-                    <div className="min-w-0">
-                      <div className="text-[10px] uppercase tracking-wider text-amber-300/90">
-                        Lieu implanté
-                      </div>
-                      <div className="font-semibold text-amber-100 truncate">
-                        {solarReturnPanel.locationName}
-                      </div>
-                      <div className="font-mono-tabular text-[10px] text-slate-400">
-                        {solarReturnPanel.latitude.toFixed(3)}°, {solarReturnPanel.longitude.toFixed(3)}°
-                        {solarReturnPanel.exactDate && (
-                          <>
-                            {' · '}
-                            {new Intl.DateTimeFormat('fr-FR', {
-                              day: '2-digit',
-                              month: 'short',
-                              hour: '2-digit',
-                              minute: '2-digit',
-                            }).format(solarReturnPanel.exactDate)}
-                          </>
-                        )}
-                      </div>
-                    </div>
-                    {outerChart && (
-                      <div className="text-right shrink-0">
-                        <div className="text-[10px] uppercase text-sky-300">ASC RS</div>
-                        <div className="font-semibold text-sky-100">
-                          {outerChart.ascSign.symbol} {outerChart.ascSign.name}
-                        </div>
-                      </div>
-                    )}
-                  </div>
+        {/* Popover Résidence RS (hors .wheel-toolbar pour préserver les hauteurs internes) */}
+        {solarReturnPanel && srPopoverOpen && (
+          <div className="absolute right-4 top-full mt-1.5 z-40 w-[min(92vw,370px)] rounded-3xl border border-white/12 bg-[#0c0f1a]/88 backdrop-blur-2xl p-4 text-xs text-slate-200 shadow-[0_18px_48px_rgba(0,0,0,0.65)] space-y-3">
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <div className="font-serif text-sm font-semibold text-[#f3efe6] flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-[#f2d98c]" />
+                  <span>Résidence anniversaire (RS)</span>
+                </div>
+                <p className="mt-0.5 text-[11px] text-slate-300 leading-snug">
+                  Recalcule immédiatement l’Ascendant, le MC et les 12 Maisons de votre Révolution Solaire.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSrPopoverOpen(false)}
+                aria-label="Fermer le sélecteur de résidence anniversaire"
+                className="h-7 w-7 inline-flex items-center justify-center rounded-full border border-white/12 bg-white/[0.04] text-slate-300 hover:border-[#f2d98c]/45 hover:text-[#f3efe6] cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
 
-                  <div className="grid grid-cols-12 gap-2 items-end">
-                    <div className="col-span-4">
-                      <label className="block text-[10px] text-slate-400 mb-1">Année RS</label>
-                      <input
-                        type="number"
-                        min={1900}
-                        max={2150}
-                        value={solarReturnPanel.year}
-                        onChange={(e) => {
-                          const v = Number(e.target.value);
-                          if (Number.isFinite(v) && v >= 1900 && v <= 2150) {
-                            solarReturnPanel.onYearChange(v);
-                          }
-                        }}
-                        className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-2.5 py-1.5 font-mono-tabular text-xs text-amber-200 focus:border-amber-300/60 outline-none"
-                      />
-                    </div>
-                    <div className="col-span-8">
-                      <label className="block text-[10px] text-slate-400 mb-1">Villes prédéfinies</label>
-                      <select
-                        value={solarReturnPanel.customLoc ? '__custom__' : solarReturnPanel.cityId}
-                        onChange={(e) => {
-                          if (e.target.value === '__custom__') return;
-                          solarReturnPanel.onCustomLocChange(null);
-                          solarReturnPanel.onCityChange(e.target.value);
-                        }}
-                        className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-2.5 py-1.5 text-xs text-white focus:border-amber-300/60 outline-none cursor-pointer"
-                      >
-                        {solarReturnPanel.customLoc && (
-                          <option value="__custom__">{solarReturnPanel.customLoc.name}</option>
-                        )}
-                        <optgroup label="France (Villes & Préfectures)">
-                          {CITY_PRESETS.filter((c) => c.country === 'France').map((c) => (
-                            <option key={c.id} value={c.id}>
-                              {c.name} {c.department ? `(${c.department})` : ''}
-                            </option>
-                          ))}
-                        </optgroup>
-                        <optgroup label="Francophonie & Monde">
-                          {CITY_PRESETS.filter((c) => c.country !== 'France').map((c) => (
-                            <option key={c.id} value={c.id}>
-                              {c.name} ({c.country})
-                            </option>
-                          ))}
-                        </optgroup>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-[10px] text-slate-400 mb-1">
-                      Rechercher une commune (FR / Monde / Code postal)
-                    </label>
-                    <div className="flex items-center gap-1.5">
-                      <div className="relative flex-1">
-                        <Search className="w-3 h-3 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
-                        <input
-                          type="text"
-                          value={srSearchQuery}
-                          onChange={(e) => setSrSearchQuery(e.target.value)}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter') void handleSrQuickSearch();
-                          }}
-                          placeholder="Ex: Annecy, 74000, Lisbonne…"
-                          className="w-full rounded-xl border border-white/15 bg-white/[0.04] pl-7 pr-2.5 py-1.5 text-xs text-white placeholder:text-slate-500 focus:border-amber-300/60 outline-none"
-                        />
-                      </div>
-                      <button
-                        type="button"
-                        disabled={srSearching}
-                        onClick={() => void handleSrQuickSearch()}
-                        className="rounded-full border border-amber-300/40 bg-amber-400/15 px-3 py-1.5 text-[11px] font-medium text-amber-100 hover:bg-amber-400/25 cursor-pointer shrink-0"
-                      >
-                        {srSearching ? '…' : 'Implanter'}
-                      </button>
-                    </div>
-                    {srSearchError && (
-                      <div className="mt-1 text-[10px] text-rose-300">{srSearchError}</div>
-                    )}
-                    {srSearchResults.length > 0 && (
-                      <div className="mt-1.5 flex flex-wrap gap-1">
-                        {srSearchResults.map((cand) => (
-                          <button
-                            key={`${cand.name}-${cand.latitude}-${cand.longitude}`}
-                            type="button"
-                            onClick={() => solarReturnPanel.onCustomLocChange(cand)}
-                            className={`rounded-full border px-2 py-0.5 text-[10px] cursor-pointer ${
-                              solarReturnPanel.customLoc?.name === cand.name
-                                ? 'border-amber-300/60 bg-amber-400/20 text-amber-100'
-                                : 'border-white/15 bg-white/[0.04] text-slate-300 hover:border-amber-300/35'
-                            }`}
-                          >
-                            {cand.name}
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-white/10">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        solarReturnPanel.onUseBirthLocation();
-                        setSrSearchResults([]);
-                      }}
-                      className="rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-1 text-[10px] text-slate-200 hover:border-amber-300/40 hover:text-amber-100 cursor-pointer"
-                    >
-                      Même lieu que naissance ({solarReturnPanel.birthCityName.split(' (')[0]})
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setSrManualOpen((v) => !v)}
-                      className="rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-1 text-[10px] text-sky-200 hover:border-sky-300/45 cursor-pointer"
-                    >
-                      {srManualOpen ? 'Masquer GPS' : 'GPS précis'}
-                    </button>
-                  </div>
-
-                  {srManualOpen && (
-                    <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-2.5 space-y-2">
-                      <input
-                        type="text"
-                        value={srManualName}
-                        onChange={(e) => setSrManualName(e.target.value)}
-                        placeholder="Nom du lieu anniversaire"
-                        className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-2.5 py-1 text-xs text-white outline-none"
-                      />
-                      <div className="grid grid-cols-2 gap-2">
-                        <input
-                          type="text"
-                          value={srManualLat}
-                          onChange={(e) => setSrManualLat(e.target.value)}
-                          placeholder="Latitude (ex: 48.85)"
-                          className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-2.5 py-1 font-mono-tabular text-xs text-white outline-none"
-                        />
-                        <input
-                          type="text"
-                          value={srManualLon}
-                          onChange={(e) => setSrManualLon(e.target.value)}
-                          placeholder="Longitude (ex: 2.35)"
-                          className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-2.5 py-1 font-mono-tabular text-xs text-white outline-none"
-                        />
-                      </div>
-                      <button
-                        type="button"
-                        onClick={handleSrApplyManual}
-                        className="w-full rounded-full bg-amber-400/20 border border-amber-300/45 py-1 text-[11px] font-medium text-amber-100 hover:bg-amber-400/30 cursor-pointer"
-                      >
-                        Appliquer ces coordonnées GPS
-                      </button>
-                    </div>
+            <div className="rounded-2xl border border-[#f2d98c]/25 bg-[#f2d98c]/[0.05] px-3 py-2 flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <div className="text-[10.5px] font-medium text-[#f2d98c]/90">
+                  Lieu implanté
+                </div>
+                <div className="font-semibold text-[#f3efe6] truncate">
+                  {solarReturnPanel.locationName}
+                </div>
+                <div className="font-mono-tabular text-[10.5px] text-slate-300">
+                  {solarReturnPanel.latitude.toFixed(3)}°, {solarReturnPanel.longitude.toFixed(3)}°
+                  {solarReturnPanel.exactDate && (
+                    <>
+                      {' · '}
+                      {new Intl.DateTimeFormat('fr-FR', {
+                        day: '2-digit',
+                        month: 'short',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                      }).format(solarReturnPanel.exactDate)}
+                    </>
                   )}
+                </div>
+              </div>
+              {outerChart && (
+                <div className="text-right shrink-0">
+                  <div className="text-[10.5px] text-sky-200">ASC RS</div>
+                  <div className="font-semibold text-sky-100">
+                    {outerChart.ascSign.symbol} {outerChart.ascSign.name}
+                  </div>
                 </div>
               )}
             </div>
-          )}
 
-          <button
-            type="button"
-            onClick={onSwitchTo3D}
-            className="flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500/80 via-amber-400/80 to-yellow-500/80 px-3.5 py-1 text-[11px] font-semibold tracking-wide text-slate-950 shadow-[0_0_20px_rgba(245,158,11,0.3)] hover:shadow-[0_0_30px_rgba(245,158,11,0.5)] hover:scale-[1.02] transition-all cursor-pointer whitespace-nowrap shrink-0"
-          >
-            <Box className="w-3.5 h-3.5" />
-            <span>Vue 3D / VR</span>
-          </button>
-        </div>
+            <div className="grid grid-cols-12 gap-2 items-end">
+              <div className="col-span-4">
+                <label className="block text-[11px] text-slate-300 mb-1">Année RS</label>
+                <input
+                  type="number"
+                  min={1900}
+                  max={2150}
+                  value={solarReturnPanel.year}
+                  onChange={(e) => {
+                    const v = Number(e.target.value);
+                    if (Number.isFinite(v) && v >= 1900 && v <= 2150) {
+                      solarReturnPanel.onYearChange(v);
+                    }
+                  }}
+                  className="h-8 w-full rounded-xl border border-white/15 bg-white/[0.04] px-2.5 font-mono-tabular text-xs text-[#f2d98c] focus:border-[#f2d98c]/60 outline-none"
+                />
+              </div>
+              <div className="col-span-8">
+                <label className="block text-[11px] text-slate-300 mb-1">Villes prédéfinies</label>
+                <select
+                  value={solarReturnPanel.customLoc ? '__custom__' : solarReturnPanel.cityId}
+                  onChange={(e) => {
+                    if (e.target.value === '__custom__') return;
+                    solarReturnPanel.onCustomLocChange(null);
+                    solarReturnPanel.onCityChange(e.target.value);
+                  }}
+                  className="h-8 w-full rounded-xl border border-white/15 bg-[#0c101d]/90 px-2.5 text-xs text-white focus:border-[#f2d98c]/60 outline-none cursor-pointer"
+                >
+                  {solarReturnPanel.customLoc && (
+                    <option value="__custom__">{solarReturnPanel.customLoc.name}</option>
+                  )}
+                  <optgroup label="France (Villes & Préfectures)">
+                    {CITY_PRESETS.filter((c) => c.country === 'France').map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.name} {c.department ? `(${c.department})` : ''}
+                      </option>
+                    ))}
+                  </optgroup>
+                  <optgroup label="Francophonie & Monde">
+                    {CITY_PRESETS.filter((c) => c.country !== 'France').map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.name} ({c.country})
+                      </option>
+                    ))}
+                  </optgroup>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[11px] text-slate-300 mb-1">
+                Rechercher une commune (FR / Monde / Code postal)
+              </label>
+              <div className="flex items-center gap-1.5">
+                <div className="relative flex-1">
+                  <Search className="w-3.5 h-3.5 text-slate-300 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={srSearchQuery}
+                    onChange={(e) => setSrSearchQuery(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') void handleSrQuickSearch();
+                    }}
+                    placeholder="Ex: Annecy, 74000, Lisbonne…"
+                    className="h-8 w-full rounded-xl border border-white/15 bg-white/[0.04] pl-8 pr-2.5 text-xs text-white placeholder:text-slate-400 focus:border-[#f2d98c]/60 outline-none"
+                  />
+                </div>
+                <button
+                  type="button"
+                  disabled={srSearching}
+                  onClick={() => void handleSrQuickSearch()}
+                  className="h-8 inline-flex items-center justify-center rounded-full border border-[#f2d98c] bg-[#f2d98c] px-3 text-[11px] font-semibold text-[#0b0e19] hover:bg-[#f6e3a8] cursor-pointer shrink-0"
+                >
+                  {srSearching ? '…' : 'Implanter'}
+                </button>
+              </div>
+              {srSearchError && (
+                <div className="mt-1 text-[11px] text-rose-300">{srSearchError}</div>
+              )}
+              {srSearchResults.length > 0 && (
+                <div className="mt-1.5 flex flex-wrap gap-1">
+                  {srSearchResults.map((cand) => (
+                    <button
+                      key={`${cand.name}-${cand.latitude}-${cand.longitude}`}
+                      type="button"
+                      onClick={() => solarReturnPanel.onCustomLocChange(cand)}
+                      className={`h-6 inline-flex items-center rounded-full border px-2.5 text-[10.5px] cursor-pointer ${
+                        solarReturnPanel.customLoc?.name === cand.name
+                          ? 'border-[#f2d98c]/60 bg-[#f2d98c]/15 text-[#f3efe6]'
+                          : 'border-white/15 bg-white/[0.04] text-slate-200 hover:border-[#f2d98c]/40'
+                      }`}
+                    >
+                      {cand.name}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-white/10">
+              <button
+                type="button"
+                onClick={() => {
+                  solarReturnPanel.onUseBirthLocation();
+                  setSrSearchResults([]);
+                }}
+                className="h-7 inline-flex items-center rounded-full border border-white/15 bg-white/[0.03] px-2.5 text-[10.5px] text-slate-200 hover:border-[#f2d98c]/45 hover:text-[#f3efe6] cursor-pointer"
+              >
+                Même lieu que naissance ({solarReturnPanel.birthCityName.split(' (')[0]})
+              </button>
+              <button
+                type="button"
+                onClick={() => setSrManualOpen((v) => !v)}
+                className="h-7 inline-flex items-center rounded-full border border-white/15 bg-white/[0.03] px-2.5 text-[10.5px] text-sky-200 hover:border-sky-300/45 cursor-pointer"
+              >
+                {srManualOpen ? 'Masquer GPS' : 'GPS précis'}
+              </button>
+            </div>
+
+            {srManualOpen && (
+              <div className="rounded-2xl border border-white/12 bg-white/[0.03] p-2.5 space-y-2">
+                <input
+                  type="text"
+                  value={srManualName}
+                  onChange={(e) => setSrManualName(e.target.value)}
+                  placeholder="Nom du lieu anniversaire"
+                  className="h-8 w-full rounded-xl border border-white/15 bg-white/[0.04] px-2.5 text-xs text-white placeholder:text-slate-400 outline-none"
+                />
+                <div className="grid grid-cols-2 gap-2">
+                  <input
+                    type="text"
+                    value={srManualLat}
+                    onChange={(e) => setSrManualLat(e.target.value)}
+                    placeholder="Latitude (ex: 48.85)"
+                    className="h-8 w-full rounded-xl border border-white/15 bg-white/[0.04] px-2.5 font-mono-tabular text-xs text-white placeholder:text-slate-400 outline-none"
+                  />
+                  <input
+                    type="text"
+                    value={srManualLon}
+                    onChange={(e) => setSrManualLon(e.target.value)}
+                    placeholder="Longitude (ex: 2.35)"
+                    className="h-8 w-full rounded-xl border border-white/15 bg-white/[0.04] px-2.5 font-mono-tabular text-xs text-white placeholder:text-slate-400 outline-none"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={handleSrApplyManual}
+                  className="h-8 w-full inline-flex items-center justify-center rounded-full border border-[#f2d98c] bg-[#f2d98c] text-xs font-semibold text-[#0b0e19] hover:bg-[#f6e3a8] cursor-pointer"
+                >
+                  Appliquer ces coordonnées GPS
+                </button>
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Main 2D Interactive Chart Stage */}
@@ -2850,8 +2851,8 @@ export const Chart2DCanvas: React.FC<Chart2DCanvasProps> = ({
           </svg>
 
           {/* Compact Corner Summary Card on Wide PC Screens + Live Hover Planet HUD */}
-          <div className="hidden xl:flex flex-col gap-2 fixed left-5 top-20 z-10 w-64 rounded-3xl border border-amber-200/30 bg-[#151824]/75 backdrop-blur-xl p-4 text-xs text-slate-200 shadow-2xl shadow-black/50 hover:border-amber-300/45 transition-all duration-300 pointer-events-auto">
-            <div className="font-display text-xs font-semibold tracking-widest uppercase bg-gradient-to-r from-amber-100 via-amber-200 to-indigo-200 bg-clip-text text-transparent">
+          <div className="hidden xl:flex flex-col gap-2 fixed left-5 top-20 z-10 w-64 rounded-3xl border border-white/12 bg-[#0c0f1a]/62 backdrop-blur-xl p-4 text-xs text-slate-200 shadow-[0_12px_32px_rgba(0,0,0,0.45)] hover:border-[#f2d98c]/30 transition-colors duration-200 pointer-events-auto">
+            <div className="font-serif text-sm font-semibold text-[#f3efe6]">
               Carte 2D · {baseChart.cityName}
             </div>
             <div className="text-[11px] leading-relaxed text-slate-300">
@@ -2859,8 +2860,8 @@ export const Chart2DCanvas: React.FC<Chart2DCanvasProps> = ({
             </div>
             <div className="border-t border-white/10 pt-2 space-y-1 text-[11px]">
               <div>
-                <span className="text-slate-400">Ascendant : </span>
-                <span className="font-semibold text-amber-200">
+                <span className="text-slate-300">Ascendant : </span>
+                <span className="font-semibold text-[#f2d98c]">
                   {tradition === 'chinese'
                     ? `${transposeLongitudeToChinese(baseChart.ascendant).sign.branchHanzi}${transposeLongitudeToChinese(baseChart.ascendant).sign.hanzi} ${transposeLongitudeToChinese(baseChart.ascendant).sign.name}`
                     : `${baseChart.ascSign.symbol} ${baseChart.ascSign.name}`}
@@ -2868,16 +2869,16 @@ export const Chart2DCanvas: React.FC<Chart2DCanvasProps> = ({
               </div>
               {sun && (
                 <div>
-                  <span className="text-slate-400">Soleil : </span>
-                  <span className="font-semibold text-slate-100">
+                  <span className="text-slate-300">Soleil : </span>
+                  <span className="font-semibold text-[#f3efe6]">
                     {sun.formattedDeg} {sun.sign.name}
                   </span>
                 </div>
               )}
               {moon && (
                 <div>
-                  <span className="text-slate-400">Lune : </span>
-                  <span className="font-semibold text-slate-100">
+                  <span className="text-slate-300">Lune : </span>
+                  <span className="font-semibold text-[#f3efe6]">
                     {moon.formattedDeg} {moon.sign.name}
                   </span>
                 </div>
@@ -2885,23 +2886,23 @@ export const Chart2DCanvas: React.FC<Chart2DCanvasProps> = ({
               {solarReturnPanel && (
                 <div className="pt-1 mt-1 border-t border-white/10 space-y-0.5">
                   <div className="flex items-center justify-between gap-1">
-                    <span className="text-amber-300/90 flex items-center gap-1">
+                    <span className="text-[#f2d98c]/90 flex items-center gap-1">
                       <MapPin className="w-3 h-3 shrink-0" />
                       <span>Résidence RS {solarReturnPanel.year}</span>
                     </span>
                     <button
                       type="button"
                       onClick={() => setSrPopoverOpen(true)}
-                      className="text-[10px] text-sky-300 hover:text-sky-200 underline cursor-pointer"
+                      className="text-[10.5px] text-sky-200 hover:text-white underline cursor-pointer"
                     >
                       Modifier
                     </button>
                   </div>
-                  <div className="font-semibold text-amber-100 truncate" title={solarReturnPanel.locationName}>
+                  <div className="font-semibold text-[#f3efe6] truncate" title={solarReturnPanel.locationName}>
                     {solarReturnPanel.locationName}
                   </div>
                   {outerChart && (
-                    <div className="text-[10px] text-sky-200">
+                    <div className="text-[10.5px] text-sky-200">
                       ASC RS : {outerChart.ascSign.symbol} {outerChart.ascSign.name} · MC {outerChart.mcSign.symbol} {outerChart.mcSign.name}
                     </div>
                   )}
@@ -2910,11 +2911,11 @@ export const Chart2DCanvas: React.FC<Chart2DCanvasProps> = ({
             </div>
 
             {hoveredPlanetInfo && (
-              <div className="mt-1 rounded-2xl border border-amber-300/35 bg-[#0a0d17]/90 p-2.5 text-[11px] space-y-0.5">
-                <div className="text-[10px] uppercase tracking-wider text-sky-300">
+              <div className="mt-1 rounded-2xl border border-[#f2d98c]/30 bg-[#0a0d17]/82 p-2.5 text-[11px] space-y-0.5">
+                <div className="text-[10.5px] text-sky-200">
                   {hoveredPlanetInfo.layerLabel}
                 </div>
-                <div className="font-semibold text-amber-100 flex items-center gap-1.5">
+                <div className="font-semibold text-[#f3efe6] flex items-center gap-1.5">
                   <span style={{ fontFamily: 'var(--font-glyph)', fontVariantEmoji: 'text' }}>
                     {hoveredPlanetInfo.planet.symbol}
                   </span>
@@ -2923,7 +2924,7 @@ export const Chart2DCanvas: React.FC<Chart2DCanvasProps> = ({
                     {hoveredPlanetInfo.planet.retrograde ? ' ℞' : ''}
                   </span>
                 </div>
-                <div className="font-mono-tabular text-slate-300">
+                <div className="font-mono-tabular text-slate-200">
                   {hoveredPlanetInfo.planet.formattedDeg} {hoveredPlanetInfo.planet.sign.name} · Maison{' '}
                   {hoveredPlanetInfo.planet.house}
                 </div>
@@ -2931,25 +2932,25 @@ export const Chart2DCanvas: React.FC<Chart2DCanvasProps> = ({
             )}
 
             {!hoveredPlanetInfo && hoveredHouseInfo && (
-              <div className="mt-1 rounded-2xl border border-amber-300/35 bg-[#0a0d17]/90 p-2.5 text-[11px] space-y-0.5">
-                <div className="text-[10px] uppercase tracking-wider text-amber-300">
+              <div className="mt-1 rounded-2xl border border-[#f2d98c]/30 bg-[#0a0d17]/82 p-2.5 text-[11px] space-y-0.5">
+                <div className="text-[10.5px] text-[#f2d98c]">
                   Secteur · Maison {hoveredHouseInfo.roman}
                 </div>
-                <div className="font-semibold text-amber-100">
+                <div className="font-semibold text-[#f3efe6]">
                   {hoveredHouseInfo.title}
                 </div>
-                <div className="font-mono-tabular text-slate-300">
+                <div className="font-mono-tabular text-slate-200">
                   Cuspide : {hoveredHouseInfo.formattedDeg} {hoveredHouseInfo.sign.name}
                 </div>
               </div>
             )}
 
             {!hoveredPlanetInfo && !hoveredHouseInfo && hoveredZodiacInfo && (
-              <div className="mt-1 rounded-2xl border border-amber-300/35 bg-[#0a0d17]/90 p-2.5 text-[11px] space-y-0.5">
-                <div className="text-[10px] uppercase tracking-wider text-amber-300">
+              <div className="mt-1 rounded-2xl border border-[#f2d98c]/30 bg-[#0a0d17]/82 p-2.5 text-[11px] space-y-0.5">
+                <div className="text-[10.5px] text-[#f2d98c]">
                   Segment Zodiacal
                 </div>
-                <div className="font-semibold text-amber-100 flex items-center gap-1.5">
+                <div className="font-semibold text-[#f3efe6] flex items-center gap-1.5">
                   {tradition === 'chinese' ? (
                     <>
                       <span>{hoveredZodiacInfo.chSign.hanzi}</span>
@@ -2966,7 +2967,7 @@ export const Chart2DCanvas: React.FC<Chart2DCanvasProps> = ({
                     </>
                   )}
                 </div>
-                <div className="text-slate-300">
+                <div className="text-slate-200">
                   {hoveredZodiacInfo.sign.element} · {hoveredZodiacInfo.sign.modality} · Maître :{' '}
                   {hoveredZodiacInfo.sign.ruler}
                 </div>

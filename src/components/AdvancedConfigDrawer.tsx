@@ -180,15 +180,15 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
   };
 
   return (
-    <div className="no-print fixed inset-0 z-50 flex justify-end bg-[#080911]/75 backdrop-blur-md">
-      <div className="relative h-full w-full max-w-2xl border-l border-amber-200/30 bg-[#151824]/95 backdrop-blur-2xl shadow-2xl shadow-black/70 flex flex-col">
+    <div className="no-print fixed inset-0 z-50 flex justify-end bg-[#080911]/72 backdrop-blur-md">
+      <div className="relative h-full w-full max-w-2xl border-l border-white/12 bg-[#0c0f1a]/86 backdrop-blur-2xl shadow-[0_18px_48px_rgba(0,0,0,0.65)] flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
           <div>
-            <h2 className="font-display text-lg font-semibold tracking-widest uppercase bg-gradient-to-r from-amber-100 via-amber-200 to-indigo-200 bg-clip-text text-transparent">
+            <h2 className="font-serif text-xl font-semibold text-[#f3efe6]">
               Configuration Astrologique de Précision
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-300">
               33 Systèmes de Maisons · 21 Aspects · Déclinaisons · Anneaux de Dignités
             </p>
           </div>
@@ -196,7 +196,7 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Fermer la configuration"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-slate-300 hover:border-amber-300/50 hover:text-white transition-all cursor-pointer"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-slate-300 hover:border-[#f2d98c]/45 hover:text-[#f3efe6] transition-colors cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -214,10 +214,10 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
               key={t.id}
               type="button"
               onClick={() => setTab(t.id)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+              className={`h-8 inline-flex items-center justify-center rounded-full border px-3.5 text-xs transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 tab === t.id
-                  ? 'bg-gradient-to-r from-amber-400/90 to-yellow-400/90 text-slate-950 shadow-[0_0_15px_rgba(251,191,36,0.3)]'
-                  : 'border border-white/10 bg-white/[0.03] text-slate-300 hover:border-amber-300/35 hover:text-white'
+                  ? 'border-[#f2d98c] bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                  : 'border-white/15 bg-white/[0.03] text-slate-200 font-medium hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6]'
               }`}
             >
               {t.label}
@@ -248,17 +248,17 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
                       key={hs.id}
                       type="button"
                       onClick={() => onHouseSystemChange(hs.id)}
-                      className={`text-left rounded-2xl border p-3.5 transition-all cursor-pointer ${
+                      className={`text-left rounded-2xl border p-3.5 transition-colors cursor-pointer ${
                         active
-                          ? 'border-amber-300/65 bg-amber-400/15 shadow-[0_0_18px_rgba(251,191,36,0.18)]'
-                          : 'border-white/10 bg-white/[0.02] hover:border-amber-200/35'
+                          ? 'border-[#f2d98c]/55 bg-[#f2d98c]/12'
+                          : 'border-white/10 bg-white/[0.025] hover:border-[#f2d98c]/35'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-semibold text-xs text-amber-100">{hs.name}</span>
-                        {active && <Check className="h-3.5 w-3.5 text-amber-300 shrink-0" />}
+                        <span className="font-semibold text-xs text-[#f3efe6]">{hs.name}</span>
+                        {active && <Check className="h-3.5 w-3.5 text-[#f2d98c] shrink-0" />}
                       </div>
-                      <div className="mt-0.5 text-[10px] uppercase tracking-wider text-sky-300/80">
+                      <div className="mt-0.5 text-[10.5px] text-sky-200/90">
                         {hs.category}
                       </div>
                       <p className="mt-1 text-[11px] leading-relaxed text-slate-300">
@@ -270,8 +270,8 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
               </div>
 
               {/* Live House Cusps Table */}
-              <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4">
-                <div className="font-display text-xs font-semibold uppercase tracking-widest text-amber-200 mb-3">
+              <div className="rounded-2xl border border-white/12 bg-white/[0.025] p-4">
+                <div className="font-serif text-sm font-semibold text-[#f3efe6] mb-3">
                   Cuspides Calculées ({HOUSE_SYSTEMS.find((x) => x.id === houseSystem)?.name})
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono-tabular text-xs">
@@ -297,7 +297,7 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
                 <button
                   type="button"
                   onClick={() => onEnabledAspectTypesChange(DEFAULT_MAJOR_ASPECT_TYPES)}
-                  className="rounded-full border border-amber-300/35 bg-amber-400/10 px-3 py-1.5 text-xs font-medium text-amber-100 hover:bg-amber-400/20 cursor-pointer"
+                  className="h-8 inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.03] px-3 text-xs font-medium text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer"
                 >
                   5 Majeurs (Classique)
                 </button>
@@ -312,7 +312,7 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
                       'sesquiquadrate',
                     ])
                   }
-                  className="rounded-full border border-sky-300/35 bg-sky-400/10 px-3 py-1.5 text-xs font-medium text-sky-100 hover:bg-sky-400/20 cursor-pointer"
+                  className="h-8 inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.03] px-3 text-xs font-medium text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer"
                 >
                   Majeurs + Mineurs (9)
                 </button>
@@ -321,7 +321,7 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
                   onClick={() =>
                     onEnabledAspectTypesChange(ALL_21_ASPECT_DEFINITIONS.map((a) => a.type))
                   }
-                  className="rounded-full border border-purple-300/40 bg-purple-500/15 px-3 py-1.5 text-xs font-medium text-purple-100 hover:bg-purple-500/25 cursor-pointer"
+                  className="h-8 inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.03] px-3 text-xs font-medium text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer"
                 >
                   Tous les 21 Aspects (Harmoniques inclus)
                 </button>
@@ -335,10 +335,10 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
                       key={asp.type}
                       type="button"
                       onClick={() => toggleAspectType(asp.type)}
-                      className={`flex items-start gap-3 text-left rounded-2xl border p-3 transition-all cursor-pointer ${
+                      className={`flex items-start gap-3 text-left rounded-2xl border p-3 transition-colors cursor-pointer ${
                         enabled
-                          ? 'border-amber-200/45 bg-white/[0.05]'
-                          : 'border-white/10 bg-white/[0.015] opacity-60 hover:opacity-90'
+                          ? 'border-[#f2d98c]/40 bg-white/[0.05]'
+                          : 'border-white/10 bg-white/[0.02] opacity-80 hover:opacity-100'
                       }`}
                     >
                       <span
@@ -349,10 +349,10 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-semibold text-white">
+                          <span className="text-xs font-semibold text-[#f3efe6]">
                             {asp.label} · {asp.angle}°
                           </span>
-                          <span className="font-mono-tabular text-[10px] text-slate-400">
+                          <span className="font-mono-tabular text-[10.5px] text-slate-300">
                             ±{asp.maxOrb}°
                           </span>
                         </div>
@@ -369,8 +369,8 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
 
           {tab === 'declinations' && (
             <div className="space-y-5">
-              <div className="rounded-2xl border border-amber-200/25 bg-white/[0.02] p-4">
-                <div className="font-display text-xs font-semibold uppercase tracking-widest text-amber-200 mb-3">
+              <div className="rounded-2xl border border-white/12 bg-white/[0.025] p-4">
+                <div className="font-serif text-sm font-semibold text-[#f3efe6] mb-3">
                   Déclinaisons Planétaires (δ Équatoriale & Hors Limites OOB &gt; 23°26′)
                 </div>
                 <div className="space-y-1.5">
@@ -381,13 +381,13 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
                     return (
                       <div
                         key={p.id}
-                        className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#0b0e19] px-3 py-2 text-xs"
+                        className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#0b0e19]/80 px-3 py-2 text-xs"
                       >
                         <div className="flex items-center gap-2 min-w-[130px]">
-                          <span className="font-glyph text-sm text-amber-200">{p.symbol}</span>
+                          <span className="font-glyph text-sm text-[#f2d98c]">{p.symbol}</span>
                           <span className="text-slate-100 font-medium">{p.name}</span>
                           {p.isOutOfBounds && (
-                            <span className="rounded-full border border-rose-400/50 bg-rose-500/20 px-1.5 py-0.5 text-[9px] font-bold text-rose-200">
+                            <span className="rounded-full border border-rose-400/50 bg-rose-500/20 px-1.5 py-0.5 text-[9.5px] font-bold text-rose-200">
                               OOB
                             </span>
                           )}
@@ -395,12 +395,12 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
                         <div className="flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden max-w-[180px]">
                           <div
                             className={`h-full rounded-full ${
-                              p.declinationDeg >= 0 ? 'bg-amber-400' : 'bg-sky-400'
+                              p.declinationDeg >= 0 ? 'bg-[#f2d98c]' : 'bg-sky-400'
                             }`}
                             style={{ width: `${pct}%` }}
                           />
                         </div>
-                        <span className="font-mono-tabular font-semibold text-amber-100 min-w-[70px] text-right">
+                        <span className="font-mono-tabular font-semibold text-[#f3efe6] min-w-[70px] text-right">
                           {absDecl.toFixed(2)}° {signDir}
                         </span>
                       </div>
@@ -409,12 +409,12 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-amber-200/25 bg-white/[0.02] p-4">
-                <div className="font-display text-xs font-semibold uppercase tracking-widest text-purple-200 mb-3">
+              <div className="rounded-2xl border border-white/12 bg-white/[0.025] p-4">
+                <div className="font-serif text-sm font-semibold text-[#f3efe6] mb-3">
                   Parallèles (∥) & Contre-parallèles (∦) Actifs (Orbe ≤ 1,2°)
                 </div>
                 {baseChart.declinationAspects.length === 0 ? (
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-slate-300">
                     Aucun parallèle ou contre-parallèle serré détecté dans cette carte.
                   </p>
                 ) : (
@@ -422,17 +422,17 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
                     {baseChart.declinationAspects.map((d) => (
                       <div
                         key={d.id}
-                        className="flex items-center justify-between rounded-xl border border-white/10 bg-[#0b0e19] px-3 py-2.5 text-xs"
+                        className="flex items-center justify-between rounded-xl border border-white/10 bg-[#0b0e19]/80 px-3 py-2.5 text-xs"
                       >
                         <div>
                           <div className="font-semibold text-slate-100">
                             {d.planetASymbol} {d.planetAName} {d.symbol} {d.planetBSymbol} {d.planetBName}
                           </div>
-                          <div className="text-[11px] text-slate-400">
+                          <div className="text-[11px] text-slate-300">
                             {d.label} ({d.declA.toFixed(1)}° / {d.declB.toFixed(1)}°)
                           </div>
                         </div>
-                        <span className="font-mono-tabular text-xs font-semibold text-amber-300">
+                        <span className="font-mono-tabular text-xs font-semibold text-[#f2d98c]">
                           {d.orb}°
                         </span>
                       </div>
@@ -446,32 +446,32 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
           {tab === 'styles' && (
             <div className="space-y-5">
               {/* Dignity Rings (Decans, Terms, Twelfth Parts) */}
-              <div className="rounded-2xl border border-amber-200/30 bg-white/[0.03] p-4 space-y-3">
-                <div className="flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-widest text-amber-200">
-                  <Sparkles className="h-4 w-4 text-amber-300" />
+              <div className="rounded-2xl border border-white/12 bg-white/[0.025] p-4 space-y-3">
+                <div className="flex items-center gap-2 font-serif text-sm font-semibold text-[#f3efe6]">
+                  <Sparkles className="h-4 w-4 text-[#f2d98c]" />
                   <span>Anneaux de Dignités & Esthétique de la Roue SVG</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <label className="flex items-center justify-between rounded-xl border border-white/10 bg-[#0b0e19] px-3.5 py-2.5 text-xs cursor-pointer">
+                  <label className="flex items-center justify-between rounded-xl border border-white/10 bg-[#0b0e19]/80 px-3.5 py-2.5 text-xs cursor-pointer">
                     <span className="text-slate-200">Anneau des Décans (36 × 10°)</span>
                     <input
                       type="checkbox"
                       checked={dignityConfig.showDecans}
                       onChange={(e) => onDignityConfigChange({ showDecans: e.target.checked })}
-                      className="accent-amber-400"
+                      className="accent-[#f2d98c]"
                     />
                   </label>
-                  <label className="flex items-center justify-between rounded-xl border border-white/10 bg-[#0b0e19] px-3.5 py-2.5 text-xs cursor-pointer">
+                  <label className="flex items-center justify-between rounded-xl border border-white/10 bg-[#0b0e19]/80 px-3.5 py-2.5 text-xs cursor-pointer">
                     <span className="text-slate-200">Anneau des Termes (60 bornes)</span>
                     <input
                       type="checkbox"
                       checked={dignityConfig.showTerms}
                       onChange={(e) => onDignityConfigChange({ showTerms: e.target.checked })}
-                      className="accent-amber-400"
+                      className="accent-[#f2d98c]"
                     />
                   </label>
-                  <label className="flex items-center justify-between rounded-xl border border-white/10 bg-[#0b0e19] px-3.5 py-2.5 text-xs cursor-pointer">
+                  <label className="flex items-center justify-between rounded-xl border border-white/10 bg-[#0b0e19]/80 px-3.5 py-2.5 text-xs cursor-pointer">
                     <span className="text-slate-200">Dodécatémories (12e parts · 2,5°)</span>
                     <input
                       type="checkbox"
@@ -479,10 +479,10 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
                       onChange={(e) =>
                         onDignityConfigChange({ showDodecatemoria: e.target.checked })
                       }
-                      className="accent-amber-400"
+                      className="accent-[#f2d98c]"
                     />
                   </label>
-                  <label className="flex items-center justify-between rounded-xl border border-white/10 bg-[#0b0e19] px-3.5 py-2.5 text-xs cursor-pointer">
+                  <label className="flex items-center justify-between rounded-xl border border-white/10 bg-[#0b0e19]/80 px-3.5 py-2.5 text-xs cursor-pointer">
                     <span className="text-slate-200">Soleil Central Rayonnant</span>
                     <input
                       type="checkbox"
@@ -490,7 +490,7 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
                       onChange={(e) =>
                         onDignityConfigChange({ showCentralSun: e.target.checked })
                       }
-                      className="accent-amber-400"
+                      className="accent-[#f2d98c]"
                     />
                   </label>
                 </div>
@@ -502,10 +502,10 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
                       key={ts}
                       type="button"
                       onClick={() => onDignityConfigChange({ termSystem: ts })}
-                      className={`rounded-full px-3 py-1 text-xs font-medium cursor-pointer transition-all ${
+                      className={`h-7 inline-flex items-center justify-center rounded-full border px-3 text-xs cursor-pointer transition-colors ${
                         dignityConfig.termSystem === ts
-                          ? 'bg-amber-400/90 text-slate-950 font-semibold'
-                          : 'border border-white/15 bg-white/[0.03] text-slate-300'
+                          ? 'border-[#f2d98c] bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                          : 'border-white/15 bg-white/[0.03] text-slate-200 font-medium hover:border-[#f2d98c]/45'
                       }`}
                     >
                       {ts === 'egyptian' ? 'Égyptiens' : 'Ptolémaïques'}
@@ -515,9 +515,9 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
               </div>
 
               {/* Wheel Style & Orientation */}
-              <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 space-y-3">
-                <div className="flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-widest text-sky-200">
-                  <Compass className="h-4 w-4 text-sky-300" />
+              <div className="rounded-2xl border border-white/12 bg-white/[0.025] p-4 space-y-3">
+                <div className="flex items-center gap-2 font-serif text-sm font-semibold text-[#f3efe6]">
+                  <Compass className="h-4 w-4 text-[#f2d98c]" />
                   <span>Style de Roue SVG & Orientation</span>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -526,10 +526,10 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
                       key={st.id}
                       type="button"
                       onClick={() => onWheel2DStyleChange(st.id)}
-                      className={`flex items-center gap-2 rounded-xl border p-2 text-left text-xs transition-all cursor-pointer ${
+                      className={`flex items-center gap-2 rounded-xl border p-2 text-left text-xs transition-colors cursor-pointer ${
                         wheel2DStyle === st.id
-                          ? 'border-amber-300/60 bg-amber-400/15 text-amber-100'
-                          : 'border-white/10 bg-[#0b0e19] text-slate-300 hover:border-amber-200/30'
+                          ? 'border-[#f2d98c]/60 bg-[#f2d98c]/15 text-[#f3efe6]'
+                          : 'border-white/10 bg-[#0b0e19]/80 text-slate-200 hover:border-[#f2d98c]/35'
                       }`}
                     >
                       <span
@@ -543,7 +543,7 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                   <div>
-                    <label className="block text-[11px] text-slate-400 mb-1">
+                    <label className="block text-[11px] text-slate-300 mb-1">
                       Orientation de la roue
                     </label>
                     <select
@@ -551,7 +551,7 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
                       onChange={(e) =>
                         onWheel2DOrientationChange(e.target.value as Wheel2DOrientation)
                       }
-                      className="w-full rounded-xl border border-white/15 bg-[#0b0e19] px-3 py-2 text-xs text-white"
+                      className="h-8 w-full rounded-xl border border-white/15 bg-[#0b0e19] px-3 text-xs text-white"
                     >
                       <option value="ascendant">Ascendant à gauche (Classique)</option>
                       <option value="aries0">0° Bélier à gauche (Naturel)</option>
@@ -559,13 +559,13 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[11px] text-slate-400 mb-1">
+                    <label className="block text-[11px] text-slate-300 mb-1">
                       Style des signes zodiacaux
                     </label>
                     <select
                       value={signStyle}
                       onChange={(e) => onSignStyleChange(e.target.value as ZodiacSignStyle)}
-                      className="w-full rounded-xl border border-white/15 bg-[#0b0e19] px-3 py-2 text-xs text-white"
+                      className="h-8 w-full rounded-xl border border-white/15 bg-[#0b0e19] px-3 text-xs text-white"
                     >
                       {ZODIAC_SIGN_STYLES.map((s) => (
                         <option key={s.id} value={s.id}>
@@ -578,35 +578,35 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
               </div>
 
               {/* Typography & Audio */}
-              <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 space-y-3">
+              <div className="rounded-2xl border border-white/12 bg-white/[0.025] p-4 space-y-3">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-widest text-purple-200">
-                    <Layers className="h-4 w-4 text-purple-300" />
+                  <div className="flex items-center gap-2 font-serif text-sm font-semibold text-[#f3efe6]">
+                    <Layers className="h-4 w-4 text-[#f2d98c]" />
                     <span>Typographie & Ambiance Sonore</span>
                   </div>
                   <button
                     type="button"
                     onClick={onToggleAudio}
-                    className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold cursor-pointer ${
+                    className={`h-7 inline-flex items-center justify-center gap-1.5 rounded-full border px-3 text-xs font-medium cursor-pointer transition-colors ${
                       audioEnabled
-                        ? 'border-amber-300/50 bg-amber-400/20 text-amber-100'
-                        : 'border-white/15 bg-white/[0.04] text-slate-300'
+                        ? 'border-[#f2d98c]/55 bg-[#f2d98c]/15 text-[#f3efe6]'
+                        : 'border-white/15 bg-white/[0.03] text-slate-200 hover:border-[#f2d98c]/45'
                     }`}
                   >
-                    {audioEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
+                    {audioEnabled ? <Volume2 className="h-3.5 w-3.5 text-[#f2d98c]" /> : <VolumeX className="h-3.5 w-3.5" />}
                     <span>{audioEnabled ? 'Musique ON' : 'Musique OFF'}</span>
                   </button>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   <div>
-                    <label className="block text-[11px] text-slate-400 mb-1">Titres</label>
+                    <label className="block text-[11px] text-slate-300 mb-1">Titres</label>
                     <select
                       value={typography.titleFont}
                       onChange={(e) =>
                         onTypographyChange({ ...typography, titleFont: e.target.value as TypographyPreferences['titleFont'] })
                       }
-                      className="w-full rounded-xl border border-white/15 bg-[#0b0e19] px-2.5 py-1.5 text-xs text-white"
+                      className="h-8 w-full rounded-xl border border-white/15 bg-[#0b0e19] px-2.5 text-xs text-white"
                     >
                       {TITLE_FONT_OPTIONS.map((o) => (
                         <option key={o.id} value={o.id}>
@@ -616,13 +616,13 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[11px] text-slate-400 mb-1">Corps de texte</label>
+                    <label className="block text-[11px] text-slate-300 mb-1">Corps de texte</label>
                     <select
                       value={typography.bodyFont}
                       onChange={(e) =>
                         onTypographyChange({ ...typography, bodyFont: e.target.value as TypographyPreferences['bodyFont'] })
                       }
-                      className="w-full rounded-xl border border-white/15 bg-[#0b0e19] px-2.5 py-1.5 text-xs text-white"
+                      className="h-8 w-full rounded-xl border border-white/15 bg-[#0b0e19] px-2.5 text-xs text-white"
                     >
                       {BODY_FONT_OPTIONS.map((o) => (
                         <option key={o.id} value={o.id}>
@@ -632,13 +632,13 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[11px] text-slate-400 mb-1">Glyphes</label>
+                    <label className="block text-[11px] text-slate-300 mb-1">Glyphes</label>
                     <select
                       value={typography.glyphFont}
                       onChange={(e) =>
                         onTypographyChange({ ...typography, glyphFont: e.target.value as TypographyPreferences['glyphFont'] })
                       }
-                      className="w-full rounded-xl border border-white/15 bg-[#0b0e19] px-2.5 py-1.5 text-xs text-white"
+                      className="h-8 w-full rounded-xl border border-white/15 bg-[#0b0e19] px-2.5 text-xs text-white"
                     >
                       {GLYPH_FONT_OPTIONS.map((o) => (
                         <option key={o.id} value={o.id}>
@@ -650,16 +650,16 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
                 </div>
 
                 <div className="border-t border-white/10 pt-3 space-y-2.5">
-                  <div className="text-[11px] font-semibold uppercase tracking-widest text-purple-200">
+                  <div className="font-serif text-sm font-semibold text-[#f3efe6]">
                     Voix d'Uranie
                   </div>
-                  <div className="rounded-xl border border-amber-300/25 bg-amber-400/[0.06] p-3 space-y-2">
+                  <div className="rounded-xl border border-[#f2d98c]/25 bg-[#f2d98c]/[0.04] p-3 space-y-2">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <div className="text-xs font-semibold text-amber-100">
+                        <div className="text-xs font-semibold text-[#f3efe6]">
                           Siwis, voix neuronale naturelle
                         </div>
-                        <div className="text-[11px] text-slate-400">
+                        <div className="text-[11px] text-slate-300">
                           {siwisStored
                             ? 'Installée sur cet appareil, fonctionne hors-ligne.'
                             : 'Téléchargement unique d’environ 90 Mo, ensuite 100 % locale et hors-ligne.'}
@@ -670,10 +670,10 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
                           <button
                             type="button"
                             onClick={() => updateVoicePrefs({ engine: 'piper' })}
-                            className={`rounded-full border px-3 py-1.5 text-xs font-semibold cursor-pointer ${
+                            className={`h-8 inline-flex items-center justify-center rounded-full border px-3 text-xs cursor-pointer transition-colors ${
                               voicePrefs.engine === 'piper'
-                                ? 'border-amber-300/60 bg-amber-400/25 text-amber-50'
-                                : 'border-white/15 bg-white/[0.04] text-slate-200'
+                                ? 'border-[#f2d98c] bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                                : 'border-white/15 bg-white/[0.03] text-slate-200 font-medium hover:border-[#f2d98c]/45'
                             }`}
                           >
                             {voicePrefs.engine === 'piper' ? 'Siwis active' : 'Utiliser Siwis'}
@@ -681,7 +681,7 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
                           <button
                             type="button"
                             onClick={() => void handleRemoveSiwis()}
-                            className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-slate-300 cursor-pointer"
+                            className="h-8 inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.03] px-3 text-xs font-medium text-slate-200 hover:border-rose-400/45 hover:text-rose-100 cursor-pointer transition-colors"
                           >
                             Supprimer
                           </button>
@@ -691,7 +691,7 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
                           type="button"
                           disabled={siwisProgress !== null}
                           onClick={() => void handleDownloadSiwis()}
-                          className="rounded-full border border-amber-300/50 bg-amber-400/20 px-3 py-1.5 text-xs font-semibold text-amber-100 cursor-pointer disabled:opacity-60"
+                          className="h-8 inline-flex items-center justify-center rounded-full border border-[#f2d98c] bg-[#f2d98c] px-3.5 text-xs font-semibold text-[#0b0e19] hover:bg-[#f6e3a8] cursor-pointer disabled:opacity-60 transition-colors"
                         >
                           {siwisProgress !== null
                             ? `Téléchargement… ${siwisProgress} %`
@@ -702,7 +702,7 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
                     {siwisProgress !== null && (
                       <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
                         <div
-                          className="h-full rounded-full bg-amber-400 transition-all"
+                          className="h-full rounded-full bg-[#f2d98c] transition-all"
                           style={{ width: `${siwisProgress}%` }}
                         />
                       </div>
@@ -712,19 +712,19 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
                       <button
                         type="button"
                         onClick={() => updateVoicePrefs({ engine: 'system' })}
-                        className="text-[11px] font-semibold text-slate-300 underline cursor-pointer"
+                        className="text-[11px] font-medium text-slate-200 underline hover:text-[#f3efe6] cursor-pointer"
                       >
                         Revenir à la voix du système
                       </button>
                     )}
                   </div>
-                  <div className="flex flex-wrap items-end gap-2.5">
+                  <div className="flex flex-wrap items-end gap-2">
                     <div className="min-w-[220px] flex-1">
-                      <label className="block text-[11px] text-slate-400 mb-1">Voix française</label>
+                      <label className="block text-[11px] text-slate-300 mb-1">Voix française</label>
                       <select
                         value={voicePrefs.voiceURI ?? ''}
                         onChange={(e) => updateVoicePrefs({ voiceURI: e.target.value || null })}
-                        className="w-full rounded-xl border border-white/15 bg-[#0b0e19] px-2.5 py-1.5 text-xs text-white"
+                        className="h-8 w-full rounded-xl border border-white/15 bg-[#0b0e19] px-2.5 text-xs text-white"
                       >
                         <option value="">Automatique (la plus naturelle)</option>
                         {frenchVoices.map((v) => (
@@ -741,21 +741,21 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
                           'Bonjour Philippe. Je suis Uranie. Prenons le temps de regarder votre ciel, en douceur.'
                         )
                       }
-                      className="rounded-full border border-amber-300/50 bg-amber-400/20 px-3 py-1.5 text-xs font-semibold text-amber-100 cursor-pointer"
+                      className="h-8 inline-flex items-center justify-center rounded-full border border-[#f2d98c] bg-[#f2d98c] px-3.5 text-xs font-semibold text-[#0b0e19] hover:bg-[#f6e3a8] cursor-pointer transition-colors"
                     >
                       Écouter
                     </button>
                     <button
                       type="button"
                       onClick={() => stopFrenchSpeech()}
-                      className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-slate-200 cursor-pointer"
+                      className="h-8 inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.03] px-3.5 text-xs font-medium text-slate-200 hover:border-[#f2d98c]/45 hover:text-[#f3efe6] cursor-pointer transition-colors"
                     >
                       Stop
                     </button>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
-                      <label className="block text-[11px] text-slate-400 mb-1">
+                      <label className="block text-[11px] text-slate-300 mb-1">
                         Débit : {voicePrefs.rate.toFixed(2)} (plus bas = plus doux)
                       </label>
                       <input
@@ -765,11 +765,11 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
                         step={0.01}
                         value={voicePrefs.rate}
                         onChange={(e) => updateVoicePrefs({ rate: Number(e.target.value) })}
-                        className="w-full accent-amber-400"
+                        className="w-full accent-[#f2d98c]"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] text-slate-400 mb-1">
+                      <label className="block text-[11px] text-slate-300 mb-1">
                         Hauteur : {voicePrefs.pitch.toFixed(2)} (plus bas = plus grave)
                       </label>
                       <input
@@ -779,11 +779,11 @@ export const AdvancedConfigDrawer: React.FC<AdvancedConfigDrawerProps> = ({
                         step={0.01}
                         value={voicePrefs.pitch}
                         onChange={(e) => updateVoicePrefs({ pitch: Number(e.target.value) })}
-                        className="w-full accent-amber-400"
+                        className="w-full accent-[#f2d98c]"
                       />
                     </div>
                   </div>
-                  <p className="text-[11px] leading-relaxed text-slate-400">
+                  <p className="text-[11px] leading-relaxed text-slate-300">
                     La liste ci-dessus contient les voix du système. Les voix « Natural » de Windows
                     sont réservées au Narrateur : Siwis est l'alternative naturelle intégrée à Uranie.
                     Le curseur de hauteur ne s'applique qu'aux voix du système.

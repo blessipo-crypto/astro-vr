@@ -212,14 +212,14 @@ export const AscendantCalculatorModal: React.FC<AscendantCalculatorModalProps> =
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 h-[320px] w-[320px] rounded-full bg-amber-500/5 blur-[120px]" />
       </div>
 
-      <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto cosmic-scroll rounded-3xl border border-white/10 bg-[#0c0c16]/90 bg-white/[0.03] backdrop-blur-xl p-6 text-[#f3efe6] shadow-2xl shadow-black/50 space-y-5">
+      <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto cosmic-scroll rounded-3xl border border-white/12 bg-[#0c0f1a]/88 backdrop-blur-xl p-6 text-[#f3efe6] shadow-2xl shadow-black/50 space-y-5">
         <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
           <div>
-            <div className="flex items-center gap-1.5 text-xs font-medium text-amber-200/80">
-              <Compass className="w-4 h-4 text-amber-300/80" />
+            <div className="flex items-center gap-1.5 text-xs font-medium text-slate-300">
+              <Compass className="w-4 h-4 text-[#f2d98c]" />
               <span className="font-serif italic text-sm tracking-wide">Calcul Direct &amp; Rapide</span>
             </div>
-            <h2 className="font-display text-2xl font-semibold bg-gradient-to-r from-amber-100 via-amber-200 to-indigo-200 bg-clip-text text-transparent tracking-widest uppercase mt-1">
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#f3efe6] mt-1">
               Calculer l’Ascendant uniquement
             </h2>
             <p className="text-xs text-slate-300 mt-1 leading-relaxed">
@@ -230,24 +230,24 @@ export const AscendantCalculatorModal: React.FC<AscendantCalculatorModalProps> =
             type="button"
             onClick={onClose}
             aria-label="Fermer le calculateur d’Ascendant"
-            className="rounded-full border border-white/10 bg-white/[0.03] p-2 text-slate-300 hover:border-amber-300/30 hover:text-white transition-all duration-300 cursor-pointer"
+            className="h-8 w-8 inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Inputs: Date, Time & Place */}
-        <div className="rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-4 space-y-3.5 shadow-xl shadow-black/30">
+        <div className="rounded-3xl border border-white/12 bg-[#0b0e19]/65 backdrop-blur-xl p-4 space-y-3.5">
           <div className="grid grid-cols-2 sm:grid-cols-6 gap-2.5 items-end">
             <div>
-              <label htmlFor="asc-day" className="block text-[11px] text-slate-400 mb-1">
+              <label htmlFor="asc-day" className="block text-[11px] text-slate-300 mb-1">
                 Jour
               </label>
               <select
                 id="asc-day"
                 value={Math.min(parts.day, maxDays)}
                 onChange={(e) => updateParts({ day: Number(e.target.value) })}
-                className="w-full bg-white/[0.04] border border-white/15 rounded-xl px-2.5 py-2 font-mono-tabular text-xs text-white focus:border-amber-300/60 focus:ring-1 focus:ring-amber-300/40 outline-none transition-all cursor-pointer"
+                className="w-full bg-white/[0.04] border border-white/15 rounded-xl px-2.5 py-2 font-mono-tabular text-xs text-[#f3efe6] focus:border-[#f2d98c]/55 outline-none transition-colors cursor-pointer"
               >
                 {Array.from({ length: maxDays }, (_, i) => i + 1).map((d) => (
                   <option key={d} value={d}>
@@ -258,14 +258,14 @@ export const AscendantCalculatorModal: React.FC<AscendantCalculatorModalProps> =
             </div>
 
             <div className="sm:col-span-2">
-              <label htmlFor="asc-month" className="block text-[11px] text-slate-400 mb-1">
+              <label htmlFor="asc-month" className="block text-[11px] text-slate-300 mb-1">
                 Mois
               </label>
               <select
                 id="asc-month"
                 value={parts.month}
                 onChange={(e) => updateParts({ month: Number(e.target.value) })}
-                className="w-full bg-white/[0.04] border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white focus:border-amber-300/60 focus:ring-1 focus:ring-amber-300/40 outline-none transition-all cursor-pointer"
+                className="w-full bg-white/[0.04] border border-white/15 rounded-xl px-2.5 py-2 text-xs text-[#f3efe6] focus:border-[#f2d98c]/55 outline-none transition-colors cursor-pointer"
               >
                 {MONTHS_FR.map((mName, idx) => (
                   <option key={mName} value={idx + 1}>
@@ -276,14 +276,14 @@ export const AscendantCalculatorModal: React.FC<AscendantCalculatorModalProps> =
             </div>
 
             <div>
-              <label htmlFor="asc-year" className="block text-[11px] text-slate-400 mb-1">
+              <label htmlFor="asc-year" className="block text-[11px] text-slate-300 mb-1">
                 Année
               </label>
               <select
                 id="asc-year"
                 value={parts.year}
                 onChange={(e) => updateParts({ year: Number(e.target.value) })}
-                className="w-full bg-white/[0.04] border border-white/15 rounded-xl px-2.5 py-2 font-mono-tabular text-xs text-white focus:border-amber-300/60 focus:ring-1 focus:ring-amber-300/40 outline-none transition-all cursor-pointer"
+                className="w-full bg-white/[0.04] border border-white/15 rounded-xl px-2.5 py-2 font-mono-tabular text-xs text-[#f3efe6] focus:border-[#f2d98c]/55 outline-none transition-colors cursor-pointer"
               >
                 {YEARS_1900_2100.map((y) => (
                   <option key={y} value={y}>
@@ -294,14 +294,14 @@ export const AscendantCalculatorModal: React.FC<AscendantCalculatorModalProps> =
             </div>
 
             <div>
-              <label htmlFor="asc-hour" className="block text-[11px] text-slate-400 mb-1">
+              <label htmlFor="asc-hour" className="block text-[11px] text-slate-300 mb-1">
                 Heure
               </label>
               <select
                 id="asc-hour"
                 value={parts.hour}
                 onChange={(e) => updateParts({ hour: Number(e.target.value) })}
-                className="w-full bg-white/[0.04] border border-white/15 rounded-xl px-2.5 py-2 font-mono-tabular text-xs text-white focus:border-amber-300/60 focus:ring-1 focus:ring-amber-300/40 outline-none transition-all cursor-pointer"
+                className="w-full bg-white/[0.04] border border-white/15 rounded-xl px-2.5 py-2 font-mono-tabular text-xs text-[#f3efe6] focus:border-[#f2d98c]/55 outline-none transition-colors cursor-pointer"
               >
                 {HOURS_24.map((h) => (
                   <option key={h} value={h}>
@@ -312,14 +312,14 @@ export const AscendantCalculatorModal: React.FC<AscendantCalculatorModalProps> =
             </div>
 
             <div>
-              <label htmlFor="asc-minute" className="block text-[11px] text-slate-400 mb-1">
+              <label htmlFor="asc-minute" className="block text-[11px] text-slate-300 mb-1">
                 Minute
               </label>
               <select
                 id="asc-minute"
                 value={parts.minute}
                 onChange={(e) => updateParts({ minute: Number(e.target.value) })}
-                className="w-full bg-white/[0.04] border border-white/15 rounded-xl px-2.5 py-2 font-mono-tabular text-xs text-white focus:border-amber-300/60 focus:ring-1 focus:ring-amber-300/40 outline-none transition-all cursor-pointer"
+                className="w-full bg-white/[0.04] border border-white/15 rounded-xl px-2.5 py-2 font-mono-tabular text-xs text-[#f3efe6] focus:border-[#f2d98c]/55 outline-none transition-colors cursor-pointer"
               >
                 {MINUTES_60.map((m) => (
                   <option key={m} value={m}>
@@ -333,7 +333,7 @@ export const AscendantCalculatorModal: React.FC<AscendantCalculatorModalProps> =
           {/* Quick time step sensitivity buttons */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[11px] text-slate-400 mr-1">Ajuster l’heure :</span>
+              <span className="text-[11px] text-slate-300 mr-1">Ajuster l’heure :</span>
               {[
                 { label: '-1h', mins: -60 },
                 { label: '-15m', mins: -15 },
@@ -346,7 +346,7 @@ export const AscendantCalculatorModal: React.FC<AscendantCalculatorModalProps> =
                   key={st.label}
                   type="button"
                   onClick={() => stepMinutes(st.mins)}
-                  className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono-tabular text-[11px] text-slate-200 hover:border-amber-300/30 hover:text-white transition-all duration-300 cursor-pointer"
+                  className="h-7 inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.03] px-2.5 font-mono-tabular text-[11px] text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer"
                 >
                   {st.label}
                 </button>
@@ -356,7 +356,7 @@ export const AscendantCalculatorModal: React.FC<AscendantCalculatorModalProps> =
             <button
               type="button"
               onClick={() => setManualCoords((v) => !v)}
-              className="text-[11px] text-amber-200/80 hover:text-amber-100 underline-offset-4 hover:underline cursor-pointer transition-colors"
+              className="text-[11px] text-[#f2d98c] hover:text-[#f3efe6] underline-offset-4 hover:underline cursor-pointer transition-colors"
             >
               {manualCoords ? 'Utiliser la recherche de ville' : 'Saisir Lat / Lon manuelles'}
             </button>
@@ -365,7 +365,7 @@ export const AscendantCalculatorModal: React.FC<AscendantCalculatorModalProps> =
           {!manualCoords ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-end">
               <div>
-                <label htmlFor="asc-city" className="block text-[11px] text-slate-400 mb-1">
+                <label htmlFor="asc-city" className="block text-[11px] text-slate-300 mb-1">
                   Ville prédéfinie
                 </label>
                 <select
@@ -376,7 +376,7 @@ export const AscendantCalculatorModal: React.FC<AscendantCalculatorModalProps> =
                     setCustomLoc(null);
                     setCityId(e.target.value);
                   }}
-                  className="w-full bg-white/[0.04] border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:border-amber-300/60 focus:ring-1 focus:ring-amber-300/40 outline-none transition-all cursor-pointer"
+                  className="h-8 w-full bg-white/[0.04] border border-white/15 rounded-xl px-3 text-xs text-[#f3efe6] focus:border-[#f2d98c]/55 outline-none transition-colors cursor-pointer"
                 >
                   {customLoc && <option value="__custom__">{customLoc.name}</option>}
                   <optgroup label="France (Villes & Préfectures)">
@@ -397,7 +397,7 @@ export const AscendantCalculatorModal: React.FC<AscendantCalculatorModalProps> =
               </div>
 
               <div>
-                <label htmlFor="asc-place-search" className="block text-[11px] text-slate-400 mb-1">
+                <label htmlFor="asc-place-search" className="block text-[11px] text-slate-300 mb-1">
                   Toutes communes FR (nom, code postal, dép.) ou Monde
                 </label>
                 <div className="flex items-center gap-1.5">
@@ -410,7 +410,7 @@ export const AscendantCalculatorModal: React.FC<AscendantCalculatorModalProps> =
                     onKeyDown={(e) => {
                       if (e.key === 'Enter') void handleSearchPlace();
                     }}
-                    className="flex-1 bg-white/[0.04] border border-white/15 rounded-xl px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:border-amber-300/60 focus:ring-1 focus:ring-amber-300/40 outline-none transition-all"
+                    className="h-8 flex-1 bg-white/[0.04] border border-white/15 rounded-xl px-3 text-xs text-[#f3efe6] placeholder:text-slate-400 focus:border-[#f2d98c]/55 outline-none transition-colors"
                   />
                   {showVoiceDictation && (
                     <VoiceDictationButton
@@ -424,7 +424,7 @@ export const AscendantCalculatorModal: React.FC<AscendantCalculatorModalProps> =
                     type="button"
                     disabled={busy}
                     onClick={() => void handleSearchPlace()}
-                    className="rounded-xl border border-white/15 bg-white/[0.06] px-3.5 py-2 text-xs font-medium text-amber-100 hover:border-amber-300/30 disabled:opacity-50 transition-all duration-300 cursor-pointer"
+                    className="h-8 inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-3.5 text-xs font-medium text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.08] hover:text-[#f3efe6] disabled:opacity-50 transition-colors cursor-pointer"
                   >
                     {busy ? '...' : 'Chercher'}
                   </button>
@@ -434,7 +434,7 @@ export const AscendantCalculatorModal: React.FC<AscendantCalculatorModalProps> =
           ) : (
             <div className="grid grid-cols-3 gap-2.5 items-end">
               <div>
-                <label className="block text-[11px] text-slate-400 mb-1">Nom du lieu</label>
+                <label className="block text-[11px] text-slate-300 mb-1">Nom du lieu</label>
                 <input
                   type="text"
                   value={activeLoc.name}
@@ -445,11 +445,11 @@ export const AscendantCalculatorModal: React.FC<AscendantCalculatorModalProps> =
                       longitude: activeLoc.longitude,
                     })
                   }
-                  className="w-full bg-white/[0.04] border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:border-amber-300/60 focus:ring-1 focus:ring-amber-300/40 outline-none transition-all"
+                  className="h-8 w-full bg-white/[0.04] border border-white/15 rounded-xl px-3 text-xs text-[#f3efe6] focus:border-[#f2d98c]/55 outline-none transition-colors"
                 />
               </div>
               <div>
-                <label className="block text-[11px] text-slate-400 mb-1">Latitude</label>
+                <label className="block text-[11px] text-slate-300 mb-1">Latitude</label>
                 <input
                   type="number"
                   step="0.01"
@@ -461,11 +461,11 @@ export const AscendantCalculatorModal: React.FC<AscendantCalculatorModalProps> =
                       longitude: activeLoc.longitude,
                     })
                   }
-                  className="w-full bg-white/[0.04] border border-white/15 rounded-xl px-3 py-2 font-mono-tabular text-xs text-white focus:border-amber-300/60 focus:ring-1 focus:ring-amber-300/40 outline-none transition-all"
+                  className="h-8 w-full bg-white/[0.04] border border-white/15 rounded-xl px-3 font-mono-tabular text-xs text-[#f3efe6] focus:border-[#f2d98c]/55 outline-none transition-colors"
                 />
               </div>
               <div>
-                <label className="block text-[11px] text-slate-400 mb-1">Longitude</label>
+                <label className="block text-[11px] text-slate-300 mb-1">Longitude</label>
                 <input
                   type="number"
                   step="0.01"
@@ -477,7 +477,7 @@ export const AscendantCalculatorModal: React.FC<AscendantCalculatorModalProps> =
                       longitude: Number(e.target.value) || 0,
                     })
                   }
-                  className="w-full bg-white/[0.04] border border-white/15 rounded-xl px-3 py-2 font-mono-tabular text-xs text-white focus:border-amber-300/60 focus:ring-1 focus:ring-amber-300/40 outline-none transition-all"
+                  className="h-8 w-full bg-white/[0.04] border border-white/15 rounded-xl px-3 font-mono-tabular text-xs text-[#f3efe6] focus:border-[#f2d98c]/55 outline-none transition-colors"
                 />
               </div>
             </div>
@@ -485,16 +485,16 @@ export const AscendantCalculatorModal: React.FC<AscendantCalculatorModalProps> =
 
           {candidates.length > 1 && (
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[10px] text-slate-400">Communes trouvées :</span>
+              <span className="text-[10px] text-slate-300">Communes trouvées :</span>
               {candidates.slice(0, 8).map((cand) => (
                 <button
                   key={`${cand.name}-${cand.latitude}-${cand.longitude}`}
                   type="button"
                   onClick={() => setCustomLoc(cand)}
-                  className={`rounded-full border px-2.5 py-0.5 text-[11px] transition-all duration-300 cursor-pointer ${
+                  className={`h-7 inline-flex items-center justify-center rounded-full border px-2.5 text-[11px] transition-colors cursor-pointer ${
                     customLoc?.name === cand.name
-                      ? 'border-amber-300/50 bg-amber-400/20 text-amber-100'
-                      : 'border-white/10 bg-white/[0.03] text-slate-200 hover:border-amber-300/30'
+                      ? 'border-[#f2d98c] bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                      : 'border-white/15 bg-white/[0.03] text-slate-200 hover:border-[#f2d98c]/45'
                   }`}
                 >
                   {cand.name}
@@ -506,11 +506,11 @@ export const AscendantCalculatorModal: React.FC<AscendantCalculatorModalProps> =
         </div>
 
         {/* Dedicated Ascendant Result Card */}
-        <div className="rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-5 space-y-4 shadow-2xl shadow-black/50 hover:border-amber-300/30 transition-all duration-300">
+        <div className="rounded-3xl border border-white/12 bg-[#0b0e19]/65 backdrop-blur-xl p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3.5">
               <div
-                className="flex h-16 w-16 items-center justify-center rounded-2xl border text-3xl font-bold font-glyph shadow-lg"
+                className="flex h-16 w-16 items-center justify-center rounded-2xl border text-3xl font-bold font-glyph"
                 style={{
                   borderColor: `${result.ascSign.color}88`,
                   color: result.ascSign.color,
@@ -520,20 +520,20 @@ export const AscendantCalculatorModal: React.FC<AscendantCalculatorModalProps> =
                 {result.ascSign.symbol}
               </div>
               <div>
-                <div className="text-[11px] uppercase tracking-widest text-amber-200/80">
+                <div className="text-[11px] uppercase tracking-wider text-slate-300">
                   Votre Ascendant (Maison I)
                 </div>
-                <div className="font-display text-2xl font-bold bg-gradient-to-r from-amber-100 via-amber-200 to-indigo-200 bg-clip-text text-transparent tracking-widest uppercase">
+                <div className="font-serif text-2xl sm:text-3xl font-semibold text-[#f3efe6] leading-tight">
                   {result.ascSign.name}{' '}
-                  <span className="font-mono-tabular text-lg text-amber-200">
+                  <span className="font-mono-tabular text-lg text-[#f2d98c]">
                     {result.ascFormattedDeg}
                   </span>
                 </div>
                 <div className="flex flex-wrap items-center gap-2 mt-1 text-xs text-slate-200">
-                  <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[11px]">
+                  <span className="rounded-full border border-white/12 bg-white/[0.04] px-2.5 py-0.5 text-[11px]">
                     {result.ascSign.element} · {result.ascSign.modality}
                   </span>
-                  <span className="rounded-full border border-amber-300/20 bg-amber-400/10 px-2.5 py-0.5 text-[11px] text-amber-100">
+                  <span className="rounded-full border border-[#f2d98c]/25 bg-[#f2d98c]/10 px-2.5 py-0.5 text-[11px] text-[#f3efe6]">
                     Maître : <strong>{result.ascSign.ruler}</strong>
                   </span>
                 </div>
@@ -541,8 +541,8 @@ export const AscendantCalculatorModal: React.FC<AscendantCalculatorModalProps> =
             </div>
 
             <div className="text-right space-y-1 text-xs">
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-slate-200">
-                <MapPin className="w-3 h-3 text-amber-300/80" />
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 text-slate-200">
+                <MapPin className="w-3 h-3 text-[#f2d98c]" />
                 <span>{result.cityName}</span>
               </div>
               <div className="font-mono-tabular text-[11px] text-indigo-200">
@@ -552,22 +552,22 @@ export const AscendantCalculatorModal: React.FC<AscendantCalculatorModalProps> =
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs pt-2 border-t border-white/10">
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 hover:border-amber-300/30 transition-all duration-300">
-              <div className="text-[10px] uppercase tracking-wider text-slate-400">Descendant (Axe VII · Opposé)</div>
+            <div className="rounded-2xl border border-white/10 bg-white/[0.025] px-3.5 py-2.5">
+              <div className="text-[10px] uppercase tracking-wider text-slate-300">Descendant (Axe VII · Opposé)</div>
               <div className="font-semibold text-[#f3efe6] mt-1">
                 {result.dscSign.symbol} {result.dscSign.name}{' '}
-                <span className="font-mono-tabular text-slate-400">{result.dscFormattedDeg}</span>
+                <span className="font-mono-tabular text-slate-300">{result.dscFormattedDeg}</span>
               </div>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 hover:border-amber-300/30 transition-all duration-300">
-              <div className="text-[10px] uppercase tracking-wider text-slate-400">Milieu du Ciel (MC · Vocation)</div>
+            <div className="rounded-2xl border border-white/10 bg-white/[0.025] px-3.5 py-2.5">
+              <div className="text-[10px] uppercase tracking-wider text-slate-300">Milieu du Ciel (MC · Vocation)</div>
               <div className="font-semibold text-[#f3efe6] mt-1">
                 {result.mcSign.symbol} {result.mcSign.name}{' '}
-                <span className="font-mono-tabular text-slate-400">{result.mcFormattedDeg}</span>
+                <span className="font-mono-tabular text-slate-300">{result.mcFormattedDeg}</span>
               </div>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 hover:border-amber-300/30 transition-all duration-300">
-              <div className="text-[10px] uppercase tracking-wider text-amber-200/80">Rameau Chinois (Ascendant)</div>
+            <div className="rounded-2xl border border-white/10 bg-white/[0.025] px-3.5 py-2.5">
+              <div className="text-[10px] uppercase tracking-wider text-[#f2d98c]/90">Rameau Chinois (Ascendant)</div>
               <div className="font-semibold mt-1" style={{ color: chineseAsc.sign.color }}>
                 {chineseAsc.sign.branchHanzi}
                 {chineseAsc.sign.hanzi} {chineseAsc.sign.name} ({chineseAsc.sign.wuXing} ·{' '}
@@ -577,10 +577,10 @@ export const AscendantCalculatorModal: React.FC<AscendantCalculatorModalProps> =
           </div>
 
           <div className="space-y-2.5 text-xs leading-relaxed border-t border-white/10 pt-3">
-            <div className="font-serif italic text-sm text-amber-100">{deep.decanNote}</div>
+            <div className="font-serif italic text-sm text-[#f3efe6]">{deep.decanNote}</div>
             <div className="grid grid-cols-1 gap-2">
               <div className="rounded-2xl border border-white/10 bg-[#07070C]/50 p-3 text-slate-200 leading-relaxed">
-                <strong className="text-amber-200">Tempérament &amp; Posture : </strong>
+                <strong className="text-[#f2d98c]">Tempérament &amp; Posture : </strong>
                 {deep.temperament}
               </div>
               <div className="rounded-2xl border border-white/10 bg-[#07070C]/50 p-3 text-slate-200 leading-relaxed">
@@ -600,9 +600,9 @@ export const AscendantCalculatorModal: React.FC<AscendantCalculatorModalProps> =
           <button
             type="button"
             onClick={() => void handleCopy()}
-            className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs font-medium text-slate-200 hover:border-amber-300/30 hover:text-white transition-all duration-300 cursor-pointer"
+            className="h-9 inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-4 text-xs font-medium text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer whitespace-nowrap"
           >
-            {copied ? <Check className="w-3.5 h-3.5 text-emerald-300" /> : <Copy className="w-3.5 h-3.5 text-amber-300/80" />}
+            {copied ? <Check className="w-3.5 h-3.5 text-emerald-300" /> : <Copy className="w-3.5 h-3.5 text-[#f2d98c]" />}
             <span>{copied ? 'Ascendant copié' : 'Copier le résultat'}</span>
           </button>
 
@@ -627,7 +627,7 @@ export const AscendantCalculatorModal: React.FC<AscendantCalculatorModalProps> =
                 });
                 onClose();
               }}
-              className="flex items-center gap-2 bg-gradient-to-r from-amber-500/80 via-amber-400/80 to-yellow-500/80 text-slate-950 font-semibold tracking-wide rounded-full px-8 py-3.5 text-xs shadow-[0_0_25px_rgba(245,158,11,0.3)] hover:shadow-[0_0_35px_rgba(245,158,11,0.5)] hover:scale-[1.02] transition-all cursor-pointer"
+              className="h-9 inline-flex items-center justify-center gap-2 rounded-full border border-[#f2d98c] bg-[#f2d98c] px-5 text-xs font-semibold text-[#0b0e19] hover:bg-[#f6e3a6] transition-colors cursor-pointer whitespace-nowrap"
             >
               <Sparkles className="w-4 h-4" />
               <span>Charger dans le thème complet</span>

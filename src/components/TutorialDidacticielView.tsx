@@ -357,25 +357,25 @@ const ACCENT_PALETTE: Record<
   }
 > = {
   gold: {
-    borderActive: 'border-amber-300/60',
-    bgActive: 'bg-amber-400/12',
-    textAccent: 'text-amber-200',
-    badge: 'border-amber-300/40 bg-amber-400/12 text-amber-200',
-    buttonGradient: 'from-amber-400/95 via-amber-300/95 to-yellow-400/95 text-slate-950 shadow-[0_0_24px_rgba(251,191,36,0.35)]',
+    borderActive: 'border-[#f2d98c]/55',
+    bgActive: 'bg-[#f2d98c]/[0.08]',
+    textAccent: 'text-[#f2d98c]',
+    badge: 'border-[#f2d98c]/35 bg-[#f2d98c]/10 text-[#f2d98c]',
+    buttonGradient: 'border-[#f2d98c] bg-[#f2d98c] text-[#0b0e19] hover:bg-[#f6e3a6]',
   },
   lavender: {
-    borderActive: 'border-purple-300/60',
-    bgActive: 'bg-purple-500/14',
+    borderActive: 'border-purple-300/55',
+    bgActive: 'bg-purple-400/[0.08]',
     textAccent: 'text-purple-200',
-    badge: 'border-purple-300/40 bg-purple-400/12 text-purple-200',
-    buttonGradient: 'from-purple-400/90 via-fuchsia-300/90 to-indigo-300/90 text-slate-950 shadow-[0_0_24px_rgba(192,132,252,0.35)]',
+    badge: 'border-purple-300/35 bg-purple-400/10 text-purple-200',
+    buttonGradient: 'border-[#f2d98c] bg-[#f2d98c] text-[#0b0e19] hover:bg-[#f6e3a6]',
   },
   glacier: {
-    borderActive: 'border-sky-300/60',
-    bgActive: 'bg-sky-500/14',
+    borderActive: 'border-sky-300/55',
+    bgActive: 'bg-sky-400/[0.08]',
     textAccent: 'text-sky-200',
-    badge: 'border-sky-300/40 bg-sky-400/12 text-sky-200',
-    buttonGradient: 'from-sky-400/90 via-cyan-300/90 to-indigo-300/90 text-slate-950 shadow-[0_0_24px_rgba(56,189,248,0.35)]',
+    badge: 'border-sky-300/35 bg-sky-400/10 text-sky-200',
+    buttonGradient: 'border-[#f2d98c] bg-[#f2d98c] text-[#0b0e19] hover:bg-[#f6e3a6]',
   },
 };
 
@@ -507,40 +507,40 @@ export const TutorialDidacticielView: React.FC<TutorialDidacticielViewProps> = (
     <div className="no-print fixed inset-0 z-10 overflow-y-auto cosmic-scroll pt-20 pb-28 px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-[1260px] space-y-5">
         {/* Hero Header + Mastery Ring */}
-        <section className="cosmic-glass-panel rounded-3xl border border-amber-200/30 bg-[#151824]/78 backdrop-blur-xl p-6 sm:p-7 shadow-[0_18px_55px_rgba(0,0,0,0.62)]">
+        <section className="cosmic-glass-panel rounded-3xl border border-white/12 bg-[#0c0f1a]/62 backdrop-blur-xl p-6 sm:p-7 shadow-xl shadow-black/35">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2.5 max-w-3xl">
-              <div className="flex flex-wrap items-center gap-2 text-xs text-amber-200/90">
-                <GraduationCap className="h-4 w-4 text-amber-300 shrink-0" />
+              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-300">
+                <GraduationCap className="h-4 w-4 text-[#f2d98c] shrink-0" />
                 <span>Didacticiel Interactif</span>
                 <span aria-hidden="true" className="text-white/30">·</span>
                 <span>Thème Natal, Révolution Solaire &amp; Transits</span>
               </div>
-              <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-widest uppercase bg-gradient-to-r from-amber-100 via-amber-200 to-indigo-200 bg-clip-text text-transparent">
+              <h1 className="font-serif text-3xl sm:text-4xl font-semibold tracking-normal text-[#f3efe6]">
                 Maîtrisez Vos Cartes du Ciel
               </h1>
-              <p className="font-serif italic text-base sm:text-lg text-amber-100/85 leading-relaxed">
+              <p className="font-serif italic text-base sm:text-lg text-slate-200 leading-relaxed">
                 Trois parcours guidés pas à pas pour passer de la saisie astronomique à la lecture astrologique de précision, directement connectés à vos outils actifs.
               </p>
             </div>
 
-            <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-[#0c101d]/80 px-5 py-3.5 shrink-0">
+            <div className="flex items-center gap-4 rounded-2xl border border-white/12 bg-[#0b0e19]/65 px-5 py-3.5 shrink-0">
               <CircularCosmicProgress
                 percentage={Math.max(8, overallPercent)}
                 color={activeTrack.accent}
               />
               <div className="space-y-1">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
+                <div className="text-[11px] font-medium uppercase tracking-wider text-slate-300">
                   Progression Globale
                 </div>
-                <div className="font-mono-tabular text-sm font-semibold text-amber-100">
+                <div className="font-mono-tabular text-sm font-semibold text-[#f3efe6]">
                   {totalCompletedCount} / {totalSteps} étapes validées
                 </div>
                 {totalCompletedCount > 0 && (
                   <button
                     type="button"
                     onClick={handleResetProgress}
-                    className="inline-flex items-center gap-1 text-[11px] text-slate-400 hover:text-amber-200 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1 text-[11px] text-slate-300 hover:text-[#f2d98c] transition-colors cursor-pointer"
                   >
                     <RotateCcw className="h-3 w-3" />
                     <span>Réinitialiser</span>
@@ -562,10 +562,10 @@ export const TutorialDidacticielView: React.FC<TutorialDidacticielViewProps> = (
                   key={track.id}
                   type="button"
                   onClick={() => setActiveTrackId(track.id)}
-                  className={`cosmic-glass-card text-left rounded-2xl border p-4 cursor-pointer ${
+                  className={`cosmic-glass-card text-left rounded-2xl border p-4 transition-colors cursor-pointer ${
                     isSelected
-                      ? `${trPal.borderActive} ${trPal.bgActive} shadow-[0_0_28px_rgba(251,191,36,0.12)]`
-                      : 'border-white/10 bg-white/[0.025] hover:bg-white/[0.04]'
+                      ? `${trPal.borderActive} ${trPal.bgActive}`
+                      : 'border-white/12 bg-white/[0.025] hover:border-white/25 hover:bg-white/[0.04]'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
@@ -574,21 +574,21 @@ export const TutorialDidacticielView: React.FC<TutorialDidacticielViewProps> = (
                         className={`flex h-9 w-9 items-center justify-center rounded-xl border ${
                           isSelected
                             ? `${trPal.borderActive} ${trPal.bgActive} ${trPal.textAccent}`
-                            : 'border-white/15 bg-white/[0.04] text-amber-200/80'
+                            : 'border-white/15 bg-white/[0.04] text-[#f2d98c]/85'
                         }`}
                       >
                         <Icon className="h-4.5 w-4.5" />
                       </div>
                       <div>
-                        <div className="text-[11px] font-medium text-slate-400">
+                        <div className="text-[11px] font-medium text-slate-300">
                           {track.roman} · {track.durationLabel}
                         </div>
-                        <div className="font-display text-sm font-semibold tracking-wider text-amber-100">
+                        <div className="font-serif text-base font-semibold text-[#f3efe6] leading-snug">
                           {track.shortTitle}
                         </div>
                       </div>
                     </div>
-                    <span className="font-mono-tabular text-xs font-semibold text-amber-200">
+                    <span className="font-mono-tabular text-xs font-semibold text-[#f2d98c]">
                       {doneInTrack}/{track.steps.length}
                     </span>
                   </div>
@@ -602,11 +602,11 @@ export const TutorialDidacticielView: React.FC<TutorialDidacticielViewProps> = (
         </section>
 
         {/* Live Context Bar Showing Actual User Data for the Selected Track */}
-        <section className="cosmic-glass-panel rounded-2xl border border-white/10 bg-[#101423]/85 backdrop-blur-xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <section className="cosmic-glass-panel rounded-2xl border border-white/12 bg-[#0c0f1a]/65 backdrop-blur-xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
           {activeTrack.id === 'natal' && (
             <>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-slate-300">
-                <span className="font-semibold text-amber-200">Votre thème actif :</span>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-slate-200">
+                <span className="font-semibold text-[#f2d98c]">Votre thème actif :</span>
                 <span>{draftProfile.name.trim() || 'Thème sans nom'}</span>
                 <span aria-hidden="true" className="text-white/25">·</span>
                 <span>{natalChart.cityName}</span>
@@ -636,7 +636,7 @@ export const TutorialDidacticielView: React.FC<TutorialDidacticielViewProps> = (
               <button
                 type="button"
                 onClick={actions.onOpenNatalEditor}
-                className="text-xs font-semibold text-amber-200 hover:text-amber-100 underline underline-offset-4 cursor-pointer whitespace-nowrap"
+                className="text-xs font-semibold text-[#f2d98c] hover:text-[#f3efe6] underline underline-offset-4 cursor-pointer whitespace-nowrap"
               >
                 Éditer ce profil
               </button>
@@ -645,21 +645,21 @@ export const TutorialDidacticielView: React.FC<TutorialDidacticielViewProps> = (
 
           {activeTrack.id === 'solarReturn' && (
             <>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-slate-300">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-slate-200">
                 <span className="font-semibold text-purple-200">Révolution Solaire active :</span>
                 <span className="font-mono-tabular">Année {solarReturnYear}</span>
                 {solarReturnLocationName && (
                   <>
                     <span aria-hidden="true" className="text-white/25">·</span>
                     <span>
-                      Résidence : <strong className="text-amber-200">{solarReturnLocationName}</strong>
+                      Résidence : <strong className="text-[#f2d98c]">{solarReturnLocationName}</strong>
                     </span>
                   </>
                 )}
                 <span aria-hidden="true" className="text-white/25">·</span>
                 <span>
                   Retour exact :{' '}
-                  <strong className="font-mono-tabular text-amber-100">
+                  <strong className="font-mono-tabular text-[#f3efe6]">
                     {solarReturnExactDate ? fmtDateTime(solarReturnExactDate) : '—'}
                   </strong>
                 </span>
@@ -675,7 +675,7 @@ export const TutorialDidacticielView: React.FC<TutorialDidacticielViewProps> = (
               <button
                 type="button"
                 onClick={actions.onOpenSolarReturnWheel}
-                className="text-xs font-semibold text-purple-200 hover:text-purple-100 underline underline-offset-4 cursor-pointer whitespace-nowrap"
+                className="text-xs font-semibold text-purple-200 hover:text-[#f3efe6] underline underline-offset-4 cursor-pointer whitespace-nowrap"
               >
                 Ouvrir la roue RS {solarReturnYear}
               </button>
@@ -684,9 +684,9 @@ export const TutorialDidacticielView: React.FC<TutorialDidacticielViewProps> = (
 
           {activeTrack.id === 'transits' && (
             <>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-slate-300">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-slate-200">
                 <span className="font-semibold text-sky-200">Ciel de Transit actif :</span>
-                <span className="font-mono-tabular text-amber-100">{fmtDateTime(transitDate)}</span>
+                <span className="font-mono-tabular text-[#f3efe6]">{fmtDateTime(transitDate)}</span>
                 <span aria-hidden="true" className="text-white/25">·</span>
                 <span>Base natale : {draftProfile.name.trim() || 'Thème actif'}</span>
                 <span aria-hidden="true" className="text-white/25">·</span>
@@ -697,7 +697,7 @@ export const TutorialDidacticielView: React.FC<TutorialDidacticielViewProps> = (
               <button
                 type="button"
                 onClick={actions.onOpenTransitsWheel}
-                className="text-xs font-semibold text-sky-200 hover:text-sky-100 underline underline-offset-4 cursor-pointer whitespace-nowrap"
+                className="text-xs font-semibold text-sky-200 hover:text-[#f3efe6] underline underline-offset-4 cursor-pointer whitespace-nowrap"
               >
                 Ouvrir Roue &amp; Spacetime
               </button>
@@ -708,14 +708,14 @@ export const TutorialDidacticielView: React.FC<TutorialDidacticielViewProps> = (
         {/* Two-Zone Interactive Tutorial Stage */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           {/* Left Zone: Step Rail & Track Progress (4 cols) */}
-          <aside className="cosmic-glass-panel lg:col-span-4 rounded-3xl border border-amber-200/25 bg-[#151824]/75 backdrop-blur-xl p-5 shadow-2xl shadow-black/50 flex flex-col justify-between gap-5">
+          <aside className="cosmic-glass-panel lg:col-span-4 rounded-3xl border border-white/12 bg-[#0c0f1a]/62 backdrop-blur-xl p-5 shadow-xl shadow-black/35 flex flex-col justify-between gap-5">
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
                 <div>
                   <div className={`text-[11px] font-semibold uppercase tracking-wider ${palette.textAccent}`}>
                     {activeTrack.roman}
                   </div>
-                  <h2 className="font-display text-base font-semibold text-amber-100 tracking-wide">
+                  <h2 className="font-serif text-lg font-semibold text-[#f3efe6] leading-snug">
                     {activeTrack.title}
                   </h2>
                 </div>
@@ -733,9 +733,9 @@ export const TutorialDidacticielView: React.FC<TutorialDidacticielViewProps> = (
                       <button
                         type="button"
                         onClick={() => setActiveStepIndex(idx)}
-                        className={`w-full text-left flex items-start gap-3 rounded-2xl border p-3.5 transition-all duration-200 cursor-pointer ${
+                        className={`w-full text-left flex items-start gap-3 rounded-2xl border p-3.5 transition-colors cursor-pointer ${
                           isActive
-                            ? `${palette.borderActive} ${palette.bgActive} shadow-lg shadow-black/30`
+                            ? `${palette.borderActive} ${palette.bgActive}`
                             : 'border-white/10 bg-white/[0.02] hover:border-white/25 hover:bg-white/[0.04]'
                         }`}
                       >
@@ -745,16 +745,16 @@ export const TutorialDidacticielView: React.FC<TutorialDidacticielViewProps> = (
                               ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-200'
                               : isActive
                                 ? `${palette.borderActive} ${palette.bgActive} ${palette.textAccent}`
-                                : 'border-white/15 bg-white/[0.04] text-slate-400'
+                                : 'border-white/15 bg-white/[0.04] text-slate-300'
                           }`}
                         >
                           {isDone ? <Check className="h-3.5 w-3.5" /> : step.number}
                         </span>
                         <div className="min-w-0 flex-1">
-                          <div className="text-xs sm:text-[13px] font-semibold text-amber-100 leading-snug">
+                          <div className="text-xs sm:text-[13px] font-semibold text-[#f3efe6] leading-snug">
                             {step.title}
                           </div>
-                          <div className="text-[11px] text-slate-400 mt-0.5 line-clamp-1">
+                          <div className="text-[11px] text-slate-300 mt-0.5 line-clamp-1">
                             {step.subtitle}
                           </div>
                         </div>
@@ -768,11 +768,11 @@ export const TutorialDidacticielView: React.FC<TutorialDidacticielViewProps> = (
             <div className="pt-3 border-t border-white/10 space-y-2">
               <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-amber-400 via-purple-400 to-sky-400 transition-all duration-500"
+                  className="h-full rounded-full bg-[#f2d98c] transition-all duration-500"
                   style={{ width: `${Math.max(4, trackPercent)}%` }}
                 />
               </div>
-              <div className="flex items-center justify-between text-[11px] text-slate-400">
+              <div className="flex items-center justify-between text-[11px] text-slate-300">
                 <span>Progression de ce parcours</span>
                 <span className="font-mono-tabular text-slate-200">
                   {trackCompletedCount} / {activeTrack.steps.length} validées
@@ -782,7 +782,7 @@ export const TutorialDidacticielView: React.FC<TutorialDidacticielViewProps> = (
           </aside>
 
           {/* Right Zone: Active Step Spotlight Stage (8 cols) */}
-          <section className="cosmic-glass-panel lg:col-span-8 rounded-3xl border border-amber-200/30 bg-[#151824]/80 backdrop-blur-xl p-6 sm:p-7 shadow-2xl shadow-black/50 flex flex-col justify-between gap-6">
+          <section className="cosmic-glass-panel lg:col-span-8 rounded-3xl border border-white/12 bg-[#0c0f1a]/65 backdrop-blur-xl p-6 sm:p-7 shadow-xl shadow-black/35 flex flex-col justify-between gap-6">
             <div className="space-y-5">
               {/* Step Header */}
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-white/10">
@@ -791,14 +791,14 @@ export const TutorialDidacticielView: React.FC<TutorialDidacticielViewProps> = (
                     <StepIcon className="h-5 w-5" />
                   </div>
                   <div className="space-y-1">
-                    <div className="flex items-center gap-2 text-xs text-slate-400">
+                    <div className="flex items-center gap-2 text-xs text-slate-300">
                       <span className={`font-semibold ${palette.textAccent}`}>
                         Étape {activeStep.number} / 0{activeTrack.steps.length}
                       </span>
                       <span aria-hidden="true">·</span>
                       <span>{activeStep.subtitle}</span>
                     </div>
-                    <h3 className="font-display text-lg sm:text-xl font-semibold tracking-wide text-amber-100">
+                    <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#f3efe6] leading-snug">
                       {activeStep.title}
                     </h3>
                   </div>
@@ -809,10 +809,10 @@ export const TutorialDidacticielView: React.FC<TutorialDidacticielViewProps> = (
                     <button
                       type="button"
                       onClick={() => handleToggleSpeechStep(activeStep)}
-                      className={`flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-medium transition-all cursor-pointer whitespace-nowrap ${
+                      className={`h-8 inline-flex items-center justify-center gap-1.5 rounded-full border px-3.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                         speakingStepId === activeStep.id
                           ? 'border-rose-300/60 bg-rose-500/20 text-rose-100'
-                          : 'border-white/15 bg-white/[0.04] text-slate-200 hover:border-amber-300/45 hover:text-amber-100'
+                          : 'border-white/15 bg-white/[0.03] text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6]'
                       }`}
                     >
                       {speakingStepId === activeStep.id ? (
@@ -822,7 +822,7 @@ export const TutorialDidacticielView: React.FC<TutorialDidacticielViewProps> = (
                         </>
                       ) : (
                         <>
-                          <Volume2 className="h-3.5 w-3.5 text-amber-300" />
+                          <Volume2 className="h-3.5 w-3.5 text-[#f2d98c]" />
                           <span>Écouter l’étape</span>
                         </>
                       )}
@@ -832,10 +832,10 @@ export const TutorialDidacticielView: React.FC<TutorialDidacticielViewProps> = (
                   <button
                     type="button"
                     onClick={() => toggleStepComplete(activeStep.id)}
-                    className={`flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                    className={`h-8 inline-flex items-center justify-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                       isCurrentCompleted
                         ? 'border-emerald-400/55 bg-emerald-500/20 text-emerald-100'
-                        : 'border-white/15 bg-white/[0.04] text-slate-200 hover:border-emerald-300/45'
+                        : 'border-white/15 bg-white/[0.03] text-slate-200 hover:border-emerald-300/45 hover:bg-white/[0.06]'
                     }`}
                   >
                     <CheckCircle2 className="h-3.5 w-3.5" />
@@ -851,16 +851,16 @@ export const TutorialDidacticielView: React.FC<TutorialDidacticielViewProps> = (
 
               {/* Actionable Checklist */}
               <div className="space-y-2.5">
-                <div className="text-xs font-semibold uppercase tracking-wider text-amber-200/85">
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-[#f2d98c]">
                   Points clés à vérifier
                 </div>
                 <ul className="space-y-2">
                   {activeStep.checklist.map((point) => (
                     <li
                       key={point}
-                      className="flex items-start gap-2.5 rounded-2xl border border-white/10 bg-[#0b0e19]/75 px-4 py-2.5 text-xs sm:text-[13px] text-slate-200 leading-relaxed"
+                      className="flex items-start gap-2.5 rounded-2xl border border-white/10 bg-[#0b0e19]/65 px-4 py-2.5 text-xs sm:text-[13px] text-slate-200 leading-relaxed"
                     >
-                      <Sparkles className="h-3.5 w-3.5 text-amber-300/85 shrink-0 mt-0.5" />
+                      <Sparkles className="h-3.5 w-3.5 text-[#f2d98c] shrink-0 mt-0.5" />
                       <span>{point}</span>
                     </li>
                   ))}
@@ -868,11 +868,11 @@ export const TutorialDidacticielView: React.FC<TutorialDidacticielViewProps> = (
               </div>
 
               {/* Astrologer Callout */}
-              <div className="rounded-2xl border border-amber-300/25 bg-amber-400/[0.06] px-4 py-3.5">
-                <div className="text-[11px] font-semibold uppercase tracking-wider text-amber-200">
+              <div className="rounded-2xl border border-[#f2d98c]/25 bg-[#f2d98c]/[0.05] px-4 py-3.5">
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-[#f2d98c]">
                   Astuce d’astrologue
                 </div>
-                <p className="mt-1 font-serif italic text-sm sm:text-base text-amber-100/90 leading-relaxed">
+                <p className="mt-1 font-serif italic text-sm sm:text-base text-[#f3efe6]/90 leading-relaxed">
                   « {activeStep.astrologerTip} »
                 </p>
               </div>
@@ -884,7 +884,7 @@ export const TutorialDidacticielView: React.FC<TutorialDidacticielViewProps> = (
                 <button
                   type="button"
                   onClick={() => activeStep.primaryAction(actions)}
-                  className={`inline-flex items-center gap-2 rounded-full bg-gradient-to-r px-5 py-2.5 text-xs font-semibold transition-all hover:scale-[1.02] cursor-pointer whitespace-nowrap ${palette.buttonGradient}`}
+                  className={`h-9 inline-flex items-center justify-center gap-2 rounded-full border px-4 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${palette.buttonGradient}`}
                 >
                   <span>{activeStep.primaryActionLabel}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -894,7 +894,7 @@ export const TutorialDidacticielView: React.FC<TutorialDidacticielViewProps> = (
                   <button
                     type="button"
                     onClick={() => activeStep.secondaryAction?.(actions)}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs font-medium text-slate-200 hover:border-amber-300/45 hover:text-amber-100 transition-all cursor-pointer whitespace-nowrap"
+                    className="h-9 inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-4 text-xs font-medium text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer whitespace-nowrap"
                   >
                     <span>{activeStep.secondaryActionLabel}</span>
                   </button>
@@ -906,7 +906,7 @@ export const TutorialDidacticielView: React.FC<TutorialDidacticielViewProps> = (
                   type="button"
                   disabled={activeStepIndex === 0}
                   onClick={() => setActiveStepIndex(activeStepIndex - 1)}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-slate-200 hover:border-amber-300/40 disabled:opacity-35 disabled:cursor-not-allowed transition-all cursor-pointer"
+                  className="h-9 inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-3.5 text-xs font-medium text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                   <span>Précédent</span>
@@ -916,7 +916,7 @@ export const TutorialDidacticielView: React.FC<TutorialDidacticielViewProps> = (
                   <button
                     type="button"
                     onClick={handleMarkAndNext}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-amber-400/15 px-4 py-2 text-xs font-semibold text-amber-100 hover:bg-amber-400/25 transition-all cursor-pointer"
+                    className="h-9 inline-flex items-center justify-center gap-1.5 rounded-full border border-[#f2d98c]/45 bg-[#f2d98c]/12 px-4 text-xs font-semibold text-[#f3efe6] hover:bg-[#f2d98c]/22 transition-colors cursor-pointer whitespace-nowrap"
                   >
                     <span>Valider &amp; Suivant</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -934,7 +934,7 @@ export const TutorialDidacticielView: React.FC<TutorialDidacticielViewProps> = (
                             : 'natal';
                       setActiveTrackId(nextTrack);
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/45 bg-emerald-500/20 px-4 py-2 text-xs font-semibold text-emerald-100 hover:bg-emerald-500/30 transition-all cursor-pointer"
+                    className="h-9 inline-flex items-center justify-center gap-1.5 rounded-full border border-emerald-400/45 bg-emerald-500/20 px-4 text-xs font-semibold text-emerald-100 hover:bg-emerald-500/30 transition-colors cursor-pointer whitespace-nowrap"
                   >
                     <Check className="h-3.5 w-3.5" />
                     <span>

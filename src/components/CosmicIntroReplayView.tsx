@@ -121,6 +121,9 @@ function dashStyle(length: number, progress: number): React.CSSProperties {
   };
 }
 
+const toAudioTimelineSec = (tSec: number): number =>
+  (tSec / COSMIC_SPLASH_DURATION_SEC) * 100;
+
 export const CosmicIntroReplayView: React.FC<CosmicIntroReplayViewProps> = ({
   onEnterUniverse,
   appName = 'URANIE VR',
@@ -134,7 +137,7 @@ export const CosmicIntroReplayView: React.FC<CosmicIntroReplayViewProps> = ({
 
   const [isPlaying, setIsPlaying] = useState<boolean>(!prefersReducedMotion);
   const [elapsedSec, setElapsedSec] = useState<number>(
-    prefersReducedMotion ? COSMIC_SPLASH_DURATION_SEC - 2 : 0
+    prefersReducedMotion ? COSMIC_SPLASH_DURATION_SEC - 0.5 : 0
   );
   const [soundEnabled, setSoundEnabled] = useState<boolean>(false);
   const [audioBlockedNotice, setAudioBlockedNotice] = useState<boolean>(false);
@@ -143,7 +146,7 @@ export const CosmicIntroReplayView: React.FC<CosmicIntroReplayViewProps> = ({
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const audioRef = useRef<CosmicSplashAudioEngine | null>(null);
-  const timeRef = useRef<number>(prefersReducedMotion ? COSMIC_SPLASH_DURATION_SEC - 2 : 0);
+  const timeRef = useRef<number>(prefersReducedMotion ? COSMIC_SPLASH_DURATION_SEC - 0.5 : 0);
   const isPlayingRef = useRef<boolean>(!prefersReducedMotion);
   const frameStateRef = useRef(computeSplashFrame(timeRef.current));
 
@@ -162,7 +165,7 @@ export const CosmicIntroReplayView: React.FC<CosmicIntroReplayViewProps> = ({
       if (ok) {
         setSoundEnabled(true);
         setAudioBlockedNotice(false);
-        engine.syncToTime(timeRef.current, isPlayingRef.current);
+        engine.syncToTime(toAudioTimelineSec(timeRef.current), isPlayingRef.current);
       } else {
         setSoundEnabled(false);
         setAudioBlockedNotice(true);
@@ -185,7 +188,7 @@ export const CosmicIntroReplayView: React.FC<CosmicIntroReplayViewProps> = ({
         engine.setMuted(false);
         setSoundEnabled(true);
         setAudioBlockedNotice(false);
-        engine.syncToTime(timeRef.current, isPlayingRef.current);
+        engine.syncToTime(toAudioTimelineSec(timeRef.current), isPlayingRef.current);
       }
       return;
     }
@@ -193,7 +196,7 @@ export const CosmicIntroReplayView: React.FC<CosmicIntroReplayViewProps> = ({
     engine.setMuted(nextMuted);
     setSoundEnabled(!nextMuted);
     setAudioBlockedNotice(false);
-    engine.syncToTime(timeRef.current, isPlayingRef.current);
+    engine.syncToTime(toAudioTimelineSec(timeRef.current), isPlayingRef.current);
   }, []);
 
   const handleSeek = useCallback(async (targetSec: number) => {
@@ -212,7 +215,7 @@ export const CosmicIntroReplayView: React.FC<CosmicIntroReplayViewProps> = ({
         setAudioBlockedNotice(false);
       }
     }
-    audioRef.current?.syncToTime(clamped, isPlayingRef.current);
+    audioRef.current?.syncToTime(toAudioTimelineSec(clamped), isPlayingRef.current);
   }, []);
 
   const handleReplay = useCallback(async () => {
@@ -352,7 +355,7 @@ export const CosmicIntroReplayView: React.FC<CosmicIntroReplayViewProps> = ({
       frameStateRef.current = frame;
 
       // Sync audio cues continuously
-      audioRef.current?.syncToTime(timeRef.current, isPlayingRef.current);
+      audioRef.current?.syncToTime(toAudioTimelineSec(timeRef.current), isPlayingRef.current);
 
       // Sync React SVG/HUD at ~30fps
       if (nowTs - lastReactSyncTs >= 32 || timeRef.current >= COSMIC_SPLASH_DURATION_SEC) {
@@ -535,7 +538,7 @@ export const CosmicIntroReplayView: React.FC<CosmicIntroReplayViewProps> = ({
       {!cinemaMode && (
         <div
           className={`fixed top-16 sm:top-[70px] left-0 right-0 z-30 mx-auto flex max-w-5xl items-center justify-between px-4 transition-opacity duration-700 ${
-            frame.tSec >= 1.5 ? 'opacity-100' : 'opacity-70'
+            frame.tSec >= 0.375 ? 'opacity-100' : 'opacity-70'
           }`}
         >
           <div className="flex items-center gap-2">
@@ -545,18 +548,18 @@ export const CosmicIntroReplayView: React.FC<CosmicIntroReplayViewProps> = ({
                 e.stopPropagation();
                 void handleToggleSound();
               }}
-              className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-medium backdrop-blur-xl transition-all cursor-pointer ${
+              className={`h-8 inline-flex items-center justify-center gap-1.5 rounded-full border px-3 text-[11px] font-medium backdrop-blur-xl transition-colors cursor-pointer whitespace-nowrap ${
                 audioBlockedNotice && !soundEnabled
-                  ? 'border-amber-300/60 bg-amber-400/20 text-amber-100 animate-pulse'
+                  ? 'border-[#f2d98c]/60 bg-[#f2d98c]/18 text-[#f3efe6] animate-pulse'
                   : soundEnabled
-                    ? 'border-amber-200/30 bg-[#0b1022]/75 text-amber-100 hover:border-amber-300/60'
-                    : 'border-white/15 bg-[#0b1022]/70 text-slate-300 hover:text-white'
+                    ? 'border-white/15 bg-[#0c0f1a]/72 text-[#f3efe6] hover:border-[#f2d98c]/45'
+                    : 'border-white/15 bg-[#0c0f1a]/68 text-slate-200 hover:border-[#f2d98c]/45 hover:text-[#f3efe6]'
               }`}
             >
               {soundEnabled ? (
-                <Volume2 className="h-3.5 w-3.5 text-amber-300" />
+                <Volume2 className="h-3.5 w-3.5 text-[#f2d98c]" />
               ) : (
-                <VolumeX className="h-3.5 w-3.5 text-slate-400" />
+                <VolumeX className="h-3.5 w-3.5 text-slate-300" />
               )}
               <span>
                 {audioBlockedNotice && !soundEnabled
@@ -574,9 +577,9 @@ export const CosmicIntroReplayView: React.FC<CosmicIntroReplayViewProps> = ({
                 setCinemaMode(true);
               }}
               title="Masquer l’interface pour une immersion pure"
-              className="hidden sm:flex items-center gap-1.5 rounded-full border border-white/15 bg-[#0b1022]/70 backdrop-blur-xl px-3 py-1.5 text-[11px] text-slate-300 hover:border-amber-300/40 hover:text-amber-100 transition-all cursor-pointer"
+              className="hidden sm:inline-flex h-8 items-center justify-center gap-1.5 rounded-full border border-white/15 bg-[#0c0f1a]/72 backdrop-blur-xl px-3 text-[11px] font-medium text-slate-200 hover:border-[#f2d98c]/45 hover:text-[#f3efe6] transition-colors cursor-pointer whitespace-nowrap"
             >
-              <Maximize2 className="h-3 w-3 text-amber-300/80" />
+              <Maximize2 className="h-3 w-3 text-[#f2d98c]" />
               <span>Mode Cinéma</span>
             </button>
           </div>
@@ -588,9 +591,9 @@ export const CosmicIntroReplayView: React.FC<CosmicIntroReplayViewProps> = ({
               handleExitImmediately();
             }}
             title="Quitter l’animation et revenir immédiatement à l’accueil"
-            className="flex items-center gap-1.5 rounded-full border border-amber-300/35 bg-[#0b1022]/80 backdrop-blur-xl px-3.5 py-1.5 text-[11px] font-medium tracking-wider uppercase text-amber-100 hover:border-amber-300/75 hover:bg-amber-400/15 hover:text-white transition-all cursor-pointer"
+            className="h-8 inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-[#0c0f1a]/72 backdrop-blur-xl px-3.5 text-[11px] font-medium text-[#f3efe6] hover:border-[#f2d98c]/45 hover:bg-white/[0.08] transition-colors cursor-pointer whitespace-nowrap"
           >
-            <Home className="h-3.5 w-3.5 text-amber-300" />
+            <Home className="h-3.5 w-3.5 text-[#f2d98c]" />
             <span>Quitter l’animation</span>
           </button>
         </div>
@@ -604,7 +607,7 @@ export const CosmicIntroReplayView: React.FC<CosmicIntroReplayViewProps> = ({
               e.stopPropagation();
               setCinemaMode(false);
             }}
-            className="flex items-center gap-1.5 rounded-full border border-white/15 bg-[#0b1022]/65 backdrop-blur-xl px-3 py-1.5 text-[11px] text-slate-300/85 hover:text-amber-100 transition-all cursor-pointer"
+            className="h-8 inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-[#0c0f1a]/72 backdrop-blur-xl px-3 text-[11px] text-slate-200 hover:border-[#f2d98c]/45 hover:text-[#f3efe6] transition-colors cursor-pointer whitespace-nowrap"
           >
             <Minimize2 className="h-3 w-3" />
             <span>Afficher contrôles</span>
@@ -616,9 +619,9 @@ export const CosmicIntroReplayView: React.FC<CosmicIntroReplayViewProps> = ({
               handleExitImmediately();
             }}
             title="Quitter l’animation et revenir à l’accueil"
-            className="flex items-center gap-1 rounded-full border border-amber-300/40 bg-[#0b1022]/75 backdrop-blur-xl px-3 py-1.5 text-[11px] font-medium text-amber-100 hover:border-amber-300/75 hover:bg-amber-400/15 transition-all cursor-pointer"
+            className="h-8 inline-flex items-center justify-center gap-1 rounded-full border border-white/15 bg-[#0c0f1a]/72 backdrop-blur-xl px-3 text-[11px] font-medium text-[#f3efe6] hover:border-[#f2d98c]/45 hover:bg-white/[0.08] transition-colors cursor-pointer whitespace-nowrap"
           >
-            <X className="h-3 w-3 text-amber-300" />
+            <X className="h-3 w-3 text-[#f2d98c]" />
             <span>Quitter</span>
           </button>
         </div>
@@ -654,9 +657,9 @@ export const CosmicIntroReplayView: React.FC<CosmicIntroReplayViewProps> = ({
             {frame.constellationDraw > 0.01 && (
               <g
                 opacity={
-                  frame.tSec < 50
+                  frame.tSec < 12.5
                     ? 0.72
-                    : frame.tSec < 80
+                    : frame.tSec < 20
                       ? 0.42
                       : 0.28
                 }
@@ -708,10 +711,10 @@ export const CosmicIntroReplayView: React.FC<CosmicIntroReplayViewProps> = ({
               opacity={frame.geometryOpacity * breathOpacity}
               style={{
                 transformOrigin: '300px 300px',
-                transform: `rotate(${(frame.tSec - 20) * 0.45}deg)`,
+                transform: `rotate(${(frame.tSec - 5) * 1.8}deg)`,
               }}
             >
-              {/* Primary Celestial Circle (0:08 -> 0:20) */}
+              {/* Primary Celestial Circle (0:02 -> 0:05) */}
               {frame.outerCircleDraw > 0.005 && (
                 <circle
                   cx={SVG_CENTER}
@@ -813,7 +816,7 @@ export const CosmicIntroReplayView: React.FC<CosmicIntroReplayViewProps> = ({
                       ((frame.shimmerPhase * 2.2 - idx / 6) % 1 + 1) % 1 - 0.5
                     );
                     const nodeShimmer =
-                      frame.tSec >= 28 ? Math.max(0, 1 - waveDist * 4.5) : 0;
+                      frame.tSec >= 7 ? Math.max(0, 1 - waveDist * 4.5) : 0;
                     return (
                       <circle
                         key={`hv-${idx}`}
@@ -949,9 +952,9 @@ export const CosmicIntroReplayView: React.FC<CosmicIntroReplayViewProps> = ({
                 e.stopPropagation();
                 handleEnterClick();
               }}
-              className="group relative inline-flex items-center gap-2.5 rounded-full border border-[#FDE68A]/45 bg-[#0B1022]/75 backdrop-blur-xl px-7 py-3 text-xs sm:text-sm font-medium tracking-[0.22em] uppercase text-[#F3EFE6] shadow-[0_0_28px_rgba(212,175,55,0.2)] hover:border-[#FDE68A]/85 hover:bg-amber-400/15 hover:shadow-[0_0_38px_rgba(253,230,138,0.38)] transition-all duration-500 cursor-pointer"
+              className="group relative h-10 inline-flex items-center justify-center gap-2 rounded-full border border-[#f2d98c] bg-[#f2d98c] px-6 text-xs sm:text-sm font-semibold text-[#0b0e19] hover:bg-[#f6e3a6] transition-colors cursor-pointer"
             >
-              <Sparkles className="h-3.5 w-3.5 text-[#FDE68A] transition-transform duration-500 group-hover:rotate-45" />
+              <Sparkles className="h-3.5 w-3.5 transition-transform duration-500 group-hover:rotate-45" />
               <span>Entrer dans votre univers</span>
             </button>
           </div>
@@ -961,7 +964,7 @@ export const CosmicIntroReplayView: React.FC<CosmicIntroReplayViewProps> = ({
       {/* Bottom Director's Playback & Movement Scrubber HUD (above FloatingPillNav) */}
       {!cinemaMode && (
         <div
-          className="fixed bottom-20 left-1/2 z-30 -translate-x-1/2 w-[min(94vw,660px)] rounded-2xl border border-amber-200/20 bg-[#0B1022]/82 backdrop-blur-xl px-3.5 py-2.5 shadow-[0_12px_40px_rgba(0,0,0,0.75)]"
+          className="fixed bottom-20 left-1/2 z-30 -translate-x-1/2 w-[min(94vw,660px)] rounded-2xl border border-white/12 bg-[#0c0f1a]/72 backdrop-blur-xl px-3.5 py-2.5 shadow-xl shadow-black/45"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
@@ -975,11 +978,11 @@ export const CosmicIntroReplayView: React.FC<CosmicIntroReplayViewProps> = ({
                     const nextPlay = !isPlaying;
                     setIsPlaying(nextPlay);
                     isPlayingRef.current = nextPlay;
-                    audioRef.current?.syncToTime(timeRef.current, nextPlay);
+                    audioRef.current?.syncToTime(toAudioTimelineSec(timeRef.current), nextPlay);
                   }
                 }}
                 aria-label={isPlaying ? 'Mettre en pause' : 'Lire la séquence'}
-                className="flex h-7 w-7 items-center justify-center rounded-full border border-amber-300/40 bg-amber-400/15 text-amber-100 hover:bg-amber-400/25 transition-all cursor-pointer shrink-0"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#f2d98c] bg-[#f2d98c] text-[#0b0e19] hover:bg-[#f6e3a6] transition-colors cursor-pointer shrink-0"
               >
                 {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5 ml-0.5" />}
               </button>
@@ -987,31 +990,31 @@ export const CosmicIntroReplayView: React.FC<CosmicIntroReplayViewProps> = ({
                 type="button"
                 onClick={() => void handleReplay()}
                 title="Revoir depuis le début (0:00)"
-                className="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-slate-200 hover:border-amber-300/40 hover:text-amber-100 transition-all cursor-pointer shrink-0"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer shrink-0"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
               </button>
               <div className="min-w-0 truncate">
-                <span className="font-display text-amber-200 font-semibold">
+                <span className="font-serif text-sm text-[#f3efe6] font-semibold">
                   {frame.movement.roman}. {frame.movement.title}
                 </span>
-                <span className="hidden sm:inline text-slate-400">
+                <span className="hidden sm:inline text-slate-300">
                   {' '}
                   — {frame.movement.subtitle}
                 </span>
               </div>
             </div>
             <div className="flex items-center gap-2 shrink-0">
-              <span className="font-mono-tabular text-[11px] text-amber-200/90">
+              <span className="font-mono-tabular text-[11px] text-[#f2d98c]">
                 {formatTimecode(elapsedSec)} / {formatTimecode(COSMIC_SPLASH_DURATION_SEC)}
               </span>
               <button
                 type="button"
                 onClick={handleExitImmediately}
                 title="Quitter l’animation et revenir immédiatement à l’accueil (Échap)"
-                className="flex items-center gap-1 rounded-full border border-amber-300/35 bg-amber-400/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-amber-100 hover:border-amber-300/70 hover:bg-amber-400/20 transition-all cursor-pointer"
+                className="h-7 inline-flex items-center justify-center gap-1 rounded-full border border-white/15 bg-white/[0.03] px-3 text-[11px] font-medium text-[#f3efe6] hover:border-[#f2d98c]/45 hover:bg-white/[0.06] transition-colors cursor-pointer whitespace-nowrap"
               >
-                <X className="h-3 w-3 text-amber-300" />
+                <X className="h-3 w-3 text-[#f2d98c]" />
                 <span>Accueil</span>
               </button>
             </div>
@@ -1028,23 +1031,23 @@ export const CosmicIntroReplayView: React.FC<CosmicIntroReplayViewProps> = ({
                   key={m.id}
                   type="button"
                   onClick={() => void handleSeek(m.startSec)}
-                  className={`group text-left rounded-lg border px-2 py-1 transition-all cursor-pointer ${
+                  className={`group text-left rounded-lg border px-2 py-1 transition-colors cursor-pointer ${
                     isCurrent
-                      ? 'border-amber-300/45 bg-amber-400/10'
-                      : 'border-white/10 bg-white/[0.02] hover:border-amber-200/30'
+                      ? 'border-[#f2d98c]/45 bg-[#f2d98c]/10'
+                      : 'border-white/10 bg-white/[0.02] hover:border-[#f2d98c]/30'
                   }`}
                 >
                   <div className="flex items-center justify-between text-[10px]">
-                    <span className={isCurrent ? 'text-amber-100 font-semibold' : 'text-slate-300'}>
+                    <span className={isCurrent ? 'text-[#f3efe6] font-semibold' : 'text-slate-200'}>
                       {m.roman}. {m.shortTitle}
                     </span>
-                    <span className="font-mono-tabular text-[9px] text-slate-400">
+                    <span className="font-mono-tabular text-[9px] text-slate-300">
                       {formatTimecode(m.startSec)}
                     </span>
                   </div>
                   <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-white/10">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-[#D4AF37] to-[#FDE68A] transition-[width] duration-75"
+                      className="h-full rounded-full bg-[#f2d98c] transition-[width] duration-75"
                       style={{ width: `${Math.round(fill * 100)}%` }}
                     />
                   </div>

@@ -112,13 +112,13 @@ export const QuestGuideModal: React.FC<QuestGuideModalProps> = ({
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 h-[320px] w-[320px] rounded-full bg-amber-500/5 blur-[120px]" />
       </div>
 
-      <div className="relative w-full max-w-2xl rounded-3xl border border-white/10 bg-[#0c0c16]/90 bg-white/[0.03] backdrop-blur-xl p-6 text-[#f3efe6] shadow-2xl shadow-black/50 max-h-[90vh] overflow-y-auto cosmic-scroll">
+      <div className="relative w-full max-w-2xl rounded-3xl border border-white/12 bg-[#0c0f1a]/88 backdrop-blur-xl p-6 text-[#f3efe6] shadow-2xl shadow-black/50 max-h-[90vh] overflow-y-auto cosmic-scroll">
         <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
           <div>
-            <p className="font-serif italic text-sm text-amber-200/80">
+            <p className="font-serif italic text-sm text-slate-300">
               Déploiement Meta Quest 3 · Horizon OS
             </p>
-            <h2 className="font-display text-2xl font-semibold bg-gradient-to-r from-amber-100 via-amber-200 to-indigo-200 bg-clip-text text-transparent tracking-widest uppercase mt-0.5">
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#f3efe6] mt-0.5">
               Vrai VR 360° / Passthrough, QR Code &amp; APK
             </h2>
           </div>
@@ -126,7 +126,7 @@ export const QuestGuideModal: React.FC<QuestGuideModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Fermer la fenêtre"
-            className="rounded-full border border-white/10 bg-white/[0.03] p-2 text-slate-300 hover:border-amber-300/30 hover:text-white transition-all duration-300 cursor-pointer"
+            className="h-9 w-9 inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -134,23 +134,23 @@ export const QuestGuideModal: React.FC<QuestGuideModalProps> = ({
 
         <div className="mt-5 space-y-5 text-sm leading-relaxed text-slate-200">
           {/* Synchronisation rapide par QR code haute lisibilité */}
-          <div className="rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-5 hover:border-amber-300/30 transition-all duration-300">
+          <div className="rounded-3xl border border-white/12 bg-[#0b0e19]/65 backdrop-blur-xl p-5">
             <div className="flex items-center justify-between gap-2 flex-wrap">
-              <div className="flex items-center gap-2 text-amber-100 font-medium">
-                <QrCode className="w-4 h-4 text-amber-300/80" />
+              <div className="flex items-center gap-2 text-[#f3efe6] font-medium">
+                <QrCode className="w-4 h-4 text-[#f2d98c]" />
                 <span>Ouvrir sur votre Meta Quest en 360° VR (sans taper)</span>
               </div>
 
               <div className="flex items-center gap-3 flex-wrap">
                 {!isCurrentSameAsPages && originUrl && (
-                  <div className="flex items-center rounded-full border border-white/10 bg-[#07070C]/60 p-0.5 text-[11px]">
+                  <div className="flex items-center rounded-full border border-white/12 bg-[#07070C]/65 p-0.5 text-[11px]">
                     <button
                       type="button"
                       onClick={() => setUrlSource('pages')}
-                      className={`rounded-full px-3 py-1 transition-all duration-300 cursor-pointer ${
+                      className={`h-7 inline-flex items-center justify-center rounded-full border px-3 transition-colors cursor-pointer whitespace-nowrap ${
                         urlSource === 'pages'
-                          ? 'bg-gradient-to-r from-amber-500/80 to-yellow-500/80 text-slate-950 font-semibold'
-                          : 'text-slate-300 hover:text-white'
+                          ? 'border-[#f2d98c] bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                          : 'border-transparent text-slate-200 hover:text-[#f3efe6]'
                       }`}
                     >
                       GitHub Pages (Quest 3)
@@ -158,10 +158,10 @@ export const QuestGuideModal: React.FC<QuestGuideModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setUrlSource('current')}
-                      className={`rounded-full px-3 py-1 transition-all duration-300 cursor-pointer ${
+                      className={`h-7 inline-flex items-center justify-center rounded-full border px-3 transition-colors cursor-pointer whitespace-nowrap ${
                         urlSource === 'current'
-                          ? 'bg-gradient-to-r from-amber-500/80 to-yellow-500/80 text-slate-950 font-semibold'
-                          : 'text-slate-300 hover:text-white'
+                          ? 'border-[#f2d98c] bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                          : 'border-transparent text-slate-200 hover:text-[#f3efe6]'
                       }`}
                     >
                       Aperçu local
@@ -175,7 +175,7 @@ export const QuestGuideModal: React.FC<QuestGuideModalProps> = ({
                       type="checkbox"
                       checked={includeTheme}
                       onChange={(e) => setIncludeTheme(e.target.checked)}
-                      className="accent-amber-400"
+                      className="accent-[#f2d98c]"
                     />
                     <span>Inclure mon thème actuel (QR plus dense)</span>
                   </label>
@@ -185,7 +185,7 @@ export const QuestGuideModal: React.FC<QuestGuideModalProps> = ({
 
             <div className="mt-4 flex flex-col sm:flex-row items-center gap-4">
               {qrDataUrl && (
-                <div className="shrink-0 rounded-2xl border border-amber-300/40 bg-white p-2.5 shadow-lg">
+                <div className="shrink-0 rounded-2xl border border-[#f2d98c]/35 bg-white p-2.5 shadow-lg">
                   <img
                     src={qrDataUrl}
                     alt="QR code Uranie VR pour Meta Quest"
@@ -196,9 +196,9 @@ export const QuestGuideModal: React.FC<QuestGuideModalProps> = ({
 
               <div className="space-y-3 text-xs text-slate-200 flex-1 min-w-0">
                 <div className="flex items-start gap-2">
-                  <Smartphone className="w-4 h-4 text-amber-300/80 shrink-0 mt-0.5" />
+                  <Smartphone className="w-4 h-4 text-[#f2d98c] shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-amber-100">
+                    <strong className="text-[#f3efe6]">
                       Pour ouvrir en vrai VR 360° &amp; Passthrough sur Meta Quest :
                     </strong>
                     <ol className="mt-1 list-decimal list-inside space-y-1 text-slate-200 leading-relaxed">
@@ -221,17 +221,17 @@ export const QuestGuideModal: React.FC<QuestGuideModalProps> = ({
                     readOnly
                     value={targetUrl}
                     onFocus={(e) => e.currentTarget.select()}
-                    className="flex-1 min-w-0 bg-white/[0.04] border border-white/15 rounded-xl px-3 py-2 font-mono-tabular text-[11px] text-indigo-200 focus:border-amber-300/60 focus:ring-1 focus:ring-amber-300/40 outline-none transition-all"
+                    className="h-8 flex-1 min-w-0 bg-white/[0.04] border border-white/15 rounded-xl px-3 font-mono-tabular text-[11px] text-indigo-200 focus:border-[#f2d98c]/55 outline-none transition-colors"
                   />
                   <button
                     type="button"
                     onClick={() => void copyText(targetUrl, 'url')}
-                    className="flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-2 text-[11px] font-medium text-amber-100 hover:border-amber-300/30 transition-all duration-300 shrink-0 cursor-pointer"
+                    className="h-8 inline-flex items-center justify-center gap-1 rounded-full border border-white/15 bg-white/[0.03] px-3.5 text-[11px] font-medium text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors shrink-0 cursor-pointer whitespace-nowrap"
                   >
                     {copiedKey === 'url' ? (
                       <Check className="w-3.5 h-3.5 text-emerald-300" />
                     ) : (
-                      <Copy className="w-3.5 h-3.5 text-amber-300/80" />
+                      <Copy className="w-3.5 h-3.5 text-[#f2d98c]" />
                     )}
                     <span>{copiedKey === 'url' ? 'Copié' : 'Copier URL'}</span>
                   </button>
@@ -240,25 +240,25 @@ export const QuestGuideModal: React.FC<QuestGuideModalProps> = ({
                     target="_blank"
                     rel="noreferrer"
                     aria-label="Ouvrir l'URL dans un onglet"
-                    className="rounded-full border border-white/15 bg-white/[0.04] p-2 text-slate-300 hover:border-amber-300/30 hover:text-white transition-all duration-300 shrink-0"
+                    className="h-8 w-8 inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors shrink-0"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 </div>
 
                 <div>
-                  <div className="text-[11px] text-slate-400 mb-1">
+                  <div className="text-[11px] text-slate-300 mb-1">
                     Ou ouverture instantanée via câble USB / ADB (PC → Quest) :
                   </div>
                   <div className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#07070C]/65 px-3 py-2">
-                    <code className="font-mono-tabular text-[10px] text-amber-200/90 truncate">
+                    <code className="font-mono-tabular text-[10px] text-[#f2d98c]/90 truncate">
                       {adbOpenCommand}
                     </code>
                     <button
                       type="button"
                       onClick={() => void copyText(adbOpenCommand, 'adb')}
                       aria-label="Copier la commande ADB d'ouverture"
-                      className="shrink-0 rounded-full p-1 text-slate-400 hover:bg-white/10 hover:text-white cursor-pointer"
+                      className="shrink-0 rounded-full p-1 text-slate-300 hover:bg-white/10 hover:text-[#f3efe6] cursor-pointer"
                     >
                       {copiedKey === 'adb' ? (
                         <Check className="w-3.5 h-3.5 text-emerald-300" />
@@ -272,13 +272,13 @@ export const QuestGuideModal: React.FC<QuestGuideModalProps> = ({
             </div>
           </div>
 
-          <div className="rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-5 hover:border-amber-300/30 transition-all duration-300">
-            <div className="flex items-center gap-2 text-amber-100 font-medium">
-              <Glasses className="w-4 h-4 text-amber-300/80" />
+          <div className="rounded-3xl border border-white/12 bg-[#0b0e19]/65 backdrop-blur-xl p-5">
+            <div className="flex items-center gap-2 text-[#f3efe6] font-medium">
+              <Glasses className="w-4 h-4 text-[#f2d98c]" />
               <span>Pourquoi choisir l’APK WebXR (ou Navigateur Quest) plutôt que l’APK Capacitor ?</span>
             </div>
             <p className="mt-2 text-xs text-slate-200 leading-relaxed">
-              Sur Horizon OS, la WebView Android utilisée par Capacitor n’expose pas WebXR (<span className="font-mono-tabular">immersive-vr</span>) et s’ouvre dans une fenêtre 2D plate. Pour la <strong>VR 360° complète</strong> et le <strong>Passthrough couleur</strong>, installez l’artefact <span className="font-mono-tabular text-amber-200">uranie-vr-quest3-webxr-apk</span> (lié à votre GitHub Pages) ou ouvrez <span className="font-mono-tabular text-indigo-200">{GITHUB_PAGES_URL}</span> dans le Navigateur Meta Quest.
+              Sur Horizon OS, la WebView Android utilisée par Capacitor n’expose pas WebXR (<span className="font-mono-tabular">immersive-vr</span>) et s’ouvre dans une fenêtre 2D plate. Pour la <strong>VR 360° complète</strong> et le <strong>Passthrough couleur</strong>, installez l’artefact <span className="font-mono-tabular text-[#f2d98c]">uranie-vr-quest3-webxr-apk</span> (lié à votre GitHub Pages) ou ouvrez <span className="font-mono-tabular text-indigo-200">{GITHUB_PAGES_URL}</span> dans le Navigateur Meta Quest.
             </p>
             <div className="mt-4 flex flex-wrap gap-2.5">
               {mrSupported && (
@@ -288,7 +288,7 @@ export const QuestGuideModal: React.FC<QuestGuideModalProps> = ({
                     onClose();
                     onEnterMR();
                   }}
-                  className="rounded-full border border-white/15 bg-white/[0.06] px-5 py-2.5 text-xs font-semibold text-indigo-100 hover:border-amber-300/30 transition-all duration-300 cursor-pointer"
+                  className="h-9 inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.03] px-4 text-xs font-medium text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   Lancer Réalité Mixte (Passthrough)
                 </button>
@@ -300,7 +300,7 @@ export const QuestGuideModal: React.FC<QuestGuideModalProps> = ({
                     onClose();
                     onEnterVR();
                   }}
-                  className="bg-gradient-to-r from-amber-500/80 via-amber-400/80 to-yellow-500/80 text-slate-950 font-semibold tracking-wide rounded-full px-6 py-2.5 text-xs shadow-[0_0_25px_rgba(245,158,11,0.3)] hover:shadow-[0_0_35px_rgba(245,158,11,0.5)] hover:scale-[1.02] transition-all cursor-pointer"
+                  className="h-9 inline-flex items-center justify-center rounded-full border border-[#f2d98c] bg-[#f2d98c] px-5 text-xs font-semibold text-[#0b0e19] hover:bg-[#f6e3a6] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   Entrer en VR maintenant
                 </button>
@@ -308,8 +308,8 @@ export const QuestGuideModal: React.FC<QuestGuideModalProps> = ({
             </div>
           </div>
 
-          <div className="rounded-3xl border border-amber-300/20 bg-white/[0.03] backdrop-blur-xl p-5 hover:border-amber-300/30 transition-all duration-300">
-            <div className="text-amber-200 font-semibold text-xs">
+          <div className="rounded-3xl border border-[#f2d98c]/25 bg-[#0b0e19]/65 backdrop-blur-xl p-5">
+            <div className="text-[#f2d98c] font-semibold text-xs">
               Si SideQuest affiche « pm install -r … exited with code 1 » :
             </div>
             <ol className="mt-2 list-decimal list-inside space-y-1 text-xs text-slate-200 leading-relaxed">
@@ -317,7 +317,7 @@ export const QuestGuideModal: React.FC<QuestGuideModalProps> = ({
                 Dans SideQuest → <strong>Currently Installed</strong> (ou dans le casque : <strong>Bibliothèque → Sources inconnues</strong>), <strong>désinstallez d’abord</strong> toute ancienne version d’Uranie VR (erreur de signature Android entre anciennes compilations).
               </li>
               <li>
-                Installez ensuite le dernier APK signé depuis <strong>GitHub Releases</strong> (icône <strong>Install APK</strong> dans SideQuest ou <code className="text-amber-200">adb install uranie-vr-autonome.apk</code>).
+                Installez ensuite le dernier APK signé depuis <strong>GitHub Releases</strong> (icône <strong>Install APK</strong> dans SideQuest ou <code className="text-[#f2d98c]">adb install uranie-vr-autonome.apk</code>).
               </li>
               <li>
                 Ou encore plus simple : ouvrez directement <strong>https://blessipo-crypto.github.io/astro-vr/</strong> dans le <strong>Navigateur Meta Quest</strong> (aucun APK requis, VR 360° &amp; Passthrough complets).
@@ -325,23 +325,23 @@ export const QuestGuideModal: React.FC<QuestGuideModalProps> = ({
             </ol>
           </div>
 
-          <div className="rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-5 hover:border-amber-300/30 transition-all duration-300">
-            <div className="flex items-center gap-2 text-amber-100 font-medium">
-              <Terminal className="w-4 h-4 text-amber-300/80" />
+          <div className="rounded-3xl border border-white/12 bg-[#0b0e19]/65 backdrop-blur-xl p-5">
+            <div className="flex items-center gap-2 text-[#f3efe6] font-medium">
+              <Terminal className="w-4 h-4 text-[#f2d98c]" />
               <span>Activation unique sur GitHub (Pages + APK WebXR)</span>
             </div>
             <p className="mt-2 text-xs text-slate-200 leading-relaxed">
-              Dans votre dépôt GitHub <strong>blessipo-crypto/astro-vr</strong>, allez une seule fois dans <strong>Settings → Pages → Build and deployment → Source</strong> et sélectionnez <strong>GitHub Actions</strong>. Chaque push publiera automatiquement le site WebXR et l’APK <span className="font-mono-tabular text-amber-200">uranie-vr-quest3-webxr.apk</span>.
+              Dans votre dépôt GitHub <strong>blessipo-crypto/astro-vr</strong>, allez une seule fois dans <strong>Settings → Pages → Build and deployment → Source</strong> et sélectionnez <strong>GitHub Actions</strong>. Chaque push publiera automatiquement le site WebXR et l’APK <span className="font-mono-tabular text-[#f2d98c]">uranie-vr-quest3-webxr.apk</span>.
             </p>
             <div className="mt-3 flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#07070C]/65 px-3 py-2.5">
-              <code className="font-mono-tabular text-[11px] text-amber-200/90 break-all">
+              <code className="font-mono-tabular text-[11px] text-[#f2d98c]/90 break-all">
                 {cliCommand}
               </code>
               <button
                 type="button"
                 onClick={() => void copyText(cliCommand, 'apk')}
                 aria-label="Copier la commande APK"
-                className="shrink-0 rounded-full p-1.5 text-slate-400 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+                className="shrink-0 rounded-full p-1.5 text-slate-300 hover:bg-white/10 hover:text-[#f3efe6] transition-colors cursor-pointer"
               >
                 {copiedKey === 'apk' ? (
                   <Check className="w-4 h-4 text-emerald-300" />
@@ -357,7 +357,7 @@ export const QuestGuideModal: React.FC<QuestGuideModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full border border-white/15 bg-white/[0.04] px-6 py-2.5 text-xs font-medium text-slate-200 hover:border-amber-300/30 hover:text-white transition-all duration-300 cursor-pointer"
+            className="h-9 inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.03] px-5 text-xs font-medium text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer"
           >
             Fermer
           </button>

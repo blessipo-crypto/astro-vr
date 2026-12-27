@@ -333,11 +333,11 @@ export const InteractiveHelpTab: React.FC<InteractiveHelpTabProps> = ({
   return (
     <div className="mt-3 max-h-[46vh] overflow-y-auto cosmic-scroll pr-1 space-y-3">
       {/* 1. Assistant interactif pas à pas */}
-      <div className="rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-3.5 shadow-xl shadow-black/40 hover:border-amber-300/30 transition-all duration-300">
+      <div className="rounded-2xl border border-white/12 bg-[#0c0f1a]/62 backdrop-blur-xl p-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-amber-300/80" />
-            <span className="font-display text-xs tracking-wider uppercase font-semibold bg-gradient-to-r from-amber-100 via-amber-200 to-indigo-200 bg-clip-text text-transparent">
+            <Sparkles className="w-4 h-4 text-[#f2d98c]" />
+            <span className="font-serif text-base font-semibold text-[#f3efe6]">
               Assistant pas-à-pas ({stepIdx + 1}/{GUIDED_STEPS.length})
             </span>
           </div>
@@ -347,16 +347,16 @@ export const InteractiveHelpTab: React.FC<InteractiveHelpTabProps> = ({
               <button
                 type="button"
                 onClick={() => handleSpeakStep(currentStep)}
-                className={`flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-all duration-300 cursor-pointer ${
+                className={`h-7 inline-flex items-center justify-center gap-1 rounded-full border px-3 text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
                   speakingStepId === currentStep.id
-                    ? 'border-sky-300/60 bg-sky-400/20 text-white'
-                    : 'border-white/15 bg-white/[0.04] text-sky-200 hover:border-amber-300/35'
+                    ? 'border-sky-300/60 bg-sky-400/20 text-[#f3efe6]'
+                    : 'border-white/15 bg-white/[0.03] text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6]'
                 }`}
               >
                 {speakingStepId === currentStep.id ? (
                   <Square className="w-3 h-3" />
                 ) : (
-                  <Volume2 className="w-3 h-3" />
+                  <Volume2 className="w-3 h-3 text-sky-300" />
                 )}
                 <span>{speakingStepId === currentStep.id ? 'Stop voix' : 'Écouter'}</span>
               </button>
@@ -364,9 +364,9 @@ export const InteractiveHelpTab: React.FC<InteractiveHelpTabProps> = ({
             <button
               type="button"
               onClick={actions.onOpenAudioIntro}
-              className="flex items-center gap-1 rounded-full border border-amber-300/35 bg-white/[0.04] px-3 py-1 text-[11px] font-medium text-amber-200 hover:border-amber-300/60 hover:bg-amber-400/15 transition-all duration-300 cursor-pointer"
+              className="h-7 inline-flex items-center justify-center gap-1 rounded-full border border-white/15 bg-white/[0.03] px-3 text-[11px] font-medium text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer whitespace-nowrap"
             >
-              <Play className="w-3 h-3 text-amber-300/80" />
+              <Play className="w-3 h-3 text-[#f2d98c]" />
               <span>Visite audio + musique</span>
             </button>
           </div>
@@ -383,10 +383,10 @@ export const InteractiveHelpTab: React.FC<InteractiveHelpTabProps> = ({
                 setSpeakingStepId(null);
                 setStepIdx(idx);
               }}
-              className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-all duration-300 cursor-pointer ${
+              className={`h-7 inline-flex items-center justify-center rounded-full border px-2.5 text-[11px] transition-colors cursor-pointer whitespace-nowrap ${
                 idx === stepIdx
-                  ? 'bg-gradient-to-r from-amber-500/85 via-amber-400/85 to-yellow-500/85 text-slate-950 font-semibold shadow-[0_0_12px_rgba(245,158,11,0.3)]'
-                  : 'bg-white/[0.04] text-slate-300 border border-white/10 hover:border-amber-300/30 hover:text-white'
+                  ? 'border-[#f2d98c] bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                  : 'border-white/15 bg-white/[0.03] text-slate-200 font-medium hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6]'
               }`}
             >
               Étape {idx + 1}
@@ -394,9 +394,9 @@ export const InteractiveHelpTab: React.FC<InteractiveHelpTabProps> = ({
           ))}
         </div>
 
-        <div className="mt-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.025] p-3.5">
+        <div className="mt-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#0b0e19]/65 p-3.5">
           <div className="space-y-1">
-            <div className="text-xs font-semibold text-amber-100">{currentStep.title}</div>
+            <div className="text-xs font-semibold text-[#f3efe6]">{currentStep.title}</div>
             <p className="text-[11px] text-slate-200 leading-relaxed">{currentStep.detail}</p>
           </div>
 
@@ -410,14 +410,14 @@ export const InteractiveHelpTab: React.FC<InteractiveHelpTabProps> = ({
                 setStepIdx((i) => Math.max(0, i - 1));
               }}
               aria-label="Étape précédente"
-              className="rounded-full border border-white/15 bg-white/[0.04] p-1.5 text-slate-300 hover:border-amber-300/30 hover:text-white disabled:opacity-40 transition-all cursor-pointer"
+              className="h-8 w-8 inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] disabled:opacity-40 transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
             </button>
             <button
               type="button"
               onClick={() => currentStep.runAction(actions)}
-              className="flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500/80 via-amber-400/80 to-yellow-500/80 px-4 py-1.5 text-[11px] font-semibold tracking-wide text-slate-950 shadow-[0_0_18px_rgba(245,158,11,0.28)] hover:shadow-[0_0_26px_rgba(245,158,11,0.48)] hover:scale-[1.02] transition-all cursor-pointer whitespace-nowrap"
+              className="h-8 inline-flex items-center justify-center gap-1.5 rounded-full border border-[#f2d98c] bg-[#f2d98c] px-4 text-[11px] font-semibold text-[#0b0e19] hover:bg-[#f6e3a6] transition-colors cursor-pointer whitespace-nowrap"
             >
               <span>{currentStep.actionLabel}</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -431,7 +431,7 @@ export const InteractiveHelpTab: React.FC<InteractiveHelpTabProps> = ({
                 setStepIdx((i) => Math.min(GUIDED_STEPS.length - 1, i + 1));
               }}
               aria-label="Étape suivante"
-              className="rounded-full border border-white/15 bg-white/[0.04] p-1.5 text-slate-300 hover:border-amber-300/30 hover:text-white disabled:opacity-40 transition-all cursor-pointer"
+              className="h-8 w-8 inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] disabled:opacity-40 transition-colors cursor-pointer"
             >
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
@@ -440,17 +440,17 @@ export const InteractiveHelpTab: React.FC<InteractiveHelpTabProps> = ({
       </div>
 
       {/* 2. Recherche & Fiches d'aide cliquables */}
-      <div className="rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-3.5 space-y-2.5 shadow-xl shadow-black/40">
+      <div className="rounded-2xl border border-white/12 bg-[#0c0f1a]/62 backdrop-blur-xl p-3.5 space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 flex-1 min-w-[230px]">
             <div className="relative flex-1">
-              <Search className="w-3.5 h-3.5 text-amber-300/70 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-3.5 h-3.5 text-[#f2d98c]/80 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Rechercher une aide (ex : voix, ascendant, 2D, animations, quest...)"
-                className="w-full rounded-xl border border-white/15 bg-white/[0.04] pl-8 pr-3 py-1.5 text-xs text-white placeholder:text-slate-500 focus:border-amber-300/60 focus:ring-1 focus:ring-amber-300/40 outline-none transition-all"
+                className="h-8 w-full rounded-xl border border-white/15 bg-white/[0.04] pl-8 pr-3 text-xs text-[#f3efe6] placeholder:text-slate-400 focus:border-[#f2d98c]/55 outline-none transition-colors"
               />
             </div>
             {showVoiceDictation && (
@@ -477,10 +477,10 @@ export const InteractiveHelpTab: React.FC<InteractiveHelpTabProps> = ({
                 key={catKey}
                 type="button"
                 onClick={() => setCategory(catKey)}
-                className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-all duration-300 cursor-pointer whitespace-nowrap ${
+                className={`h-7 inline-flex items-center justify-center rounded-full border px-2.5 text-[11px] transition-colors cursor-pointer whitespace-nowrap ${
                   category === catKey
-                    ? 'bg-gradient-to-r from-amber-500/85 via-amber-400/85 to-yellow-500/85 text-slate-950 font-semibold'
-                    : 'bg-white/[0.04] text-slate-300 border border-white/10 hover:border-amber-300/30 hover:text-white'
+                    ? 'border-[#f2d98c] bg-[#f2d98c] text-[#0b0e19] font-semibold'
+                    : 'border-white/15 bg-white/[0.03] text-slate-200 font-medium hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6]'
                 }`}
               >
                 {catLabel}
@@ -489,23 +489,23 @@ export const InteractiveHelpTab: React.FC<InteractiveHelpTabProps> = ({
             <button
               type="button"
               onClick={() => setShowGlossary((v) => !v)}
-              className={`flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-all duration-300 cursor-pointer whitespace-nowrap ${
+              className={`h-7 inline-flex items-center justify-center gap-1 rounded-full border px-2.5 text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
                 showGlossary
                   ? 'border-sky-300/50 bg-sky-400/20 text-sky-100'
-                  : 'border-white/15 bg-white/[0.04] text-slate-300 hover:border-amber-300/30 hover:text-white'
+                  : 'border-white/15 bg-white/[0.03] text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6]'
               }`}
             >
-              <BookOpen className="w-3 h-3 text-amber-300/80" />
+              <BookOpen className="w-3 h-3 text-[#f2d98c]" />
               <span>Lexique</span>
             </button>
           </div>
         </div>
 
         {showGlossary && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 rounded-2xl border border-sky-300/20 bg-white/[0.03] p-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 rounded-2xl border border-sky-300/20 bg-[#0b0e19]/65 p-3">
             {QUICK_GLOSSARY.map((item) => (
               <div key={item.term} className="text-[11px]">
-                <div className="font-semibold text-amber-200">{item.term}</div>
+                <div className="font-semibold text-[#f2d98c]">{item.term}</div>
                 <div className="text-slate-200 leading-relaxed">{item.def}</div>
               </div>
             ))}
@@ -516,20 +516,20 @@ export const InteractiveHelpTab: React.FC<InteractiveHelpTabProps> = ({
           {filteredTopics.map((topic) => (
             <div
               key={topic.id}
-              className="flex flex-col justify-between gap-2 rounded-2xl border border-white/10 bg-white/[0.03] p-3 hover:border-amber-300/30 transition-all duration-300"
+              className="flex flex-col justify-between gap-2 rounded-2xl border border-white/10 bg-[#0b0e19]/65 p-3"
             >
               <div>
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-100">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-[#f3efe6]">
                   {topic.category === 'vr' ? (
-                    <Glasses className="w-3.5 h-3.5 text-amber-300/80 shrink-0" />
+                    <Glasses className="w-3.5 h-3.5 text-[#f2d98c] shrink-0" />
                   ) : topic.category === 'display' ? (
-                    <SlidersHorizontal className="w-3.5 h-3.5 text-amber-300/80 shrink-0" />
+                    <SlidersHorizontal className="w-3.5 h-3.5 text-[#f2d98c] shrink-0" />
                   ) : topic.category === 'export' ? (
-                    <Share2 className="w-3.5 h-3.5 text-amber-300/80 shrink-0" />
+                    <Share2 className="w-3.5 h-3.5 text-[#f2d98c] shrink-0" />
                   ) : topic.category === 'cycles' ? (
-                    <ListTree className="w-3.5 h-3.5 text-amber-300/80 shrink-0" />
+                    <ListTree className="w-3.5 h-3.5 text-[#f2d98c] shrink-0" />
                   ) : (
-                    <Compass className="w-3.5 h-3.5 text-amber-300/80 shrink-0" />
+                    <Compass className="w-3.5 h-3.5 text-[#f2d98c] shrink-0" />
                   )}
                   <span>{topic.title}</span>
                 </div>
@@ -540,17 +540,17 @@ export const InteractiveHelpTab: React.FC<InteractiveHelpTabProps> = ({
                 <button
                   type="button"
                   onClick={() => topic.runAction(actions)}
-                  className="flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-[11px] font-medium text-amber-200 hover:border-amber-300/40 hover:bg-amber-400/10 hover:text-white transition-all duration-300 cursor-pointer"
+                  className="h-7 inline-flex items-center justify-center gap-1 rounded-full border border-white/15 bg-white/[0.03] px-3 text-[11px] font-medium text-slate-200 hover:border-[#f2d98c]/45 hover:bg-white/[0.06] hover:text-[#f3efe6] transition-colors cursor-pointer"
                 >
                   <span>{topic.actionLabel}</span>
-                  <ArrowRight className="w-3 h-3" />
+                  <ArrowRight className="w-3 h-3 text-[#f2d98c]" />
                 </button>
               </div>
             </div>
           ))}
           {filteredTopics.length === 0 && (
-            <div className="col-span-full flex items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.03] p-3 text-xs text-slate-400">
-              <HelpCircle className="w-4 h-4 text-slate-500" />
+            <div className="col-span-full flex items-center gap-2 rounded-2xl border border-white/10 bg-[#0b0e19]/65 p-3 text-xs text-slate-300">
+              <HelpCircle className="w-4 h-4 text-slate-300" />
               <span>Aucun sujet ne correspond à « {query} ». Essayez un mot plus court ou cliquez sur Tout.</span>
             </div>
           )}
