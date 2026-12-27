@@ -36,6 +36,7 @@ import {
   getSolarReturnSunInHouseRefined,
   getWuXingDynamicAdvice,
 } from './astroKnowledge';
+import { computeAngleAspects, computeDispositorChain, computeSensitivePoints } from './finalPoints';
 import {
   calculateBaziSummary,
   evaluateAnimalHarmony,
@@ -1367,6 +1368,28 @@ export function generateChartInterpretation(params: {
             },
           ]
         : []),
+      ...(() => {
+        const angleAspects = computeAngleAspects(baseChart);
+        return angleAspects.length > 0 ? [{
+          label: 'Aspects aux angles',
+          text: angleAspects.map((a) => `${a.planet.symbol} ${a.planet.name} ${a.symbol} ${a.angleName} (${a.label}, orbe ${a.orb.toFixed(1)}°)`).join(' ; ') + '. Les planètes liées aux angles marquent le caractère visible, la vocation et la manière d’entrer en relation.',
+        }] : [];
+      })(),
+      ...(() => {
+        const disp = computeDispositorChain(baseChart);
+        if (disp.chain.length === 0) return [];
+        const path = disp.chain.map((p) => `${p.symbol} ${p.name}`).join(' → ');
+        return [{
+          label: 'Chaîne des maîtres',
+          text: disp.final
+            ? `Depuis le maître d’Ascendant : ${path}. ${disp.final.symbol} ${disp.final.name}, en domicile, est le dispositeur final : c’est lui qui tranche en dernier ressort dans l’organisation du thème.`
+            : `Depuis le maître d’Ascendant : ${path}. Aucun dispositeur final unique : la chaîne boucle entre ${disp.cycle.map((p) => p.name).join(', ')}, signe d’un thème qui se gouverne en circuit, par renvois mutuels.`,
+        }];
+      })(),
+      {
+        label: 'Points sensibles',
+        text: computeSensitivePoints(baseChart).map((pt) => `${pt.symbol} ${pt.name} ${pt.formattedDeg} ${pt.signName} (Maison ${pt.houseRoman}) : ${pt.note}.`).join(' '),
+      },
       ...(unaspected.length > 0
         ? [
             {
